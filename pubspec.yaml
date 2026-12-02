@@ -54,7 +54,7 @@ dependencies:
   flutter_quill: 11.4.2
   flutter_quill_extensions: 11.0.0
   pdf: 3.11.3
-  printing: 5.14.2
+  printing: ^5.14.3
   pdfrx: 2.4.8
   archive: 4.0.7
   xml: 6.5.0
