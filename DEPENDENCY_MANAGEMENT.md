@@ -2,9 +2,9 @@
 
 ## Toolchain contract
 
-- Minimum Flutter: **3.41.0**
-- Minimum Dart: **3.11.0**
-- Dependency-lock generation SDK: **Flutter 3.41.0 / Dart 3.11.0**
+- Minimum Flutter: **3.50.1**
+- Minimum Dart: **3.14.0**
+- Dependency-lock generation SDK: **Flutter 3.50.1 / Dart 3.14.0**
 - Commit `pubspec.lock` because Connectly is an application, not a reusable Dart package.
 - Direct dependencies are declared in `pubspec.yaml` using explicit version constraints. The committed `pubspec.lock` records the exact resolved versions. Review dependency changes deliberately.
 - CI and release workflows use `flutter pub get --enforce-lockfile`; dependency changes must be deliberate and accompanied by an updated lockfile.
@@ -64,7 +64,7 @@ For iOS/macOS CocoaPods downloads, the package supports archive checksum verific
 
 ## Dependency-lock workflow
 
-A new manual GitHub Actions workflow named **Resolve and lock Flutter dependencies** uses Flutter 3.41.0 and produces:
+A new manual GitHub Actions workflow named **Resolve and lock Flutter dependencies** uses Flutter 3.50.1 and produces:
 - `pubspec.lock`
 - `dependency-resolution.txt`
 - `dependency-graph.json`
