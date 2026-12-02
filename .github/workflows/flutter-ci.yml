@@ -32,6 +32,7 @@ jobs:
           if [[ ! -x android/gradlew || ! -f android/gradle/wrapper/gradle-wrapper.jar ]]; then
             TEMP_GRADLE_PROJECT="$RUNNER_TEMP/connectly-wrapper-project"
             mkdir -p "$TEMP_GRADLE_PROJECT"
+            touch "$TEMP_GRADLE_PROJECT/settings.gradle"
             gradle -p "$TEMP_GRADLE_PROJECT" wrapper --gradle-version 8.10.2 --distribution-type all
             cp "$TEMP_GRADLE_PROJECT/gradlew" android/gradlew
             cp "$TEMP_GRADLE_PROJECT/gradlew.bat" android/gradlew.bat
@@ -55,6 +56,8 @@ jobs:
           flutter-version: '3.50.1'
           channel: stable
           cache: true
+      - name: Regenerate Windows platform scaffold (CI only)
+        run: flutter create --overwrite --platforms=windows .
       - run: |
           test -s pubspec.lock || { echo "pubspec.lock is missing; run the Resolve and lock Flutter dependencies workflow and commit the generated lockfile."; exit 1; }
           flutter pub get --enforce-lockfile
