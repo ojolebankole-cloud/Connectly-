@@ -17,7 +17,7 @@ jobs:
       - name: Set up the minimum supported Flutter SDK
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.38.10'
+          flutter-version: '3.41.0'
           channel: stable
           cache: true
 
