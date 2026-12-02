@@ -1,0 +1,5621 @@
+{
+  "root": "connectly",
+  "packages": [
+    {
+      "name": "connectly",
+      "version": "2.1.0+210",
+      "kind": "root",
+      "source": "root",
+      "dependencies": [
+        "flutter",
+        "flutter_local_notifications",
+        "flutter_localizations",
+        "cupertino_icons",
+        "flutter_riverpod",
+        "go_router",
+        "flutter_dotenv",
+        "logger",
+        "supabase_flutter",
+        "shared_preferences",
+        "flutter_secure_storage",
+        "flutter_svg",
+        "file_picker",
+        "url_launcher",
+        "webview_flutter",
+        "video_player",
+        "video_player_win",
+        "image",
+        "camera",
+        "camera_windows",
+        "camera_macos",
+        "ffmpeg_kit_flutter_new_full",
+        "path_provider",
+        "crypto",
+        "path",
+        "flutter_webrtc",
+        "flutter_callkit_incoming",
+        "firebase_core",
+        "firebase_messaging",
+        "record",
+        "just_audio",
+        "just_audio_windows",
+        "audio_service",
+        "audio_service_win",
+        "audio_service_mpris",
+        "media_metadata",
+        "audio_metadata_reader",
+        "audio_session",
+        "http",
+        "http_parser",
+        "share_plus",
+        "sqflite_sqlcipher",
+        "cryptography",
+        "flutter_quill",
+        "flutter_quill_extensions",
+        "pdf",
+        "printing",
+        "pdfrx",
+        "archive",
+        "xml",
+        "uuid",
+        "flutter_test",
+        "flutter_lints"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_local_notifications",
+        "flutter_localizations",
+        "cupertino_icons",
+        "flutter_riverpod",
+        "go_router",
+        "flutter_dotenv",
+        "logger",
+        "supabase_flutter",
+        "shared_preferences",
+        "flutter_secure_storage",
+        "flutter_svg",
+        "file_picker",
+        "url_launcher",
+        "webview_flutter",
+        "video_player",
+        "video_player_win",
+        "image",
+        "camera",
+        "camera_windows",
+        "camera_macos",
+        "ffmpeg_kit_flutter_new_full",
+        "path_provider",
+        "crypto",
+        "path",
+        "flutter_webrtc",
+        "flutter_callkit_incoming",
+        "firebase_core",
+        "firebase_messaging",
+        "record",
+        "just_audio",
+        "just_audio_windows",
+        "audio_service",
+        "audio_service_win",
+        "audio_service_mpris",
+        "media_metadata",
+        "audio_metadata_reader",
+        "audio_session",
+        "http",
+        "http_parser",
+        "share_plus",
+        "sqflite_sqlcipher",
+        "cryptography",
+        "flutter_quill",
+        "flutter_quill_extensions",
+        "pdf",
+        "printing",
+        "pdfrx",
+        "archive",
+        "xml",
+        "uuid"
+      ],
+      "devDependencies": [
+        "flutter_test",
+        "flutter_lints"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_local_notifications": "22.3.3",
+        "flutter_localizations": "any",
+        "cupertino_icons": "1.0.8",
+        "flutter_riverpod": "2.6.1",
+        "go_router": "14.8.1",
+        "flutter_dotenv": "5.2.1",
+        "logger": "2.5.0",
+        "supabase_flutter": "2.18.3",
+        "shared_preferences": "2.5.5",
+        "flutter_secure_storage": "10.3.4",
+        "flutter_svg": "2.2.3",
+        "file_picker": "8.1.7",
+        "url_launcher": "6.3.2",
+        "webview_flutter": "^4.14.1",
+        "video_player": "2.10.1",
+        "video_player_win": "3.3.2",
+        "image": "4.8.0",
+        "camera": "0.11.2+1",
+        "camera_windows": "0.2.6+5",
+        "camera_macos": "0.1.1",
+        "ffmpeg_kit_flutter_new_full": "2.5.8",
+        "path_provider": "2.1.5",
+        "crypto": "3.0.8",
+        "path": "1.9.1",
+        "flutter_webrtc": "1.7.0",
+        "flutter_callkit_incoming": "^3.1.6",
+        "firebase_core": "^4.15.2",
+        "firebase_messaging": "^16.7.1",
+        "record": "6.2.1",
+        "just_audio": "0.10.6",
+        "just_audio_windows": "0.2.4",
+        "audio_service": "0.18.19",
+        "audio_service_win": "^0.1.0",
+        "audio_service_mpris": "^0.2.1",
+        "media_metadata": "^2.2.2",
+        "audio_metadata_reader": "^1.8.1",
+        "audio_session": "0.2.4",
+        "http": "1.6.0",
+        "http_parser": "4.1.2",
+        "share_plus": "11.1.0",
+        "sqflite_sqlcipher": "^3.4.1",
+        "cryptography": "^2.7.0",
+        "flutter_quill": "11.4.2",
+        "flutter_quill_extensions": "11.0.0",
+        "pdf": "3.12.0",
+        "printing": "5.14.3",
+        "pdfrx": "2.4.8",
+        "archive": "4.0.9",
+        "xml": "6.5.0",
+        "uuid": "4.5.1",
+        "flutter_test": "any",
+        "flutter_lints": "5.0.0"
+      }
+    },
+    {
+      "name": "flutter_lints",
+      "version": "5.0.0",
+      "kind": "dev",
+      "source": "hosted",
+      "dependencies": [
+        "lints"
+      ],
+      "directDependencies": [
+        "lints"
+      ],
+      "dependencyConstraints": {
+        "lints": "^5.0.0"
+      }
+    },
+    {
+      "name": "lints",
+      "version": "5.1.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "flutter_test",
+      "version": "0.0.0",
+      "kind": "dev",
+      "source": "sdk",
+      "dependencies": [
+        "flutter",
+        "test_api",
+        "matcher",
+        "path",
+        "fake_async",
+        "clock",
+        "stack_trace",
+        "vector_math",
+        "leak_tracker_flutter_testing",
+        "collection",
+        "meta",
+        "stream_channel"
+      ],
+      "directDependencies": [
+        "flutter",
+        "test_api",
+        "matcher",
+        "path",
+        "fake_async",
+        "clock",
+        "stack_trace",
+        "vector_math",
+        "leak_tracker_flutter_testing",
+        "collection",
+        "meta",
+        "stream_channel"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "test_api": "0.7.14",
+        "matcher": "0.12.20",
+        "path": "^1.9.1",
+        "fake_async": "^1.3.3",
+        "clock": "^1.1.3",
+        "stack_trace": "^1.12.2",
+        "vector_math": "^2.4.3",
+        "leak_tracker_flutter_testing": "^3.0.10",
+        "collection": "^1.19.1",
+        "meta": "^1.19.0",
+        "stream_channel": "^2.1.4"
+      }
+    },
+    {
+      "name": "stream_channel",
+      "version": "2.1.4",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "async"
+      ],
+      "directDependencies": [
+        "async"
+      ],
+      "dependencyConstraints": {
+        "async": "^2.5.0"
+      }
+    },
+    {
+      "name": "async",
+      "version": "2.13.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "meta"
+      ],
+      "directDependencies": [
+        "collection",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.15.0",
+        "meta": "^1.3.0"
+      }
+    },
+    {
+      "name": "meta",
+      "version": "1.19.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "collection",
+      "version": "1.19.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "leak_tracker_flutter_testing",
+      "version": "3.0.10",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "leak_tracker",
+        "leak_tracker_testing",
+        "matcher",
+        "meta"
+      ],
+      "directDependencies": [
+        "flutter",
+        "leak_tracker",
+        "leak_tracker_testing",
+        "matcher",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "leak_tracker": ">=11.0.1 <12.0.0",
+        "leak_tracker_testing": ">=3.0.1 <4.0.0",
+        "matcher": "^0.12.16",
+        "meta": "^1.8.0"
+      }
+    },
+    {
+      "name": "matcher",
+      "version": "0.12.20",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "async",
+        "meta",
+        "stack_trace",
+        "term_glyph",
+        "test_api"
+      ],
+      "directDependencies": [
+        "async",
+        "meta",
+        "stack_trace",
+        "term_glyph",
+        "test_api"
+      ],
+      "dependencyConstraints": {
+        "async": "^2.10.0",
+        "meta": "^1.8.0",
+        "stack_trace": "^1.10.0",
+        "term_glyph": "^1.2.0",
+        "test_api": ">=0.5.0 <0.8.0"
+      }
+    },
+    {
+      "name": "test_api",
+      "version": "0.7.14",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "async",
+        "boolean_selector",
+        "collection",
+        "meta",
+        "source_span",
+        "stack_trace",
+        "stream_channel",
+        "string_scanner",
+        "term_glyph"
+      ],
+      "directDependencies": [
+        "async",
+        "boolean_selector",
+        "collection",
+        "meta",
+        "source_span",
+        "stack_trace",
+        "stream_channel",
+        "string_scanner",
+        "term_glyph"
+      ],
+      "dependencyConstraints": {
+        "async": "^2.5.0",
+        "boolean_selector": "^2.1.0",
+        "collection": "^1.15.0",
+        "meta": "^1.16.0",
+        "source_span": "^1.8.0",
+        "stack_trace": "^1.10.0",
+        "stream_channel": "^2.1.0",
+        "string_scanner": "^1.1.0",
+        "term_glyph": "^1.2.0"
+      }
+    },
+    {
+      "name": "term_glyph",
+      "version": "1.2.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "string_scanner",
+      "version": "1.4.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "source_span"
+      ],
+      "directDependencies": [
+        "source_span"
+      ],
+      "dependencyConstraints": {
+        "source_span": "^1.8.0"
+      }
+    },
+    {
+      "name": "source_span",
+      "version": "1.10.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "path",
+        "term_glyph"
+      ],
+      "directDependencies": [
+        "collection",
+        "path",
+        "term_glyph"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.15.0",
+        "path": "^1.8.0",
+        "term_glyph": "^1.2.0"
+      }
+    },
+    {
+      "name": "path",
+      "version": "1.9.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "stack_trace",
+      "version": "1.12.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "path"
+      ],
+      "directDependencies": [
+        "path"
+      ],
+      "dependencyConstraints": {
+        "path": "^1.8.0"
+      }
+    },
+    {
+      "name": "boolean_selector",
+      "version": "2.1.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "source_span",
+        "string_scanner"
+      ],
+      "directDependencies": [
+        "source_span",
+        "string_scanner"
+      ],
+      "dependencyConstraints": {
+        "source_span": "^1.8.0",
+        "string_scanner": "^1.1.0"
+      }
+    },
+    {
+      "name": "leak_tracker_testing",
+      "version": "3.0.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "leak_tracker",
+        "matcher",
+        "meta"
+      ],
+      "directDependencies": [
+        "leak_tracker",
+        "matcher",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "leak_tracker": ">=9.0.0 <12.0.0",
+        "matcher": "^0.12.16",
+        "meta": "^1.11.0"
+      }
+    },
+    {
+      "name": "leak_tracker",
+      "version": "11.0.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "clock",
+        "collection",
+        "meta",
+        "path",
+        "vm_service"
+      ],
+      "directDependencies": [
+        "clock",
+        "collection",
+        "meta",
+        "path",
+        "vm_service"
+      ],
+      "dependencyConstraints": {
+        "clock": "^1.1.1",
+        "collection": "^1.15.0",
+        "meta": "^1.8.0",
+        "path": "^1.8.3",
+        "vm_service": ">=11.10.0 <16.0.0"
+      }
+    },
+    {
+      "name": "vm_service",
+      "version": "15.4.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "clock",
+      "version": "1.1.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "flutter",
+      "version": "0.0.0",
+      "kind": "direct",
+      "source": "sdk",
+      "dependencies": [
+        "characters",
+        "collection",
+        "listen",
+        "material_color_utilities",
+        "meta",
+        "vector_math",
+        "sky_engine"
+      ],
+      "directDependencies": [
+        "characters",
+        "collection",
+        "listen",
+        "material_color_utilities",
+        "meta",
+        "vector_math",
+        "sky_engine"
+      ],
+      "dependencyConstraints": {
+        "characters": "^1.4.1",
+        "collection": "^1.19.1",
+        "listen": "^1.0.1",
+        "material_color_utilities": "0.13.0",
+        "meta": "^1.19.0",
+        "vector_math": "^2.4.3",
+        "sky_engine": "any"
+      }
+    },
+    {
+      "name": "sky_engine",
+      "version": "0.0.0",
+      "kind": "transitive",
+      "source": "sdk",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "vector_math",
+      "version": "2.4.4",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "material_color_utilities",
+      "version": "0.13.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection"
+      ],
+      "directDependencies": [
+        "collection"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.15.0"
+      }
+    },
+    {
+      "name": "listen",
+      "version": "1.0.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta"
+      ],
+      "directDependencies": [
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.11.0"
+      }
+    },
+    {
+      "name": "characters",
+      "version": "1.4.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "fake_async",
+      "version": "1.3.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "clock",
+        "collection"
+      ],
+      "directDependencies": [
+        "clock",
+        "collection"
+      ],
+      "dependencyConstraints": {
+        "clock": "^1.1.0",
+        "collection": "^1.15.0"
+      }
+    },
+    {
+      "name": "uuid",
+      "version": "4.5.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "crypto",
+        "sprintf",
+        "meta",
+        "fixnum"
+      ],
+      "directDependencies": [
+        "crypto",
+        "sprintf",
+        "meta",
+        "fixnum"
+      ],
+      "dependencyConstraints": {
+        "crypto": "^3.0.0",
+        "sprintf": "^7.0.0",
+        "meta": "^1.10.0",
+        "fixnum": "^1.1.0"
+      }
+    },
+    {
+      "name": "fixnum",
+      "version": "1.1.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "sprintf",
+      "version": "7.0.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "crypto",
+      "version": "3.0.8",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "xml",
+      "version": "6.5.0",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "meta",
+        "petitparser"
+      ],
+      "directDependencies": [
+        "collection",
+        "meta",
+        "petitparser"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.18.0",
+        "meta": "^1.9.0",
+        "petitparser": "^6.0.0"
+      }
+    },
+    {
+      "name": "petitparser",
+      "version": "6.1.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta",
+        "collection"
+      ],
+      "directDependencies": [
+        "meta",
+        "collection"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.16.0",
+        "collection": "^1.19.0"
+      }
+    },
+    {
+      "name": "archive",
+      "version": "4.0.9",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "path",
+        "posix"
+      ],
+      "directDependencies": [
+        "path",
+        "posix"
+      ],
+      "dependencyConstraints": {
+        "path": "^1.8.0",
+        "posix": "^6.0.2"
+      }
+    },
+    {
+      "name": "posix",
+      "version": "6.5.4",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "ffi",
+        "meta",
+        "path"
+      ],
+      "directDependencies": [
+        "ffi",
+        "meta",
+        "path"
+      ],
+      "dependencyConstraints": {
+        "ffi": "^2.0.1",
+        "meta": "^1.7.0",
+        "path": "^1.8.3"
+      }
+    },
+    {
+      "name": "ffi",
+      "version": "2.2.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "pdfrx",
+      "version": "2.4.8",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "pdfrx_engine",
+        "pdfium_flutter",
+        "collection",
+        "crypto",
+        "flutter",
+        "path",
+        "path_provider",
+        "rxdart",
+        "synchronized",
+        "url_launcher",
+        "vector_math",
+        "web",
+        "yaml"
+      ],
+      "directDependencies": [
+        "pdfrx_engine",
+        "pdfium_flutter",
+        "collection",
+        "crypto",
+        "flutter",
+        "path",
+        "path_provider",
+        "rxdart",
+        "synchronized",
+        "url_launcher",
+        "vector_math",
+        "web",
+        "yaml"
+      ],
+      "dependencyConstraints": {
+        "pdfrx_engine": "^0.4.7",
+        "pdfium_flutter": "^0.2.3",
+        "collection": "any",
+        "crypto": "any",
+        "flutter": "any",
+        "path": "any",
+        "path_provider": "any",
+        "rxdart": "any",
+        "synchronized": "any",
+        "url_launcher": "^6.3.2",
+        "vector_math": "any",
+        "web": "^1.1.1",
+        "yaml": "any"
+      }
+    },
+    {
+      "name": "yaml",
+      "version": "3.1.4",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "source_span",
+        "string_scanner"
+      ],
+      "directDependencies": [
+        "collection",
+        "source_span",
+        "string_scanner"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.15.0",
+        "source_span": "^1.8.0",
+        "string_scanner": "^1.2.0"
+      }
+    },
+    {
+      "name": "web",
+      "version": "1.1.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "url_launcher",
+      "version": "6.3.2",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "url_launcher_android",
+        "url_launcher_ios",
+        "url_launcher_linux",
+        "url_launcher_macos",
+        "url_launcher_platform_interface",
+        "url_launcher_web",
+        "url_launcher_windows"
+      ],
+      "directDependencies": [
+        "flutter",
+        "url_launcher_android",
+        "url_launcher_ios",
+        "url_launcher_linux",
+        "url_launcher_macos",
+        "url_launcher_platform_interface",
+        "url_launcher_web",
+        "url_launcher_windows"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "url_launcher_android": "^6.3.0",
+        "url_launcher_ios": "^6.2.4",
+        "url_launcher_linux": "^3.1.0",
+        "url_launcher_macos": "^3.1.0",
+        "url_launcher_platform_interface": "^2.3.0",
+        "url_launcher_web": "^2.2.0",
+        "url_launcher_windows": "^3.1.0"
+      }
+    },
+    {
+      "name": "url_launcher_windows",
+      "version": "3.1.6",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "url_launcher_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta",
+        "url_launcher_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": "^1.10.0",
+        "url_launcher_platform_interface": "^2.2.0"
+      }
+    },
+    {
+      "name": "url_launcher_platform_interface",
+      "version": "2.3.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.1.7"
+      }
+    },
+    {
+      "name": "plugin_platform_interface",
+      "version": "2.1.8",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta"
+      ],
+      "directDependencies": [
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.3.0"
+      }
+    },
+    {
+      "name": "url_launcher_web",
+      "version": "2.4.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "url_launcher_platform_interface",
+        "web"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "url_launcher_platform_interface",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "url_launcher_platform_interface": "^2.2.0",
+        "web": ">=0.5.1 <2.0.0"
+      }
+    },
+    {
+      "name": "flutter_web_plugins",
+      "version": "0.0.0",
+      "kind": "transitive",
+      "source": "sdk",
+      "dependencies": [
+        "flutter"
+      ],
+      "directDependencies": [
+        "flutter"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any"
+      }
+    },
+    {
+      "name": "url_launcher_macos",
+      "version": "3.2.6",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "url_launcher_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta",
+        "url_launcher_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": "^1.10.0",
+        "url_launcher_platform_interface": "^2.2.0"
+      }
+    },
+    {
+      "name": "url_launcher_linux",
+      "version": "3.2.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "url_launcher_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta",
+        "url_launcher_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": "^1.10.0",
+        "url_launcher_platform_interface": "^2.2.0"
+      }
+    },
+    {
+      "name": "url_launcher_ios",
+      "version": "6.4.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "url_launcher_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta",
+        "url_launcher_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": "^1.10.0",
+        "url_launcher_platform_interface": "^2.2.0"
+      }
+    },
+    {
+      "name": "url_launcher_android",
+      "version": "6.3.35",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "url_launcher_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta",
+        "url_launcher_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": "^1.10.0",
+        "url_launcher_platform_interface": "^2.3.1"
+      }
+    },
+    {
+      "name": "synchronized",
+      "version": "3.6.1+1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "rxdart",
+      "version": "0.28.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "path_provider",
+      "version": "2.1.5",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "path_provider_android",
+        "path_provider_foundation",
+        "path_provider_linux",
+        "path_provider_platform_interface",
+        "path_provider_windows"
+      ],
+      "directDependencies": [
+        "flutter",
+        "path_provider_android",
+        "path_provider_foundation",
+        "path_provider_linux",
+        "path_provider_platform_interface",
+        "path_provider_windows"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "path_provider_android": "^2.2.5",
+        "path_provider_foundation": "^2.3.2",
+        "path_provider_linux": "^2.2.0",
+        "path_provider_platform_interface": "^2.1.0",
+        "path_provider_windows": "^2.2.0"
+      }
+    },
+    {
+      "name": "path_provider_windows",
+      "version": "2.3.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "ffi",
+        "flutter",
+        "path",
+        "path_provider_platform_interface"
+      ],
+      "directDependencies": [
+        "ffi",
+        "flutter",
+        "path",
+        "path_provider_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "ffi": "^2.0.0",
+        "flutter": "any",
+        "path": "^1.8.0",
+        "path_provider_platform_interface": "^2.1.0"
+      }
+    },
+    {
+      "name": "path_provider_platform_interface",
+      "version": "2.1.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "platform",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "platform",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "platform": "^3.0.0",
+        "plugin_platform_interface": "^2.1.7"
+      }
+    },
+    {
+      "name": "platform",
+      "version": "3.2.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta"
+      ],
+      "directDependencies": [
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.18.0"
+      }
+    },
+    {
+      "name": "path_provider_linux",
+      "version": "2.2.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "ffi",
+        "flutter",
+        "path",
+        "path_provider_platform_interface",
+        "xdg_directories"
+      ],
+      "directDependencies": [
+        "ffi",
+        "flutter",
+        "path",
+        "path_provider_platform_interface",
+        "xdg_directories"
+      ],
+      "dependencyConstraints": {
+        "ffi": ">=1.1.2 <3.0.0",
+        "flutter": "any",
+        "path": "^1.8.0",
+        "path_provider_platform_interface": "^2.1.0",
+        "xdg_directories": ">=0.2.0 <2.0.0"
+      }
+    },
+    {
+      "name": "xdg_directories",
+      "version": "1.1.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta",
+        "path"
+      ],
+      "directDependencies": [
+        "meta",
+        "path"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.3.0",
+        "path": "^1.8.0"
+      }
+    },
+    {
+      "name": "path_provider_foundation",
+      "version": "2.6.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "ffi",
+        "flutter",
+        "objective_c",
+        "path_provider_platform_interface"
+      ],
+      "directDependencies": [
+        "ffi",
+        "flutter",
+        "objective_c",
+        "path_provider_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "ffi": "^2.1.4",
+        "flutter": "any",
+        "objective_c": "^9.2.1",
+        "path_provider_platform_interface": "^2.1.0"
+      }
+    },
+    {
+      "name": "objective_c",
+      "version": "9.6.4",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "code_assets",
+        "collection",
+        "ffi",
+        "hooks",
+        "logging",
+        "meta",
+        "pub_semver"
+      ],
+      "directDependencies": [
+        "code_assets",
+        "collection",
+        "ffi",
+        "hooks",
+        "logging",
+        "meta",
+        "pub_semver"
+      ],
+      "dependencyConstraints": {
+        "code_assets": "^2.2.0",
+        "collection": "^1.19.1",
+        "ffi": "^2.1.0",
+        "hooks": "^2.0.0",
+        "logging": "^1.3.0",
+        "meta": "^1.15.0",
+        "pub_semver": "^2.1.4"
+      }
+    },
+    {
+      "name": "pub_semver",
+      "version": "2.2.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection"
+      ],
+      "directDependencies": [
+        "collection"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.15.0"
+      }
+    },
+    {
+      "name": "logging",
+      "version": "1.3.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "hooks",
+      "version": "2.2.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "crypto",
+        "logging",
+        "pub_semver",
+        "record_use",
+        "yaml"
+      ],
+      "directDependencies": [
+        "collection",
+        "crypto",
+        "logging",
+        "pub_semver",
+        "record_use",
+        "yaml"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.19.1",
+        "crypto": "^3.0.6",
+        "logging": "^1.3.0",
+        "pub_semver": "^2.2.0",
+        "record_use": "^1.0.0",
+        "yaml": "^3.1.3"
+      }
+    },
+    {
+      "name": "record_use",
+      "version": "1.1.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "meta",
+        "pub_semver"
+      ],
+      "directDependencies": [
+        "collection",
+        "meta",
+        "pub_semver"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.19.1",
+        "meta": "^1.19.0",
+        "pub_semver": "^2.2.0"
+      }
+    },
+    {
+      "name": "code_assets",
+      "version": "2.2.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "hooks",
+        "logging"
+      ],
+      "directDependencies": [
+        "collection",
+        "hooks",
+        "logging"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.19.1",
+        "hooks": "^2.2.0",
+        "logging": "^1.3.0"
+      }
+    },
+    {
+      "name": "path_provider_android",
+      "version": "2.3.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "jni",
+        "jni_flutter",
+        "path_provider_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "jni",
+        "jni_flutter",
+        "path_provider_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "jni": "^1.0.0",
+        "jni_flutter": "^1.0.1",
+        "path_provider_platform_interface": "^2.1.0"
+      }
+    },
+    {
+      "name": "jni_flutter",
+      "version": "1.1.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "jni"
+      ],
+      "directDependencies": [
+        "flutter",
+        "jni"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "jni": "^1.2.0"
+      }
+    },
+    {
+      "name": "jni",
+      "version": "1.2.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "args",
+        "collection",
+        "ffi",
+        "jni_util",
+        "meta",
+        "package_config",
+        "path",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "args",
+        "collection",
+        "ffi",
+        "jni_util",
+        "meta",
+        "package_config",
+        "path",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "args": "^2.5.0",
+        "collection": "^1.19.1",
+        "ffi": "^2.1.3",
+        "jni_util": "^1.0.0",
+        "meta": "^1.15.0",
+        "package_config": ">=2.1.0 <4.0.0",
+        "path": "^1.9.0",
+        "plugin_platform_interface": "^2.1.8"
+      }
+    },
+    {
+      "name": "package_config",
+      "version": "3.0.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta"
+      ],
+      "directDependencies": [
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.15.0"
+      }
+    },
+    {
+      "name": "jni_util",
+      "version": "1.0.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "path"
+      ],
+      "directDependencies": [
+        "path"
+      ],
+      "dependencyConstraints": {
+        "path": "^1.9.0"
+      }
+    },
+    {
+      "name": "args",
+      "version": "2.7.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "pdfium_flutter",
+      "version": "0.2.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "pdfium_dart",
+        "code_assets",
+        "ffi",
+        "flutter",
+        "hooks",
+        "path"
+      ],
+      "directDependencies": [
+        "pdfium_dart",
+        "code_assets",
+        "ffi",
+        "flutter",
+        "hooks",
+        "path"
+      ],
+      "dependencyConstraints": {
+        "pdfium_dart": "^0.2.5",
+        "code_assets": "any",
+        "ffi": "any",
+        "flutter": "any",
+        "hooks": "any",
+        "path": "any"
+      }
+    },
+    {
+      "name": "pdfium_dart",
+      "version": "0.2.5",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "archive",
+        "code_assets",
+        "ffi",
+        "hooks",
+        "http"
+      ],
+      "directDependencies": [
+        "archive",
+        "code_assets",
+        "ffi",
+        "hooks",
+        "http"
+      ],
+      "dependencyConstraints": {
+        "archive": "any",
+        "code_assets": "any",
+        "ffi": "any",
+        "hooks": "any",
+        "http": "any"
+      }
+    },
+    {
+      "name": "http",
+      "version": "1.6.0",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "async",
+        "http_parser",
+        "meta",
+        "web"
+      ],
+      "directDependencies": [
+        "async",
+        "http_parser",
+        "meta",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "async": "^2.5.0",
+        "http_parser": "^4.0.0",
+        "meta": "^1.3.0",
+        "web": ">=0.5.0 <2.0.0"
+      }
+    },
+    {
+      "name": "http_parser",
+      "version": "4.1.2",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "source_span",
+        "string_scanner",
+        "typed_data"
+      ],
+      "directDependencies": [
+        "collection",
+        "source_span",
+        "string_scanner",
+        "typed_data"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.19.0",
+        "source_span": "^1.8.0",
+        "string_scanner": "^1.1.0",
+        "typed_data": "^1.3.0"
+      }
+    },
+    {
+      "name": "typed_data",
+      "version": "1.4.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection"
+      ],
+      "directDependencies": [
+        "collection"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.15.0"
+      }
+    },
+    {
+      "name": "pdfrx_engine",
+      "version": "0.4.7",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "pdfium_dart",
+        "collection",
+        "crypto",
+        "ffi",
+        "http",
+        "meta",
+        "path",
+        "rxdart",
+        "synchronized",
+        "vector_math",
+        "archive",
+        "image"
+      ],
+      "directDependencies": [
+        "pdfium_dart",
+        "collection",
+        "crypto",
+        "ffi",
+        "http",
+        "meta",
+        "path",
+        "rxdart",
+        "synchronized",
+        "vector_math",
+        "archive",
+        "image"
+      ],
+      "dependencyConstraints": {
+        "pdfium_dart": "^0.2.5",
+        "collection": "^1.19.1",
+        "crypto": "^3.0.7",
+        "ffi": "^2.2.0",
+        "http": "^1.6.0",
+        "meta": "^1.18.0",
+        "path": "^1.9.1",
+        "rxdart": "^0.28.0",
+        "synchronized": "^3.4.0",
+        "vector_math": "^2.2.0",
+        "archive": "^4.0.9",
+        "image": "^4.8.0"
+      }
+    },
+    {
+      "name": "image",
+      "version": "4.8.0",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "archive",
+        "meta",
+        "xml"
+      ],
+      "directDependencies": [
+        "archive",
+        "meta",
+        "xml"
+      ],
+      "dependencyConstraints": {
+        "archive": "^4.0.7",
+        "meta": "^1.3.0",
+        "xml": "^6.0.1"
+      }
+    },
+    {
+      "name": "printing",
+      "version": "5.14.3",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "ffi",
+        "flutter",
+        "flutter_web_plugins",
+        "http",
+        "image",
+        "meta",
+        "pdf",
+        "pdf_widget_wrapper",
+        "plugin_platform_interface",
+        "web"
+      ],
+      "directDependencies": [
+        "ffi",
+        "flutter",
+        "flutter_web_plugins",
+        "http",
+        "image",
+        "meta",
+        "pdf",
+        "pdf_widget_wrapper",
+        "plugin_platform_interface",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "ffi": ">=1.1.0 <3.0.0",
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "http": ">=0.13.0 <2.0.0",
+        "image": ">=4.1.0 <=5.0.0",
+        "meta": ">=1.3.0 <2.0.0",
+        "pdf": "^3.10.0",
+        "pdf_widget_wrapper": ">=1.0.4 <2.0.0",
+        "plugin_platform_interface": "^2.1.0",
+        "web": "^1.0.0"
+      }
+    },
+    {
+      "name": "pdf_widget_wrapper",
+      "version": "1.0.4",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "pdf"
+      ],
+      "directDependencies": [
+        "flutter",
+        "pdf"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "pdf": "^3.10.0"
+      }
+    },
+    {
+      "name": "pdf",
+      "version": "3.12.0",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "archive",
+        "barcode",
+        "bidi",
+        "crypto",
+        "image",
+        "meta",
+        "path_parsing",
+        "vector_math",
+        "xml"
+      ],
+      "directDependencies": [
+        "archive",
+        "barcode",
+        "bidi",
+        "crypto",
+        "image",
+        "meta",
+        "path_parsing",
+        "vector_math",
+        "xml"
+      ],
+      "dependencyConstraints": {
+        "archive": ">=3.4.0 <4.1.0",
+        "barcode": ">=2.2.3 <3.0.0",
+        "bidi": "^2.0.10",
+        "crypto": "^3.0.0",
+        "image": ">=4.1.0 <=5.0.0",
+        "meta": ">=1.3.0 <2.0.0",
+        "path_parsing": ">=0.2.0 <2.0.0",
+        "vector_math": "^2.2.0",
+        "xml": ">=6.3.0 <7.0.0"
+      }
+    },
+    {
+      "name": "path_parsing",
+      "version": "1.1.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta",
+        "vector_math"
+      ],
+      "directDependencies": [
+        "meta",
+        "vector_math"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.3.0",
+        "vector_math": "^2.1.0"
+      }
+    },
+    {
+      "name": "bidi",
+      "version": "2.0.13",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "barcode",
+      "version": "2.2.9",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta",
+        "qr"
+      ],
+      "directDependencies": [
+        "meta",
+        "qr"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.7.0",
+        "qr": "^3.0.0"
+      }
+    },
+    {
+      "name": "qr",
+      "version": "3.0.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta"
+      ],
+      "directDependencies": [
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.7.0"
+      }
+    },
+    {
+      "name": "flutter_quill_extensions",
+      "version": "11.0.0",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "web",
+        "path",
+        "flutter_quill",
+        "photo_view",
+        "video_player",
+        "url_launcher",
+        "image_picker"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta",
+        "web",
+        "path",
+        "flutter_quill",
+        "photo_view",
+        "video_player",
+        "url_launcher",
+        "image_picker"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": "^1.7.0",
+        "web": ">=0.5.0 <2.0.0",
+        "path": "^1.8.0",
+        "flutter_quill": "^11.0.0",
+        "photo_view": "^0.15.0",
+        "video_player": "^2.8.0",
+        "url_launcher": "^6.2.1",
+        "image_picker": "^1.0.0"
+      }
+    },
+    {
+      "name": "image_picker",
+      "version": "1.2.4",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "image_picker_android",
+        "image_picker_for_web",
+        "image_picker_ios",
+        "image_picker_linux",
+        "image_picker_macos",
+        "image_picker_platform_interface",
+        "image_picker_windows"
+      ],
+      "directDependencies": [
+        "flutter",
+        "image_picker_android",
+        "image_picker_for_web",
+        "image_picker_ios",
+        "image_picker_linux",
+        "image_picker_macos",
+        "image_picker_platform_interface",
+        "image_picker_windows"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "image_picker_android": "^0.8.13",
+        "image_picker_for_web": "^3.1.0",
+        "image_picker_ios": "^0.8.13",
+        "image_picker_linux": "^0.2.2",
+        "image_picker_macos": "^0.2.2",
+        "image_picker_platform_interface": "^2.11.0",
+        "image_picker_windows": "^0.2.2"
+      }
+    },
+    {
+      "name": "image_picker_windows",
+      "version": "0.2.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "file_selector_platform_interface",
+        "file_selector_windows",
+        "flutter",
+        "image_picker_platform_interface"
+      ],
+      "directDependencies": [
+        "file_selector_platform_interface",
+        "file_selector_windows",
+        "flutter",
+        "image_picker_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "file_selector_platform_interface": "^2.2.0",
+        "file_selector_windows": "^0.9.0",
+        "flutter": "any",
+        "image_picker_platform_interface": "^2.11.0"
+      }
+    },
+    {
+      "name": "image_picker_platform_interface",
+      "version": "2.11.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "cross_file",
+        "flutter",
+        "http",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "cross_file",
+        "flutter",
+        "http",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "cross_file": "^0.3.1+1",
+        "flutter": "any",
+        "http": ">=0.13.0 <2.0.0",
+        "plugin_platform_interface": "^2.1.7"
+      }
+    },
+    {
+      "name": "cross_file",
+      "version": "0.3.5+5",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta",
+        "web"
+      ],
+      "directDependencies": [
+        "meta",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.3.0",
+        "web": ">=0.5.1 <2.0.0"
+      }
+    },
+    {
+      "name": "file_selector_windows",
+      "version": "0.9.3+6",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "cross_file",
+        "file_selector_platform_interface",
+        "flutter",
+        "meta"
+      ],
+      "directDependencies": [
+        "cross_file",
+        "file_selector_platform_interface",
+        "flutter",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "cross_file": "^0.3.1",
+        "file_selector_platform_interface": "^2.6.0",
+        "flutter": "any",
+        "meta": "^1.10.0"
+      }
+    },
+    {
+      "name": "file_selector_platform_interface",
+      "version": "2.7.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "cross_file",
+        "flutter",
+        "http",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "cross_file",
+        "flutter",
+        "http",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "cross_file": "^0.3.0",
+        "flutter": "any",
+        "http": ">=0.13.0 <2.0.0",
+        "plugin_platform_interface": "^2.1.7"
+      }
+    },
+    {
+      "name": "image_picker_macos",
+      "version": "0.2.2+1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "file_selector_macos",
+        "file_selector_platform_interface",
+        "flutter",
+        "image_picker_platform_interface"
+      ],
+      "directDependencies": [
+        "file_selector_macos",
+        "file_selector_platform_interface",
+        "flutter",
+        "image_picker_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "file_selector_macos": "^0.9.1+1",
+        "file_selector_platform_interface": "^2.3.0",
+        "flutter": "any",
+        "image_picker_platform_interface": "^2.11.0"
+      }
+    },
+    {
+      "name": "file_selector_macos",
+      "version": "0.9.5+2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "cross_file",
+        "file_selector_platform_interface",
+        "flutter",
+        "meta"
+      ],
+      "directDependencies": [
+        "cross_file",
+        "file_selector_platform_interface",
+        "flutter",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "cross_file": "^0.3.1",
+        "file_selector_platform_interface": "^2.7.0",
+        "flutter": "any",
+        "meta": "^1.10.0"
+      }
+    },
+    {
+      "name": "image_picker_linux",
+      "version": "0.2.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "file_selector_linux",
+        "file_selector_platform_interface",
+        "flutter",
+        "image_picker_platform_interface"
+      ],
+      "directDependencies": [
+        "file_selector_linux",
+        "file_selector_platform_interface",
+        "flutter",
+        "image_picker_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "file_selector_linux": "^0.9.1+3",
+        "file_selector_platform_interface": "^2.2.0",
+        "flutter": "any",
+        "image_picker_platform_interface": "^2.11.0"
+      }
+    },
+    {
+      "name": "file_selector_linux",
+      "version": "0.9.4+1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "cross_file",
+        "file_selector_platform_interface",
+        "flutter",
+        "meta"
+      ],
+      "directDependencies": [
+        "cross_file",
+        "file_selector_platform_interface",
+        "flutter",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "cross_file": "^0.3.1",
+        "file_selector_platform_interface": "^2.7.0",
+        "flutter": "any",
+        "meta": "^1.10.0"
+      }
+    },
+    {
+      "name": "image_picker_ios",
+      "version": "0.8.13+16",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "image_picker_platform_interface",
+        "meta"
+      ],
+      "directDependencies": [
+        "flutter",
+        "image_picker_platform_interface",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "image_picker_platform_interface": "^2.11.0",
+        "meta": "^1.10.0"
+      }
+    },
+    {
+      "name": "image_picker_for_web",
+      "version": "3.1.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "image_picker_platform_interface",
+        "mime",
+        "web"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "image_picker_platform_interface",
+        "mime",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "image_picker_platform_interface": "^2.11.0",
+        "mime": ">=1.0.4 <3.0.0",
+        "web": ">=0.5.1 <2.0.0"
+      }
+    },
+    {
+      "name": "mime",
+      "version": "2.1.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "image_picker_android",
+      "version": "0.8.13+25",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_plugin_android_lifecycle",
+        "image_picker_platform_interface",
+        "meta"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_plugin_android_lifecycle",
+        "image_picker_platform_interface",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_plugin_android_lifecycle": "^2.0.1",
+        "image_picker_platform_interface": "^2.11.0",
+        "meta": "^1.10.0"
+      }
+    },
+    {
+      "name": "flutter_plugin_android_lifecycle",
+      "version": "2.0.35",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter"
+      ],
+      "directDependencies": [
+        "flutter"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any"
+      }
+    },
+    {
+      "name": "video_player",
+      "version": "2.10.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "html",
+        "video_player_android",
+        "video_player_avfoundation",
+        "video_player_platform_interface",
+        "video_player_web"
+      ],
+      "directDependencies": [
+        "flutter",
+        "html",
+        "video_player_android",
+        "video_player_avfoundation",
+        "video_player_platform_interface",
+        "video_player_web"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "html": "^0.15.0",
+        "video_player_android": "^2.8.1",
+        "video_player_avfoundation": "^2.7.0",
+        "video_player_platform_interface": "^6.3.0",
+        "video_player_web": "^2.1.0"
+      }
+    },
+    {
+      "name": "video_player_web",
+      "version": "2.4.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "video_player_platform_interface",
+        "web"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "video_player_platform_interface",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "video_player_platform_interface": "^6.4.0",
+        "web": ">=0.5.1 <2.0.0"
+      }
+    },
+    {
+      "name": "video_player_platform_interface",
+      "version": "6.9.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.1.7"
+      }
+    },
+    {
+      "name": "video_player_avfoundation",
+      "version": "2.12.5",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "video_player_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta",
+        "video_player_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": "^1.10.0",
+        "video_player_platform_interface": "^6.8.0"
+      }
+    },
+    {
+      "name": "video_player_android",
+      "version": "2.13.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "video_player_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta",
+        "video_player_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": "^1.10.0",
+        "video_player_platform_interface": "^6.9.0"
+      }
+    },
+    {
+      "name": "html",
+      "version": "0.15.7",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "csslib",
+        "source_span"
+      ],
+      "directDependencies": [
+        "csslib",
+        "source_span"
+      ],
+      "dependencyConstraints": {
+        "csslib": "^1.0.0",
+        "source_span": "^1.8.0"
+      }
+    },
+    {
+      "name": "csslib",
+      "version": "1.0.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "source_span"
+      ],
+      "directDependencies": [
+        "source_span"
+      ],
+      "dependencyConstraints": {
+        "source_span": "^1.8.0"
+      }
+    },
+    {
+      "name": "photo_view",
+      "version": "0.15.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter"
+      ],
+      "directDependencies": [
+        "flutter"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any"
+      }
+    },
+    {
+      "name": "flutter_quill",
+      "version": "11.4.2",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_localizations",
+        "dart_quill_delta",
+        "collection",
+        "quiver",
+        "meta",
+        "html",
+        "intl",
+        "flutter_colorpicker",
+        "flutter_quill_delta_from_html",
+        "markdown",
+        "charcode",
+        "url_launcher",
+        "flutter_keyboard_visibility_temp_fork",
+        "quill_native_bridge"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_localizations",
+        "dart_quill_delta",
+        "collection",
+        "quiver",
+        "meta",
+        "html",
+        "intl",
+        "flutter_colorpicker",
+        "flutter_quill_delta_from_html",
+        "markdown",
+        "charcode",
+        "url_launcher",
+        "flutter_keyboard_visibility_temp_fork",
+        "quill_native_bridge"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_localizations": "any",
+        "dart_quill_delta": "^10.0.0",
+        "collection": "^1.17.0",
+        "quiver": "^3.2.0",
+        "meta": "^1.7.0",
+        "html": "^0.15.0",
+        "intl": ">=0.19.0 <0.21.0",
+        "flutter_colorpicker": "^1.1.0",
+        "flutter_quill_delta_from_html": "^1.4.1",
+        "markdown": "^7.1.0",
+        "charcode": "^1.3.0",
+        "url_launcher": "^6.2.1",
+        "flutter_keyboard_visibility_temp_fork": "^0.1.1",
+        "quill_native_bridge": "^11.0.0"
+      }
+    },
+    {
+      "name": "quill_native_bridge",
+      "version": "11.1.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "quill_native_bridge_android",
+        "quill_native_bridge_platform_interface",
+        "quill_native_bridge_web",
+        "quill_native_bridge_windows",
+        "quill_native_bridge_ios",
+        "quill_native_bridge_macos"
+      ],
+      "directDependencies": [
+        "flutter",
+        "quill_native_bridge_android",
+        "quill_native_bridge_platform_interface",
+        "quill_native_bridge_web",
+        "quill_native_bridge_windows",
+        "quill_native_bridge_ios",
+        "quill_native_bridge_macos"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "quill_native_bridge_android": "^0.0.1",
+        "quill_native_bridge_platform_interface": "^0.0.2+1",
+        "quill_native_bridge_web": "^0.0.2",
+        "quill_native_bridge_windows": "^0.0.1",
+        "quill_native_bridge_ios": "^0.0.1",
+        "quill_native_bridge_macos": "^0.0.1"
+      }
+    },
+    {
+      "name": "quill_native_bridge_macos",
+      "version": "0.0.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "quill_native_bridge_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "quill_native_bridge_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "quill_native_bridge_platform_interface": "^0.0.1"
+      }
+    },
+    {
+      "name": "quill_native_bridge_platform_interface",
+      "version": "0.0.2+1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.1.7"
+      }
+    },
+    {
+      "name": "quill_native_bridge_ios",
+      "version": "0.0.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "quill_native_bridge_platform_interface",
+        "is_ios_simulator",
+        "meta"
+      ],
+      "directDependencies": [
+        "flutter",
+        "quill_native_bridge_platform_interface",
+        "is_ios_simulator",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "quill_native_bridge_platform_interface": "^0.0.1",
+        "is_ios_simulator": "^1.0.1",
+        "meta": "^1.3.0"
+      }
+    },
+    {
+      "name": "is_ios_simulator",
+      "version": "1.0.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": "^1.3.0"
+      }
+    },
+    {
+      "name": "quill_native_bridge_windows",
+      "version": "0.0.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "quill_native_bridge_platform_interface",
+        "win32",
+        "ffi",
+        "file_selector_windows",
+        "file_selector_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "quill_native_bridge_platform_interface",
+        "win32",
+        "ffi",
+        "file_selector_windows",
+        "file_selector_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "quill_native_bridge_platform_interface": "^0.0.1",
+        "win32": "^5.5.0",
+        "ffi": "^2.1.0",
+        "file_selector_windows": "^0.9.1+5",
+        "file_selector_platform_interface": "^2.4.0"
+      }
+    },
+    {
+      "name": "win32",
+      "version": "5.15.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "ffi"
+      ],
+      "directDependencies": [
+        "ffi"
+      ],
+      "dependencyConstraints": {
+        "ffi": "^2.1.4"
+      }
+    },
+    {
+      "name": "quill_native_bridge_web",
+      "version": "0.0.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "web",
+        "quill_native_bridge_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "web",
+        "quill_native_bridge_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "web": "^1.0.0",
+        "quill_native_bridge_platform_interface": "^0.0.2+1"
+      }
+    },
+    {
+      "name": "quill_native_bridge_android",
+      "version": "0.0.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "quill_native_bridge_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "quill_native_bridge_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "quill_native_bridge_platform_interface": "^0.0.1+1"
+      }
+    },
+    {
+      "name": "flutter_keyboard_visibility_temp_fork",
+      "version": "0.1.6",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta",
+        "flutter_keyboard_visibility_platform_interface",
+        "flutter_keyboard_visibility_linux",
+        "flutter_keyboard_visibility_macos",
+        "flutter_keyboard_visibility_windows",
+        "flutter",
+        "web",
+        "flutter_web_plugins"
+      ],
+      "directDependencies": [
+        "meta",
+        "flutter_keyboard_visibility_platform_interface",
+        "flutter_keyboard_visibility_linux",
+        "flutter_keyboard_visibility_macos",
+        "flutter_keyboard_visibility_windows",
+        "flutter",
+        "web",
+        "flutter_web_plugins"
+      ],
+      "dependencyConstraints": {
+        "meta": ">=1.0.0 <2.0.0",
+        "flutter_keyboard_visibility_platform_interface": "^2.0.0",
+        "flutter_keyboard_visibility_linux": "^1.0.0",
+        "flutter_keyboard_visibility_macos": "^1.0.0",
+        "flutter_keyboard_visibility_windows": "^1.0.0",
+        "flutter": "any",
+        "web": ">=0.5.1 <2.0.0",
+        "flutter_web_plugins": "any"
+      }
+    },
+    {
+      "name": "flutter_keyboard_visibility_windows",
+      "version": "1.0.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter_keyboard_visibility_platform_interface",
+        "flutter"
+      ],
+      "directDependencies": [
+        "flutter_keyboard_visibility_platform_interface",
+        "flutter"
+      ],
+      "dependencyConstraints": {
+        "flutter_keyboard_visibility_platform_interface": "^2.0.0",
+        "flutter": "any"
+      }
+    },
+    {
+      "name": "flutter_keyboard_visibility_platform_interface",
+      "version": "2.0.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": ">=1.0.0 <2.0.0",
+        "plugin_platform_interface": "^2.0.0"
+      }
+    },
+    {
+      "name": "flutter_keyboard_visibility_macos",
+      "version": "1.0.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter_keyboard_visibility_platform_interface",
+        "flutter"
+      ],
+      "directDependencies": [
+        "flutter_keyboard_visibility_platform_interface",
+        "flutter"
+      ],
+      "dependencyConstraints": {
+        "flutter_keyboard_visibility_platform_interface": "^2.0.0",
+        "flutter": "any"
+      }
+    },
+    {
+      "name": "flutter_keyboard_visibility_linux",
+      "version": "1.0.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter_keyboard_visibility_platform_interface",
+        "flutter"
+      ],
+      "directDependencies": [
+        "flutter_keyboard_visibility_platform_interface",
+        "flutter"
+      ],
+      "dependencyConstraints": {
+        "flutter_keyboard_visibility_platform_interface": "^2.0.0",
+        "flutter": "any"
+      }
+    },
+    {
+      "name": "charcode",
+      "version": "1.4.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "markdown",
+      "version": "7.3.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "args",
+        "meta"
+      ],
+      "directDependencies": [
+        "args",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "args": "^2.0.0",
+        "meta": "^1.3.0"
+      }
+    },
+    {
+      "name": "flutter_quill_delta_from_html",
+      "version": "1.5.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "dart_quill_delta",
+        "html"
+      ],
+      "directDependencies": [
+        "dart_quill_delta",
+        "html"
+      ],
+      "dependencyConstraints": {
+        "dart_quill_delta": "^10.8.3",
+        "html": "^0.15.5"
+      }
+    },
+    {
+      "name": "dart_quill_delta",
+      "version": "10.8.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "diff_match_patch",
+        "quiver"
+      ],
+      "directDependencies": [
+        "collection",
+        "diff_match_patch",
+        "quiver"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.17.0",
+        "diff_match_patch": "^0.4.1",
+        "quiver": "^3.2.1"
+      }
+    },
+    {
+      "name": "quiver",
+      "version": "3.2.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "matcher"
+      ],
+      "directDependencies": [
+        "matcher"
+      ],
+      "dependencyConstraints": {
+        "matcher": "^0.12.10"
+      }
+    },
+    {
+      "name": "diff_match_patch",
+      "version": "0.4.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "flutter_colorpicker",
+      "version": "1.1.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter"
+      ],
+      "directDependencies": [
+        "flutter"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any"
+      }
+    },
+    {
+      "name": "intl",
+      "version": "0.20.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "clock",
+        "meta",
+        "path"
+      ],
+      "directDependencies": [
+        "clock",
+        "meta",
+        "path"
+      ],
+      "dependencyConstraints": {
+        "clock": "^1.1.0",
+        "meta": "^1.3.0",
+        "path": "^1.8.0"
+      }
+    },
+    {
+      "name": "flutter_localizations",
+      "version": "0.0.0",
+      "kind": "direct",
+      "source": "sdk",
+      "dependencies": [
+        "flutter",
+        "intl",
+        "path"
+      ],
+      "directDependencies": [
+        "flutter",
+        "intl",
+        "path"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "intl": "^0.20.3",
+        "path": "^1.9.1"
+      }
+    },
+    {
+      "name": "cryptography",
+      "version": "2.9.0",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "crypto",
+        "ffi",
+        "meta",
+        "typed_data"
+      ],
+      "directDependencies": [
+        "collection",
+        "crypto",
+        "ffi",
+        "meta",
+        "typed_data"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.17.0",
+        "crypto": "^3.0.3",
+        "ffi": "^2.1.0",
+        "meta": "^1.8.0",
+        "typed_data": "^1.3.0"
+      }
+    },
+    {
+      "name": "sqflite_sqlcipher",
+      "version": "3.4.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "synchronized",
+        "path",
+        "sqflite_common"
+      ],
+      "directDependencies": [
+        "flutter",
+        "synchronized",
+        "path",
+        "sqflite_common"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "synchronized": ">=3.0.0 <4.0.0",
+        "path": ">=1.8.0 <3.0.0",
+        "sqflite_common": "^2.5.0"
+      }
+    },
+    {
+      "name": "sqflite_common",
+      "version": "2.5.17",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "synchronized",
+        "path",
+        "meta"
+      ],
+      "directDependencies": [
+        "synchronized",
+        "path",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "synchronized": ">=3.4.1 <5.0.0",
+        "path": ">=1.8.0 <3.0.0",
+        "meta": ">=1.14.0 <3.0.0"
+      }
+    },
+    {
+      "name": "share_plus",
+      "version": "11.1.0",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "cross_file",
+        "meta",
+        "mime",
+        "flutter",
+        "flutter_web_plugins",
+        "share_plus_platform_interface",
+        "file",
+        "url_launcher_web",
+        "url_launcher_windows",
+        "url_launcher_linux",
+        "url_launcher_platform_interface",
+        "ffi",
+        "web",
+        "win32"
+      ],
+      "directDependencies": [
+        "cross_file",
+        "meta",
+        "mime",
+        "flutter",
+        "flutter_web_plugins",
+        "share_plus_platform_interface",
+        "file",
+        "url_launcher_web",
+        "url_launcher_windows",
+        "url_launcher_linux",
+        "url_launcher_platform_interface",
+        "ffi",
+        "web",
+        "win32"
+      ],
+      "dependencyConstraints": {
+        "cross_file": "^0.3.4+2",
+        "meta": "^1.8.0",
+        "mime": ">=1.0.4 <3.0.0",
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "share_plus_platform_interface": "^6.1.0",
+        "file": ">=6.1.4 <8.0.0",
+        "url_launcher_web": "^2.3.2",
+        "url_launcher_windows": "^3.1.2",
+        "url_launcher_linux": "^3.1.1",
+        "url_launcher_platform_interface": "^2.3.2",
+        "ffi": "^2.1.2",
+        "web": "^1.0.0",
+        "win32": "^5.5.3"
+      }
+    },
+    {
+      "name": "file",
+      "version": "7.0.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta",
+        "path"
+      ],
+      "directDependencies": [
+        "meta",
+        "path"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.9.1",
+        "path": "^1.8.3"
+      }
+    },
+    {
+      "name": "share_plus_platform_interface",
+      "version": "6.1.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "cross_file",
+        "flutter",
+        "meta",
+        "mime",
+        "plugin_platform_interface",
+        "path_provider",
+        "uuid"
+      ],
+      "directDependencies": [
+        "cross_file",
+        "flutter",
+        "meta",
+        "mime",
+        "plugin_platform_interface",
+        "path_provider",
+        "uuid"
+      ],
+      "dependencyConstraints": {
+        "cross_file": "^0.3.3+4",
+        "flutter": "any",
+        "meta": "^1.8.0",
+        "mime": ">=1.0.4 <3.0.0",
+        "plugin_platform_interface": "^2.1.4",
+        "path_provider": "^2.0.14",
+        "uuid": ">=3.0.7 <5.0.0"
+      }
+    },
+    {
+      "name": "audio_session",
+      "version": "0.2.4",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "rxdart",
+        "meta"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "rxdart",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "rxdart": ">=0.26.0 <0.29.0",
+        "meta": "^1.3.0"
+      }
+    },
+    {
+      "name": "audio_metadata_reader",
+      "version": "1.8.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "charset",
+        "intl",
+        "mime"
+      ],
+      "directDependencies": [
+        "charset",
+        "intl",
+        "mime"
+      ],
+      "dependencyConstraints": {
+        "charset": "^2.0.1",
+        "intl": "^0.20.2",
+        "mime": "^2.0.0"
+      }
+    },
+    {
+      "name": "charset",
+      "version": "2.0.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "media_metadata",
+      "version": "2.2.2",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.1.8"
+      }
+    },
+    {
+      "name": "audio_service_mpris",
+      "version": "0.2.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface",
+        "audio_service_platform_interface",
+        "dbus"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface",
+        "audio_service_platform_interface",
+        "dbus"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.0.2",
+        "audio_service_platform_interface": "^0.1.0",
+        "dbus": "^0.7.10"
+      }
+    },
+    {
+      "name": "dbus",
+      "version": "0.7.12",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "args",
+        "ffi",
+        "meta",
+        "xml"
+      ],
+      "directDependencies": [
+        "args",
+        "ffi",
+        "meta",
+        "xml"
+      ],
+      "dependencyConstraints": {
+        "args": "^2.0.0",
+        "ffi": "^2.0.0",
+        "meta": "^1.3.0",
+        "xml": "^6.1.0"
+      }
+    },
+    {
+      "name": "audio_service_platform_interface",
+      "version": "0.1.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface",
+        "meta"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.0.0",
+        "meta": "^1.3.0"
+      }
+    },
+    {
+      "name": "audio_service_win",
+      "version": "0.1.0",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface",
+        "audio_service_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface",
+        "audio_service_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.0.2",
+        "audio_service_platform_interface": "^0.1.3"
+      }
+    },
+    {
+      "name": "audio_service",
+      "version": "0.18.19",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "audio_service_platform_interface",
+        "audio_service_web",
+        "audio_session",
+        "rxdart",
+        "flutter_cache_manager",
+        "clock",
+        "js",
+        "flutter",
+        "flutter_web_plugins"
+      ],
+      "directDependencies": [
+        "audio_service_platform_interface",
+        "audio_service_web",
+        "audio_session",
+        "rxdart",
+        "flutter_cache_manager",
+        "clock",
+        "js",
+        "flutter",
+        "flutter_web_plugins"
+      ],
+      "dependencyConstraints": {
+        "audio_service_platform_interface": "^0.1.3",
+        "audio_service_web": "^0.1.4",
+        "audio_session": ">=0.1.25 <0.3.0",
+        "rxdart": ">=0.26.0 <0.29.0",
+        "flutter_cache_manager": "^3.3.1",
+        "clock": "^1.1.0",
+        "js": ">=0.6.3 <0.8.0",
+        "flutter": "any",
+        "flutter_web_plugins": "any"
+      }
+    },
+    {
+      "name": "js",
+      "version": "0.7.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "flutter_cache_manager",
+      "version": "3.4.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "clock",
+        "collection",
+        "file",
+        "flutter",
+        "http",
+        "path",
+        "path_provider",
+        "rxdart",
+        "sqflite",
+        "uuid"
+      ],
+      "directDependencies": [
+        "clock",
+        "collection",
+        "file",
+        "flutter",
+        "http",
+        "path",
+        "path_provider",
+        "rxdart",
+        "sqflite",
+        "uuid"
+      ],
+      "dependencyConstraints": {
+        "clock": "^1.1.1",
+        "collection": "^1.18.0",
+        "file": "^7.0.0",
+        "flutter": "any",
+        "http": "^1.2.2",
+        "path": "^1.9.0",
+        "path_provider": "^2.1.4",
+        "rxdart": ">=0.27.7 <0.29.0",
+        "sqflite": "^2.3.3+1",
+        "uuid": "^4.4.2"
+      }
+    },
+    {
+      "name": "sqflite",
+      "version": "2.4.6",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "sqflite_android",
+        "sqflite_darwin",
+        "sqflite_platform_interface",
+        "sqflite_common",
+        "path"
+      ],
+      "directDependencies": [
+        "flutter",
+        "sqflite_android",
+        "sqflite_darwin",
+        "sqflite_platform_interface",
+        "sqflite_common",
+        "path"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "sqflite_android": ">=2.4.6 <4.0.0",
+        "sqflite_darwin": ">=2.4.6 <4.0.0",
+        "sqflite_platform_interface": ">=2.4.4 <4.0.0",
+        "sqflite_common": ">=2.5.17 <4.0.0",
+        "path": ">=1.8.0 <3.0.0"
+      }
+    },
+    {
+      "name": "sqflite_platform_interface",
+      "version": "2.4.4",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "platform",
+        "sqflite_common",
+        "plugin_platform_interface",
+        "meta"
+      ],
+      "directDependencies": [
+        "flutter",
+        "platform",
+        "sqflite_common",
+        "plugin_platform_interface",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "platform": ">=3.0.0 <5.0.0",
+        "sqflite_common": ">=2.5.9 <4.0.0",
+        "plugin_platform_interface": ">=2.1.7 <4.0.0",
+        "meta": ">=1.15.0 <3.0.0"
+      }
+    },
+    {
+      "name": "sqflite_darwin",
+      "version": "2.4.6",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "sqflite_platform_interface",
+        "meta",
+        "sqflite_common",
+        "path"
+      ],
+      "directDependencies": [
+        "flutter",
+        "sqflite_platform_interface",
+        "meta",
+        "sqflite_common",
+        "path"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "sqflite_platform_interface": ">=2.4.1 <4.0.0",
+        "meta": ">=1.7.0 <3.0.0",
+        "sqflite_common": ">=2.5.11 <4.0.0",
+        "path": ">=1.8.0 <3.0.0"
+      }
+    },
+    {
+      "name": "sqflite_android",
+      "version": "2.4.6",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "sqflite_common",
+        "path",
+        "sqflite_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "sqflite_common",
+        "path",
+        "sqflite_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "sqflite_common": ">=2.5.9 <4.0.0",
+        "path": ">=1.8.0 <3.0.0",
+        "sqflite_platform_interface": ">=2.4.3 <4.0.0"
+      }
+    },
+    {
+      "name": "audio_service_web",
+      "version": "0.1.4",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "audio_service_platform_interface",
+        "rxdart",
+        "web",
+        "flutter",
+        "flutter_web_plugins"
+      ],
+      "directDependencies": [
+        "audio_service_platform_interface",
+        "rxdart",
+        "web",
+        "flutter",
+        "flutter_web_plugins"
+      ],
+      "dependencyConstraints": {
+        "audio_service_platform_interface": "^0.1.3",
+        "rxdart": ">=0.26.0 <0.29.0",
+        "web": ">=0.5.1 <2.0.0",
+        "flutter": "any",
+        "flutter_web_plugins": "any"
+      }
+    },
+    {
+      "name": "just_audio_windows",
+      "version": "0.2.4",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter"
+      ],
+      "directDependencies": [
+        "flutter"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any"
+      }
+    },
+    {
+      "name": "just_audio",
+      "version": "0.10.6",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "just_audio_platform_interface",
+        "just_audio_web",
+        "audio_session",
+        "rxdart",
+        "path",
+        "path_provider",
+        "async",
+        "uuid",
+        "crypto",
+        "meta",
+        "flutter",
+        "synchronized"
+      ],
+      "directDependencies": [
+        "just_audio_platform_interface",
+        "just_audio_web",
+        "audio_session",
+        "rxdart",
+        "path",
+        "path_provider",
+        "async",
+        "uuid",
+        "crypto",
+        "meta",
+        "flutter",
+        "synchronized"
+      ],
+      "dependencyConstraints": {
+        "just_audio_platform_interface": "^4.6.0",
+        "just_audio_web": "^0.4.15",
+        "audio_session": ">=0.1.24 <0.3.0",
+        "rxdart": ">=0.26.0 <0.29.0",
+        "path": "^1.8.0",
+        "path_provider": "^2.0.0",
+        "async": "^2.5.0",
+        "uuid": ">=3.0.1 <5.0.0",
+        "crypto": "^3.0.0",
+        "meta": "^1.3.0",
+        "flutter": "any",
+        "synchronized": "^3.2.0"
+      }
+    },
+    {
+      "name": "just_audio_web",
+      "version": "0.4.16",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "just_audio_platform_interface",
+        "flutter",
+        "flutter_web_plugins",
+        "web",
+        "synchronized"
+      ],
+      "directDependencies": [
+        "just_audio_platform_interface",
+        "flutter",
+        "flutter_web_plugins",
+        "web",
+        "synchronized"
+      ],
+      "dependencyConstraints": {
+        "just_audio_platform_interface": "^4.5.0",
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "web": "^1.0.0",
+        "synchronized": "^3.2.0"
+      }
+    },
+    {
+      "name": "just_audio_platform_interface",
+      "version": "4.6.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.0.0"
+      }
+    },
+    {
+      "name": "record",
+      "version": "6.2.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "record_platform_interface",
+        "record_web",
+        "record_windows",
+        "record_linux",
+        "record_android",
+        "record_ios",
+        "record_macos"
+      ],
+      "directDependencies": [
+        "flutter",
+        "record_platform_interface",
+        "record_web",
+        "record_windows",
+        "record_linux",
+        "record_android",
+        "record_ios",
+        "record_macos"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "record_platform_interface": "^1.6.0",
+        "record_web": "^1.3.0",
+        "record_windows": "^1.0.7",
+        "record_linux": "^1.3.1",
+        "record_android": "^1.5.2",
+        "record_ios": "^1.2.1",
+        "record_macos": "^1.2.2"
+      }
+    },
+    {
+      "name": "record_macos",
+      "version": "1.2.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "record_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "record_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "record_platform_interface": "^1.5.0"
+      }
+    },
+    {
+      "name": "record_platform_interface",
+      "version": "1.6.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.1.8"
+      }
+    },
+    {
+      "name": "record_ios",
+      "version": "1.2.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "record_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "record_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "record_platform_interface": "^1.6.0"
+      }
+    },
+    {
+      "name": "record_android",
+      "version": "1.5.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "record_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "record_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "record_platform_interface": "^1.5.0"
+      }
+    },
+    {
+      "name": "record_linux",
+      "version": "1.3.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "record_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "record_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "record_platform_interface": "^1.5.0"
+      }
+    },
+    {
+      "name": "record_windows",
+      "version": "1.0.7",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "record_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "record_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "record_platform_interface": "^1.4.0"
+      }
+    },
+    {
+      "name": "record_web",
+      "version": "1.3.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "web",
+        "record_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "web",
+        "record_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "web": "^1.0.0",
+        "record_platform_interface": "^1.5.0"
+      }
+    },
+    {
+      "name": "firebase_messaging",
+      "version": "16.7.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "firebase_core",
+        "firebase_core_platform_interface",
+        "firebase_messaging_platform_interface",
+        "firebase_messaging_web",
+        "flutter",
+        "meta"
+      ],
+      "directDependencies": [
+        "firebase_core",
+        "firebase_core_platform_interface",
+        "firebase_messaging_platform_interface",
+        "firebase_messaging_web",
+        "flutter",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "firebase_core": "^4.15.1",
+        "firebase_core_platform_interface": "^8.1.1",
+        "firebase_messaging_platform_interface": "^4.10.0",
+        "firebase_messaging_web": "^4.2.5",
+        "flutter": "any",
+        "meta": "^1.8.0"
+      }
+    },
+    {
+      "name": "firebase_messaging_web",
+      "version": "4.2.5",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "_flutterfire_internals",
+        "firebase_core",
+        "firebase_core_web",
+        "firebase_messaging_platform_interface",
+        "flutter",
+        "flutter_web_plugins",
+        "meta",
+        "web"
+      ],
+      "directDependencies": [
+        "_flutterfire_internals",
+        "firebase_core",
+        "firebase_core_web",
+        "firebase_messaging_platform_interface",
+        "flutter",
+        "flutter_web_plugins",
+        "meta",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "_flutterfire_internals": "^1.3.77",
+        "firebase_core": "^4.14.0",
+        "firebase_core_web": "^3.11.0",
+        "firebase_messaging_platform_interface": "^4.10.0",
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "meta": "^1.8.0",
+        "web": "^1.0.0"
+      }
+    },
+    {
+      "name": "firebase_messaging_platform_interface",
+      "version": "4.10.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "_flutterfire_internals",
+        "firebase_core",
+        "flutter",
+        "meta",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "_flutterfire_internals",
+        "firebase_core",
+        "flutter",
+        "meta",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "_flutterfire_internals": "^1.3.77",
+        "firebase_core": "^4.14.0",
+        "flutter": "any",
+        "meta": "^1.8.0",
+        "plugin_platform_interface": "^2.1.3"
+      }
+    },
+    {
+      "name": "firebase_core",
+      "version": "4.15.2",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "firebase_core_platform_interface",
+        "firebase_core_web",
+        "flutter",
+        "meta"
+      ],
+      "directDependencies": [
+        "firebase_core_platform_interface",
+        "firebase_core_web",
+        "flutter",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "firebase_core_platform_interface": "^8.1.1",
+        "firebase_core_web": "^3.11.0",
+        "flutter": "any",
+        "meta": "^1.8.0"
+      }
+    },
+    {
+      "name": "firebase_core_web",
+      "version": "3.12.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "firebase_core_platform_interface",
+        "meta",
+        "web"
+      ],
+      "directDependencies": [
+        "firebase_core_platform_interface",
+        "meta",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "firebase_core_platform_interface": "^8.1.1",
+        "meta": "^1.8.0",
+        "web": "^1.0.0"
+      }
+    },
+    {
+      "name": "firebase_core_platform_interface",
+      "version": "8.2.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "flutter",
+        "meta",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "collection",
+        "flutter",
+        "meta",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.0.0",
+        "flutter": "any",
+        "meta": "^1.8.0",
+        "plugin_platform_interface": "^2.1.3"
+      }
+    },
+    {
+      "name": "_flutterfire_internals",
+      "version": "1.3.77",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "firebase_core",
+        "firebase_core_platform_interface",
+        "flutter",
+        "meta"
+      ],
+      "directDependencies": [
+        "collection",
+        "firebase_core",
+        "firebase_core_platform_interface",
+        "flutter",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.0.0",
+        "firebase_core": "^4.14.0",
+        "firebase_core_platform_interface": "^8.1.1",
+        "flutter": "any",
+        "meta": "^1.8.0"
+      }
+    },
+    {
+      "name": "flutter_callkit_incoming",
+      "version": "3.1.6",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "json_annotation"
+      ],
+      "directDependencies": [
+        "flutter",
+        "json_annotation"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "json_annotation": "^4.9.0"
+      }
+    },
+    {
+      "name": "json_annotation",
+      "version": "4.12.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta"
+      ],
+      "directDependencies": [
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.16.0"
+      }
+    },
+    {
+      "name": "flutter_webrtc",
+      "version": "1.7.0",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "dart_webrtc",
+        "flutter",
+        "logger",
+        "path_provider",
+        "web",
+        "webrtc_interface"
+      ],
+      "directDependencies": [
+        "collection",
+        "dart_webrtc",
+        "flutter",
+        "logger",
+        "path_provider",
+        "web",
+        "webrtc_interface"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.17.0",
+        "dart_webrtc": "^1.9.0",
+        "flutter": "any",
+        "logger": "^2.0.2+1",
+        "path_provider": "^2.0.2",
+        "web": "^1.0.0",
+        "webrtc_interface": "^1.6.0"
+      }
+    },
+    {
+      "name": "webrtc_interface",
+      "version": "1.6.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "logger",
+      "version": "2.5.0",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "dart_webrtc",
+      "version": "1.9.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "logging",
+        "meta",
+        "synchronized",
+        "web",
+        "webrtc_interface"
+      ],
+      "directDependencies": [
+        "collection",
+        "logging",
+        "meta",
+        "synchronized",
+        "web",
+        "webrtc_interface"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.17.1",
+        "logging": "^1.1.0",
+        "meta": "^1.8.0",
+        "synchronized": "^3.0.0+3",
+        "web": "^1.0.0",
+        "webrtc_interface": "^1.6.0"
+      }
+    },
+    {
+      "name": "ffmpeg_kit_flutter_new_full",
+      "version": "2.5.8",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "ffmpeg_kit_flutter_platform_interface",
+        "flutter"
+      ],
+      "directDependencies": [
+        "ffmpeg_kit_flutter_platform_interface",
+        "flutter"
+      ],
+      "dependencyConstraints": {
+        "ffmpeg_kit_flutter_platform_interface": "^0.2.1",
+        "flutter": "any"
+      }
+    },
+    {
+      "name": "ffmpeg_kit_flutter_platform_interface",
+      "version": "0.2.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.0.2"
+      }
+    },
+    {
+      "name": "camera_macos",
+      "version": "0.1.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.0.3"
+      }
+    },
+    {
+      "name": "camera_windows",
+      "version": "0.2.6+5",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "camera_platform_interface",
+        "cross_file",
+        "flutter",
+        "meta",
+        "stream_transform"
+      ],
+      "directDependencies": [
+        "camera_platform_interface",
+        "cross_file",
+        "flutter",
+        "meta",
+        "stream_transform"
+      ],
+      "dependencyConstraints": {
+        "camera_platform_interface": "^2.6.0",
+        "cross_file": "^0.3.1",
+        "flutter": "any",
+        "meta": "^1.10.0",
+        "stream_transform": "^2.0.0"
+      }
+    },
+    {
+      "name": "stream_transform",
+      "version": "2.1.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "camera_platform_interface",
+      "version": "2.15.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "cross_file",
+        "flutter",
+        "plugin_platform_interface",
+        "stream_transform"
+      ],
+      "directDependencies": [
+        "cross_file",
+        "flutter",
+        "plugin_platform_interface",
+        "stream_transform"
+      ],
+      "dependencyConstraints": {
+        "cross_file": "^0.3.1",
+        "flutter": "any",
+        "plugin_platform_interface": "^2.1.7",
+        "stream_transform": "^2.0.0"
+      }
+    },
+    {
+      "name": "camera",
+      "version": "0.11.2+1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "camera_android_camerax",
+        "camera_avfoundation",
+        "camera_platform_interface",
+        "camera_web",
+        "flutter",
+        "flutter_plugin_android_lifecycle"
+      ],
+      "directDependencies": [
+        "camera_android_camerax",
+        "camera_avfoundation",
+        "camera_platform_interface",
+        "camera_web",
+        "flutter",
+        "flutter_plugin_android_lifecycle"
+      ],
+      "dependencyConstraints": {
+        "camera_android_camerax": "^0.6.13",
+        "camera_avfoundation": "^0.9.18",
+        "camera_platform_interface": "^2.10.0",
+        "camera_web": "^0.3.3",
+        "flutter": "any",
+        "flutter_plugin_android_lifecycle": "^2.0.2"
+      }
+    },
+    {
+      "name": "camera_web",
+      "version": "0.3.6",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "camera_platform_interface",
+        "flutter",
+        "flutter_web_plugins",
+        "stream_transform",
+        "web"
+      ],
+      "directDependencies": [
+        "camera_platform_interface",
+        "flutter",
+        "flutter_web_plugins",
+        "stream_transform",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "camera_platform_interface": "^2.12.0",
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "stream_transform": "^2.0.0",
+        "web": "^1.0.0"
+      }
+    },
+    {
+      "name": "camera_avfoundation",
+      "version": "0.9.23+2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "camera_platform_interface",
+        "flutter",
+        "stream_transform"
+      ],
+      "directDependencies": [
+        "camera_platform_interface",
+        "flutter",
+        "stream_transform"
+      ],
+      "dependencyConstraints": {
+        "camera_platform_interface": "^2.10.0",
+        "flutter": "any",
+        "stream_transform": "^2.0.0"
+      }
+    },
+    {
+      "name": "camera_android_camerax",
+      "version": "0.6.30",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "async",
+        "camera_platform_interface",
+        "flutter",
+        "meta",
+        "stream_transform"
+      ],
+      "directDependencies": [
+        "async",
+        "camera_platform_interface",
+        "flutter",
+        "meta",
+        "stream_transform"
+      ],
+      "dependencyConstraints": {
+        "async": "^2.5.0",
+        "camera_platform_interface": "^2.11.0",
+        "flutter": "any",
+        "meta": "^1.7.0",
+        "stream_transform": "^2.1.0"
+      }
+    },
+    {
+      "name": "video_player_win",
+      "version": "3.3.2",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface",
+        "video_player_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface",
+        "video_player_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.0.2",
+        "video_player_platform_interface": "^6.2.1"
+      }
+    },
+    {
+      "name": "webview_flutter",
+      "version": "4.14.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "webview_flutter_android",
+        "webview_flutter_platform_interface",
+        "webview_flutter_wkwebview"
+      ],
+      "directDependencies": [
+        "flutter",
+        "webview_flutter_android",
+        "webview_flutter_platform_interface",
+        "webview_flutter_wkwebview"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "webview_flutter_android": "^4.12.0",
+        "webview_flutter_platform_interface": "^2.15.1",
+        "webview_flutter_wkwebview": "^3.25.1"
+      }
+    },
+    {
+      "name": "webview_flutter_wkwebview",
+      "version": "3.27.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "path",
+        "webview_flutter_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta",
+        "path",
+        "webview_flutter_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": "^1.10.0",
+        "path": "^1.8.0",
+        "webview_flutter_platform_interface": "^2.15.1"
+      }
+    },
+    {
+      "name": "webview_flutter_platform_interface",
+      "version": "2.15.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": "^1.7.0",
+        "plugin_platform_interface": "^2.1.7"
+      }
+    },
+    {
+      "name": "webview_flutter_android",
+      "version": "4.14.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "webview_flutter_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "meta",
+        "webview_flutter_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "meta": "^1.10.0",
+        "webview_flutter_platform_interface": "^2.15.1"
+      }
+    },
+    {
+      "name": "file_picker",
+      "version": "8.1.7",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "flutter_plugin_android_lifecycle",
+        "plugin_platform_interface",
+        "ffi",
+        "path",
+        "win32",
+        "cross_file",
+        "web"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "flutter_plugin_android_lifecycle",
+        "plugin_platform_interface",
+        "ffi",
+        "path",
+        "win32",
+        "cross_file",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "flutter_plugin_android_lifecycle": "^2.0.17",
+        "plugin_platform_interface": "^2.1.8",
+        "ffi": "^2.0.1",
+        "path": "^1.8.2",
+        "win32": "^5.5.1",
+        "cross_file": "^0.3.3+7",
+        "web": "^1.0.0"
+      }
+    },
+    {
+      "name": "flutter_svg",
+      "version": "2.2.3",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "http",
+        "vector_graphics",
+        "vector_graphics_codec",
+        "vector_graphics_compiler"
+      ],
+      "directDependencies": [
+        "flutter",
+        "http",
+        "vector_graphics",
+        "vector_graphics_codec",
+        "vector_graphics_compiler"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "http": "^1.0.0",
+        "vector_graphics": "^1.1.13",
+        "vector_graphics_codec": "^1.1.11+1",
+        "vector_graphics_compiler": "^1.1.14"
+      }
+    },
+    {
+      "name": "vector_graphics_compiler",
+      "version": "1.3.8",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "args",
+        "cli_util",
+        "meta",
+        "path",
+        "path_parsing",
+        "vector_graphics_codec",
+        "xml"
+      ],
+      "directDependencies": [
+        "args",
+        "cli_util",
+        "meta",
+        "path",
+        "path_parsing",
+        "vector_graphics_codec",
+        "xml"
+      ],
+      "dependencyConstraints": {
+        "args": "^2.3.0",
+        "cli_util": "^0.6.0",
+        "meta": "^1.7.0",
+        "path": "^1.8.0",
+        "path_parsing": "^1.0.1",
+        "vector_graphics_codec": "^1.2.0",
+        "xml": ">=6.3.0 <=7.0.1"
+      }
+    },
+    {
+      "name": "vector_graphics_codec",
+      "version": "1.2.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "cli_util",
+      "version": "0.6.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "ffi",
+        "meta",
+        "path"
+      ],
+      "directDependencies": [
+        "ffi",
+        "meta",
+        "path"
+      ],
+      "dependencyConstraints": {
+        "ffi": "^2.2.0",
+        "meta": "^1.16.0",
+        "path": "^1.8.0"
+      }
+    },
+    {
+      "name": "vector_graphics",
+      "version": "1.3.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "http",
+        "vector_graphics_codec"
+      ],
+      "directDependencies": [
+        "flutter",
+        "http",
+        "vector_graphics_codec"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "http": "^1.0.0",
+        "vector_graphics_codec": "^1.2.0"
+      }
+    },
+    {
+      "name": "flutter_secure_storage",
+      "version": "10.3.4",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_secure_storage_darwin",
+        "flutter_secure_storage_linux",
+        "flutter_secure_storage_platform_interface",
+        "flutter_secure_storage_web",
+        "flutter_secure_storage_windows",
+        "meta"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_secure_storage_darwin",
+        "flutter_secure_storage_linux",
+        "flutter_secure_storage_platform_interface",
+        "flutter_secure_storage_web",
+        "flutter_secure_storage_windows",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_secure_storage_darwin": "^0.3.2",
+        "flutter_secure_storage_linux": "^3.0.1",
+        "flutter_secure_storage_platform_interface": "^2.0.1",
+        "flutter_secure_storage_web": "^2.1.1",
+        "flutter_secure_storage_windows": "^4.1.0",
+        "meta": "^1.3.0"
+      }
+    },
+    {
+      "name": "flutter_secure_storage_windows",
+      "version": "4.1.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "ffi",
+        "flutter",
+        "flutter_secure_storage_platform_interface",
+        "path",
+        "path_provider",
+        "win32"
+      ],
+      "directDependencies": [
+        "ffi",
+        "flutter",
+        "flutter_secure_storage_platform_interface",
+        "path",
+        "path_provider",
+        "win32"
+      ],
+      "dependencyConstraints": {
+        "ffi": "^2.0.0",
+        "flutter": "any",
+        "flutter_secure_storage_platform_interface": "^2.0.0",
+        "path": "^1.8.0",
+        "path_provider": "^2.0.0",
+        "win32": "^5.5.4"
+      }
+    },
+    {
+      "name": "flutter_secure_storage_platform_interface",
+      "version": "2.1.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.1.8"
+      }
+    },
+    {
+      "name": "flutter_secure_storage_web",
+      "version": "2.1.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_secure_storage_platform_interface",
+        "flutter_web_plugins",
+        "web"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_secure_storage_platform_interface",
+        "flutter_web_plugins",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_secure_storage_platform_interface": "^2.0.0",
+        "flutter_web_plugins": "any",
+        "web": ">=0.5.0 <2.0.0"
+      }
+    },
+    {
+      "name": "flutter_secure_storage_linux",
+      "version": "3.0.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_secure_storage_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_secure_storage_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_secure_storage_platform_interface": "^2.0.1"
+      }
+    },
+    {
+      "name": "flutter_secure_storage_darwin",
+      "version": "0.3.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.0.2"
+      }
+    },
+    {
+      "name": "shared_preferences",
+      "version": "2.5.5",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "shared_preferences_android",
+        "shared_preferences_foundation",
+        "shared_preferences_linux",
+        "shared_preferences_platform_interface",
+        "shared_preferences_web",
+        "shared_preferences_windows"
+      ],
+      "directDependencies": [
+        "flutter",
+        "shared_preferences_android",
+        "shared_preferences_foundation",
+        "shared_preferences_linux",
+        "shared_preferences_platform_interface",
+        "shared_preferences_web",
+        "shared_preferences_windows"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "shared_preferences_android": "^2.3.4",
+        "shared_preferences_foundation": "^2.5.0",
+        "shared_preferences_linux": "^2.4.0",
+        "shared_preferences_platform_interface": "^2.4.0",
+        "shared_preferences_web": "^2.4.0",
+        "shared_preferences_windows": "^2.4.0"
+      }
+    },
+    {
+      "name": "shared_preferences_windows",
+      "version": "2.4.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "file",
+        "flutter",
+        "path",
+        "path_provider_platform_interface",
+        "path_provider_windows",
+        "shared_preferences_platform_interface"
+      ],
+      "directDependencies": [
+        "file",
+        "flutter",
+        "path",
+        "path_provider_platform_interface",
+        "path_provider_windows",
+        "shared_preferences_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "file": ">=6.0.0 <8.0.0",
+        "flutter": "any",
+        "path": "^1.8.0",
+        "path_provider_platform_interface": "^2.0.0",
+        "path_provider_windows": "^2.0.0",
+        "shared_preferences_platform_interface": "^2.4.0"
+      }
+    },
+    {
+      "name": "shared_preferences_platform_interface",
+      "version": "2.4.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.1.7"
+      }
+    },
+    {
+      "name": "shared_preferences_web",
+      "version": "2.4.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "shared_preferences_platform_interface",
+        "web"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "shared_preferences_platform_interface",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "shared_preferences_platform_interface": "^2.4.0",
+        "web": ">=0.5.1 <2.0.0"
+      }
+    },
+    {
+      "name": "shared_preferences_linux",
+      "version": "2.4.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "file",
+        "flutter",
+        "path",
+        "path_provider_linux",
+        "path_provider_platform_interface",
+        "shared_preferences_platform_interface"
+      ],
+      "directDependencies": [
+        "file",
+        "flutter",
+        "path",
+        "path_provider_linux",
+        "path_provider_platform_interface",
+        "shared_preferences_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "file": ">=6.0.0 <8.0.0",
+        "flutter": "any",
+        "path": "^1.8.0",
+        "path_provider_linux": "^2.0.0",
+        "path_provider_platform_interface": "^2.0.0",
+        "shared_preferences_platform_interface": "^2.4.0"
+      }
+    },
+    {
+      "name": "shared_preferences_foundation",
+      "version": "2.6.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "ffi",
+        "flutter",
+        "meta",
+        "objective_c",
+        "shared_preferences_platform_interface"
+      ],
+      "directDependencies": [
+        "ffi",
+        "flutter",
+        "meta",
+        "objective_c",
+        "shared_preferences_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "ffi": "^2.1.4",
+        "flutter": "any",
+        "meta": "^1.10.0",
+        "objective_c": "^9.6.2",
+        "shared_preferences_platform_interface": "^2.4.0"
+      }
+    },
+    {
+      "name": "shared_preferences_android",
+      "version": "2.5.5",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "jni",
+        "meta",
+        "shared_preferences_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "jni",
+        "meta",
+        "shared_preferences_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "jni": "^1.1.1",
+        "meta": "^1.10.0",
+        "shared_preferences_platform_interface": "^2.4.0"
+      }
+    },
+    {
+      "name": "supabase_flutter",
+      "version": "2.18.3",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "app_links",
+        "async",
+        "flutter",
+        "http",
+        "meta",
+        "passkeys_platform_interface",
+        "supabase",
+        "supabase_common",
+        "url_launcher",
+        "shared_preferences",
+        "logging",
+        "web"
+      ],
+      "directDependencies": [
+        "app_links",
+        "async",
+        "flutter",
+        "http",
+        "meta",
+        "passkeys_platform_interface",
+        "supabase",
+        "supabase_common",
+        "url_launcher",
+        "shared_preferences",
+        "logging",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "app_links": ">=6.4.1 <8.0.0",
+        "async": "^2.12.0",
+        "flutter": "any",
+        "http": "^1.6.0",
+        "meta": "^1.16.0",
+        "passkeys_platform_interface": "^2.8.0",
+        "supabase": "2.16.5",
+        "supabase_common": "0.1.2",
+        "url_launcher": "^6.3.2",
+        "shared_preferences": "^2.5.5",
+        "logging": "^1.3.0",
+        "web": ">=1.0.0 <2.0.0"
+      }
+    },
+    {
+      "name": "supabase_common",
+      "version": "0.1.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "crypto",
+        "meta"
+      ],
+      "directDependencies": [
+        "crypto",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "crypto": "^3.0.7",
+        "meta": "^1.16.0"
+      }
+    },
+    {
+      "name": "supabase",
+      "version": "2.16.5",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "functions_client",
+        "gotrue",
+        "http",
+        "meta",
+        "postgrest",
+        "realtime_client",
+        "storage_client",
+        "supabase_common",
+        "yet_another_json_isolate",
+        "logging"
+      ],
+      "directDependencies": [
+        "functions_client",
+        "gotrue",
+        "http",
+        "meta",
+        "postgrest",
+        "realtime_client",
+        "storage_client",
+        "supabase_common",
+        "yet_another_json_isolate",
+        "logging"
+      ],
+      "dependencyConstraints": {
+        "functions_client": "2.7.1",
+        "gotrue": "2.27.3",
+        "http": "^1.6.0",
+        "meta": "^1.7.0",
+        "postgrest": "2.9.1",
+        "realtime_client": "2.13.2",
+        "storage_client": "2.8.1",
+        "supabase_common": "0.1.2",
+        "yet_another_json_isolate": "2.1.1",
+        "logging": "^1.3.0"
+      }
+    },
+    {
+      "name": "yet_another_json_isolate",
+      "version": "2.1.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "async"
+      ],
+      "directDependencies": [
+        "async"
+      ],
+      "dependencyConstraints": {
+        "async": "^2.8.0"
+      }
+    },
+    {
+      "name": "storage_client",
+      "version": "2.8.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "http",
+        "mime",
+        "meta",
+        "logging",
+        "supabase_common"
+      ],
+      "directDependencies": [
+        "http",
+        "mime",
+        "meta",
+        "logging",
+        "supabase_common"
+      ],
+      "dependencyConstraints": {
+        "http": "^1.6.0",
+        "mime": ">=2.0.0 <3.0.0",
+        "meta": "^1.16.0",
+        "logging": "^1.3.0",
+        "supabase_common": "0.1.2"
+      }
+    },
+    {
+      "name": "realtime_client",
+      "version": "2.13.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "http",
+        "logging",
+        "meta",
+        "supabase_common",
+        "web_socket_channel"
+      ],
+      "directDependencies": [
+        "collection",
+        "http",
+        "logging",
+        "meta",
+        "supabase_common",
+        "web_socket_channel"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.19.0",
+        "http": "^1.6.0",
+        "logging": "^1.3.0",
+        "meta": "^1.16.0",
+        "supabase_common": "0.1.2",
+        "web_socket_channel": "^3.0.3"
+      }
+    },
+    {
+      "name": "web_socket_channel",
+      "version": "3.0.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "async",
+        "crypto",
+        "stream_channel",
+        "web",
+        "web_socket"
+      ],
+      "directDependencies": [
+        "async",
+        "crypto",
+        "stream_channel",
+        "web",
+        "web_socket"
+      ],
+      "dependencyConstraints": {
+        "async": "^2.5.0",
+        "crypto": "^3.0.0",
+        "stream_channel": "^2.1.0",
+        "web": ">=0.5.0 <2.0.0",
+        "web_socket": ">=0.1.5 <2.0.0"
+      }
+    },
+    {
+      "name": "web_socket",
+      "version": "1.0.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "web"
+      ],
+      "directDependencies": [
+        "web"
+      ],
+      "dependencyConstraints": {
+        "web": ">=0.5.0 <2.0.0"
+      }
+    },
+    {
+      "name": "postgrest",
+      "version": "2.9.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "http",
+        "yet_another_json_isolate",
+        "meta",
+        "logging",
+        "supabase_common"
+      ],
+      "directDependencies": [
+        "http",
+        "yet_another_json_isolate",
+        "meta",
+        "logging",
+        "supabase_common"
+      ],
+      "dependencyConstraints": {
+        "http": "^1.6.0",
+        "yet_another_json_isolate": "2.1.1",
+        "meta": "^1.16.0",
+        "logging": "^1.3.0",
+        "supabase_common": "0.1.2"
+      }
+    },
+    {
+      "name": "gotrue",
+      "version": "2.27.3",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "crypto",
+        "http",
+        "meta",
+        "logging",
+        "supabase_common",
+        "web",
+        "dart_jsonwebtoken"
+      ],
+      "directDependencies": [
+        "collection",
+        "crypto",
+        "http",
+        "meta",
+        "logging",
+        "supabase_common",
+        "web",
+        "dart_jsonwebtoken"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.19.0",
+        "crypto": "^3.0.7",
+        "http": "^1.6.0",
+        "meta": "^1.16.0",
+        "logging": "^1.3.0",
+        "supabase_common": "0.1.2",
+        "web": ">=1.0.0 <2.0.0",
+        "dart_jsonwebtoken": ">=3.0.0 <4.0.0"
+      }
+    },
+    {
+      "name": "dart_jsonwebtoken",
+      "version": "3.4.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "clock",
+        "convert",
+        "pointycastle"
+      ],
+      "directDependencies": [
+        "clock",
+        "convert",
+        "pointycastle"
+      ],
+      "dependencyConstraints": {
+        "clock": "^1.1.2",
+        "convert": "^3.1.2",
+        "pointycastle": "^4.0.0"
+      }
+    },
+    {
+      "name": "pointycastle",
+      "version": "4.0.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "convert"
+      ],
+      "directDependencies": [
+        "collection",
+        "convert"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.15.0",
+        "convert": "^3.0.0"
+      }
+    },
+    {
+      "name": "convert",
+      "version": "3.1.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "typed_data"
+      ],
+      "directDependencies": [
+        "typed_data"
+      ],
+      "dependencyConstraints": {
+        "typed_data": "^1.3.0"
+      }
+    },
+    {
+      "name": "functions_client",
+      "version": "2.7.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "http",
+        "logging",
+        "supabase_common",
+        "yet_another_json_isolate"
+      ],
+      "directDependencies": [
+        "http",
+        "logging",
+        "supabase_common",
+        "yet_another_json_isolate"
+      ],
+      "dependencyConstraints": {
+        "http": "^1.6.0",
+        "logging": "^1.3.0",
+        "supabase_common": "0.1.2",
+        "yet_another_json_isolate": "2.1.1"
+      }
+    },
+    {
+      "name": "passkeys_platform_interface",
+      "version": "2.11.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "json_annotation",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "json_annotation",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "json_annotation": "^4.8.1",
+        "plugin_platform_interface": "^2.1.0"
+      }
+    },
+    {
+      "name": "app_links",
+      "version": "7.2.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "app_links_linux",
+        "app_links_platform_interface",
+        "app_links_web"
+      ],
+      "directDependencies": [
+        "flutter",
+        "app_links_linux",
+        "app_links_platform_interface",
+        "app_links_web"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "app_links_linux": "^1.0.4",
+        "app_links_platform_interface": "^2.0.4",
+        "app_links_web": "^1.0.5"
+      }
+    },
+    {
+      "name": "app_links_web",
+      "version": "1.0.5",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "app_links_platform_interface",
+        "web"
+      ],
+      "directDependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "app_links_platform_interface",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "app_links_platform_interface": "^2.0.2",
+        "web": "^1.0.0"
+      }
+    },
+    {
+      "name": "app_links_platform_interface",
+      "version": "2.0.4",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "plugin_platform_interface": "^2.1.8"
+      }
+    },
+    {
+      "name": "app_links_linux",
+      "version": "1.0.5",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "app_links_platform_interface"
+      ],
+      "directDependencies": [
+        "flutter",
+        "app_links_platform_interface"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "app_links_platform_interface": "^2.0.2"
+      }
+    },
+    {
+      "name": "flutter_dotenv",
+      "version": "5.2.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "flutter"
+      ],
+      "directDependencies": [
+        "flutter"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any"
+      }
+    },
+    {
+      "name": "go_router",
+      "version": "14.8.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "flutter",
+        "flutter_web_plugins",
+        "logging",
+        "meta"
+      ],
+      "directDependencies": [
+        "collection",
+        "flutter",
+        "flutter_web_plugins",
+        "logging",
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.15.0",
+        "flutter": "any",
+        "flutter_web_plugins": "any",
+        "logging": "^1.0.0",
+        "meta": "^1.7.0"
+      }
+    },
+    {
+      "name": "flutter_riverpod",
+      "version": "2.6.1",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "flutter",
+        "meta",
+        "riverpod",
+        "state_notifier"
+      ],
+      "directDependencies": [
+        "collection",
+        "flutter",
+        "meta",
+        "riverpod",
+        "state_notifier"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.15.0",
+        "flutter": "any",
+        "meta": "^1.4.0",
+        "riverpod": "2.6.1",
+        "state_notifier": ">=0.7.2 <2.0.0"
+      }
+    },
+    {
+      "name": "state_notifier",
+      "version": "1.0.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "meta"
+      ],
+      "directDependencies": [
+        "meta"
+      ],
+      "dependencyConstraints": {
+        "meta": "^1.1.8"
+      }
+    },
+    {
+      "name": "riverpod",
+      "version": "2.6.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "meta",
+        "stack_trace",
+        "state_notifier"
+      ],
+      "directDependencies": [
+        "collection",
+        "meta",
+        "stack_trace",
+        "state_notifier"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.18.0",
+        "meta": "^1.9.0",
+        "stack_trace": "^1.10.0",
+        "state_notifier": ">=0.7.2 <2.0.0"
+      }
+    },
+    {
+      "name": "cupertino_icons",
+      "version": "1.0.8",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [],
+      "directDependencies": [],
+      "dependencyConstraints": {}
+    },
+    {
+      "name": "flutter_local_notifications",
+      "version": "22.3.3",
+      "kind": "direct",
+      "source": "hosted",
+      "dependencies": [
+        "clock",
+        "flutter",
+        "flutter_local_notifications_linux",
+        "flutter_local_notifications_windows",
+        "flutter_local_notifications_web",
+        "flutter_local_notifications_platform_interface",
+        "timezone"
+      ],
+      "directDependencies": [
+        "clock",
+        "flutter",
+        "flutter_local_notifications_linux",
+        "flutter_local_notifications_windows",
+        "flutter_local_notifications_web",
+        "flutter_local_notifications_platform_interface",
+        "timezone"
+      ],
+      "dependencyConstraints": {
+        "clock": "^1.1.0",
+        "flutter": "any",
+        "flutter_local_notifications_linux": "^8.0.2",
+        "flutter_local_notifications_windows": "^3.1.1",
+        "flutter_local_notifications_web": "^1.0.0",
+        "flutter_local_notifications_platform_interface": "^12.2.0",
+        "timezone": "^0.11.0"
+      }
+    },
+    {
+      "name": "timezone",
+      "version": "0.11.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "http",
+        "path"
+      ],
+      "directDependencies": [
+        "http",
+        "path"
+      ],
+      "dependencyConstraints": {
+        "http": "^1.6.0",
+        "path": "^1.9.1"
+      }
+    },
+    {
+      "name": "flutter_local_notifications_platform_interface",
+      "version": "12.2.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "plugin_platform_interface",
+        "timezone"
+      ],
+      "directDependencies": [
+        "plugin_platform_interface",
+        "timezone"
+      ],
+      "dependencyConstraints": {
+        "plugin_platform_interface": "^2.1.8",
+        "timezone": "^0.11.0"
+      }
+    },
+    {
+      "name": "flutter_local_notifications_web",
+      "version": "1.0.0",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "collection",
+        "flutter",
+        "flutter_local_notifications_platform_interface",
+        "timezone",
+        "web"
+      ],
+      "directDependencies": [
+        "collection",
+        "flutter",
+        "flutter_local_notifications_platform_interface",
+        "timezone",
+        "web"
+      ],
+      "dependencyConstraints": {
+        "collection": "^1.19.1",
+        "flutter": "any",
+        "flutter_local_notifications_platform_interface": "^12.0.0",
+        "timezone": "^0.11.0",
+        "web": "^1.1.1"
+      }
+    },
+    {
+      "name": "flutter_local_notifications_windows",
+      "version": "3.1.1",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "flutter",
+        "ffi",
+        "flutter_local_notifications_platform_interface",
+        "meta",
+        "timezone",
+        "xml"
+      ],
+      "directDependencies": [
+        "flutter",
+        "ffi",
+        "flutter_local_notifications_platform_interface",
+        "meta",
+        "timezone",
+        "xml"
+      ],
+      "dependencyConstraints": {
+        "flutter": "any",
+        "ffi": "^2.1.2",
+        "flutter_local_notifications_platform_interface": "^12.0.0",
+        "meta": "^1.11.0",
+        "timezone": "^0.11.0",
+        "xml": ">=6.5.0 <8.0.0"
+      }
+    },
+    {
+      "name": "flutter_local_notifications_linux",
+      "version": "8.0.2",
+      "kind": "transitive",
+      "source": "hosted",
+      "dependencies": [
+        "dbus",
+        "ffi",
+        "flutter",
+        "flutter_local_notifications_platform_interface",
+        "path",
+        "xdg_directories"
+      ],
+      "directDependencies": [
+        "dbus",
+        "ffi",
+        "flutter",
+        "flutter_local_notifications_platform_interface",
+        "path",
+        "xdg_directories"
+      ],
+      "dependencyConstraints": {
+        "dbus": ">=0.7.8 <0.9.0",
+        "ffi": "^2.0.1",
+        "flutter": "any",
+        "flutter_local_notifications_platform_interface": "^12.0.0",
+        "path": "^1.8.0",
+        "xdg_directories": ">=0.2.0+1 <2.0.0"
+      }
+    }
+  ],
+  "sdks": [
+    {
+      "name": "Dart",
+      "version": "3.14.0"
+    },
+    {
+      "name": "Flutter",
+      "version": "3.50.1"
+    }
+  ],
+  "executables": [
+    "pdfrx:find_package_path",
+    "pdfrx:remove_darwin_pdfium_modules",
+    "archive:tar",
+    "xml:benchmark"
+  ]
+}
