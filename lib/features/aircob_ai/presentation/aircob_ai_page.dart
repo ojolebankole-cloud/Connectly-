@@ -482,7 +482,7 @@ class _AircobAiPageState extends ConsumerState<AircobAiPage> {
     return approved == true;
   }
 
-  Future<void> _send([String? suggestion], {String? clientRequestId}) async {
+  Future<void> _send({String? suggestion, String? clientRequestId}) async {
     final text = (suggestion ?? _input.text).trim();
     if (text.isEmpty || _loading || _recording) return;
     if (!_backendAvailable) {
@@ -1339,7 +1339,7 @@ class _AircobAiPageState extends ConsumerState<AircobAiPage> {
     if (_messages.isNotEmpty && _messages.last['role'] == 'user') {
       _messages.removeLast();
     }
-    await _send(text, clientRequestId: requestId);
+    await _send(suggestion: text, clientRequestId: requestId);
   }
 
   Future<void> _showBudgets() async {

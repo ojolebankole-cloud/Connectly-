@@ -22,22 +22,22 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-        A30000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        97C146EB1CF9000F007C117D /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-        A40000000000000000000001 = {isa = PBXGroup; children = (A40000000000000000000002 /* Flutter */, A40000000000000000000003 /* Runner */, A40000000000000000000004 /* Products */); sourceTree = "<group>"; };
-        A40000000000000000000002 /* Flutter */ = {isa = PBXGroup; children = (A20000000000000000000005 /* Debug.xcconfig */, A20000000000000000000006 /* Release.xcconfig */); path = Flutter; sourceTree = "<group>"; };
+        A40000000000000000000001 = {isa = PBXGroup; children = (9740EEB11CF90186004384FC /* Flutter */, A40000000000000000000003 /* Runner */, A40000000000000000000004 /* Products */); sourceTree = "<group>"; };
+        9740EEB11CF90186004384FC /* Flutter */ = {isa = PBXGroup; children = (A20000000000000000000005 /* Debug.xcconfig */, A20000000000000000000006 /* Release.xcconfig */); path = Flutter; sourceTree = "<group>"; };
         A40000000000000000000003 /* Runner */ = {isa = PBXGroup; children = (A20000000000000000000001 /* AppDelegate.swift */, A20000000000000000000002 /* Main.storyboard */, A20000000000000000000003 /* LaunchScreen.storyboard */, A20000000000000000000004 /* Info.plist */); path = Runner; sourceTree = "<group>"; };
         A40000000000000000000004 /* Products */ = {isa = PBXGroup; children = (A20000000000000000000007 /* Runner.app */); name = Products; sourceTree = "<group>"; };
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-        A50000000000000000000001 /* Runner */ = {isa = PBXNativeTarget; buildConfigurationList = A60000000000000000000002; buildPhases = (A70000000000000000000001 /* Flutter Build */, A30000000000000000000002 /* Sources */, A30000000000000000000001 /* Frameworks */, A30000000000000000000003 /* Resources */, A70000000000000000000002 /* Flutter Embed and Thin */); buildRules = (); dependencies = (); name = Runner; productName = Runner; productReference = A20000000000000000000007 /* Runner.app */; productType = "com.apple.product-type.application"; };
+        97C146ED1CF9000F007C117D /* Runner */ = {isa = PBXNativeTarget; buildConfigurationList = A60000000000000000000002; buildPhases = (A70000000000000000000001 /* Flutter Build */, A30000000000000000000002 /* Sources */, 97C146EB1CF9000F007C117D /* Frameworks */, A30000000000000000000003 /* Resources */, A70000000000000000000002 /* Flutter Embed and Thin */); buildRules = (); dependencies = (); name = Runner; productName = Runner; productReference = A20000000000000000000007 /* Runner.app */; productType = "com.apple.product-type.application"; };
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-        A80000000000000000000001 /* Project object */ = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600; TargetAttributes = {A50000000000000000000001 = {CreatedOnToolsVersion = 16.0; SystemCapabilities = { com.apple.Push = { enabled = 1; }; }; }; }; }; buildConfigurationList = A60000000000000000000001; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = A40000000000000000000001; productRefGroup = A40000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A50000000000000000000001); };
+        97C146E61CF9000F007C117D /* Project object */ = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600; TargetAttributes = {97C146ED1CF9000F007C117D = {CreatedOnToolsVersion = 16.0; SystemCapabilities = { com.apple.Push = { enabled = 1; }; }; }; }; }; buildConfigurationList = A60000000000000000000001; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = A40000000000000000000001; productRefGroup = A40000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (97C146ED1CF9000F007C117D); };
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
@@ -67,5 +67,5 @@
         A60000000000000000000002 /* Runner config list */ = {isa = XCConfigurationList; buildConfigurations = (AA00000000000000000000001 /* Debug Runner */, AA00000000000000000000002 /* Release Runner */, AA00000000000000000000003 /* Profile Runner */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* End XCConfigurationList section */
     };
-    rootObject = A80000000000000000000001 /* Project object */;
+    rootObject = 97C146E61CF9000F007C117D /* Project object */;
 }
