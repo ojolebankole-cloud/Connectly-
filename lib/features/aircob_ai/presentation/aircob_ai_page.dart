@@ -549,16 +549,22 @@ class _AircobAiPageState extends ConsumerState<AircobAiPage> {
             await service.grantConversationContext(privateConversationId);
       }
 
+      String? requestContextText;
+      String? requestContextConversationId;
+
+      if (shareContext && widget.initialContext != null) {
+        final context = widget.initialContext!;
+        requestContextText = context['text']?.toString();
+        requestContextConversationId =
+            context['conversationId']?.toString();
+      }
+
       final result = await service.sendStreaming(
         text,
         conversationId: _conversationId,
         contextGrantId: temporaryGrant,
-        contextText: shareContext
-            ? widget.initialContext?['text']?.toString()
-            : null,
-        contextConversationId: shareContext
-            ? widget.initialContext?['conversationId']?.toString()
-            : null,
+        contextText: requestContextText,
+        contextConversationId: requestContextConversationId,
         clientRequestId: requestId,
         cancellation: cancellation,
         onDelta: (delta) {
@@ -575,10 +581,9 @@ class _AircobAiPageState extends ConsumerState<AircobAiPage> {
       _conversationId =
           result['conversationId']?.toString() ?? _conversationId;
       if (shareContext) _contextShared = true;
-      assistantMessage
-        ..['provider'] = result['provider']
-        ..['model'] = result['model']
-        ..['fallbackUsed'] = result['fallbackUsed'] == true;
+      assistantMessage['provider'] = result['provider'];
+      assistantMessage['model'] = result['model'];
+      assistantMessage['fallbackUsed'] = result['fallbackUsed'] == true;
       if (!mounted) return;
       setState(() {});
       if (result['fallbackUsed'] == true && mounted) {
