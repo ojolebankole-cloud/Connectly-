@@ -32,13 +32,7 @@ jobs:
           if [[ ! -x android/gradlew || ! -f android/gradle/wrapper/gradle-wrapper.jar ]]; then
             TEMP_GRADLE_PROJECT="$RUNNER_TEMP/connectly-wrapper-project"
             mkdir -p "$TEMP_GRADLE_PROJECT"
-            cat > "$TEMP_GRADLE_PROJECT/build.gradle" <<'GRADLE'
-          tasks.register('wrapper', org.gradle.api.tasks.wrapper.Wrapper) {
-              gradleVersion = '8.10.2'
-              distributionType = Wrapper.DistributionType.ALL
-          }
-          GRADLE
-            gradle -p "$TEMP_GRADLE_PROJECT" wrapper
+            gradle -p "$TEMP_GRADLE_PROJECT" wrapper --gradle-version 8.10.2 --distribution-type all
             cp "$TEMP_GRADLE_PROJECT/gradlew" android/gradlew
             cp "$TEMP_GRADLE_PROJECT/gradlew.bat" android/gradlew.bat
             cp "$TEMP_GRADLE_PROJECT/gradle/wrapper/gradle-wrapper.jar" android/gradle/wrapper/gradle-wrapper.jar
