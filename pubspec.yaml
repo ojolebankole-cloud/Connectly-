@@ -46,7 +46,7 @@ dependencies:
   media_metadata: ^2.2.2
   audio_metadata_reader: ^1.8.1
   audio_session: 0.2.4
-  http: 1.5.0
+  http: ^1.6.0
   http_parser: 4.1.2
   share_plus: 11.1.0
   sqflite_sqlcipher: ^3.4.1
