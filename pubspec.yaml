@@ -3,8 +3,8 @@ description: Connectly — one platform, endless possibilities.
 publish_to: 'none'
 version: 2.1.0+210
 environment:
-  sdk: '>=3.10.0 <4.0.0'
-  flutter: '>=3.38.1'
+  sdk: '>=3.11.0 <4.0.0'
+  flutter: '>=3.41.0'
 dependencies:
   flutter:
     sdk: flutter
@@ -17,21 +17,21 @@ dependencies:
   flutter_dotenv: 5.2.1
   logger: 2.5.0
   supabase_flutter: 2.18.3
-  shared_preferences: ^2.5.5
+  shared_preferences: 2.5.5
   flutter_secure_storage: 11.2.0
   flutter_svg: 2.2.3
   file_picker: 8.1.7
-  url_launcher: ^6.3.2
+  url_launcher: 6.3.2
   webview_flutter: ^4.14.1
   video_player: 2.10.1
   video_player_win: 3.3.2
-  image: ^4.8.0
+  image: 4.8.0
   camera: 0.11.2+1
   camera_windows: 0.2.6+5
   camera_macos: 0.1.1
   ffmpeg_kit_flutter_new_full: 2.5.8
   path_provider: 2.1.5
-  crypto: 3.0.6
+  crypto: 3.0.8
   path: 1.9.1
   flutter_webrtc: 1.7.0
   flutter_callkit_incoming: ^3.1.6
@@ -46,15 +46,15 @@ dependencies:
   media_metadata: ^2.2.2
   audio_metadata_reader: ^1.8.1
   audio_session: 0.2.4
-  http: ^1.6.0
+  http: 1.6.0
   http_parser: 4.1.2
   share_plus: 11.1.0
   sqflite_sqlcipher: ^3.4.1
   cryptography: ^2.7.0
   flutter_quill: 11.4.2
   flutter_quill_extensions: 11.0.0
-  pdf: ^3.12.0
-  printing: ^5.14.3
+  pdf: 3.12.0
+  printing: 5.14.3
   pdfrx: 2.4.8
   archive: 4.0.7
   xml: 6.5.0
