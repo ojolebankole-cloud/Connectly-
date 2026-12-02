@@ -1,0 +1,131 @@
+name: iOS App Store Release Archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios-release:
+    name: Archive signed iOS release
+    runs-on: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.10'
+          channel: stable
+          cache: true
+
+      - name: Install Apple distribution signing assets
+        shell: bash
+        env:
+          IOS_DISTRIBUTION_CERTIFICATE_BASE64: ${{ secrets.IOS_DISTRIBUTION_CERTIFICATE_BASE64 }}
+          IOS_DISTRIBUTION_CERTIFICATE_PASSWORD: ${{ secrets.IOS_DISTRIBUTION_CERTIFICATE_PASSWORD }}
+          IOS_APP_STORE_PROFILE_BASE64: ${{ secrets.IOS_APP_STORE_PROFILE_BASE64 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          for name in IOS_DISTRIBUTION_CERTIFICATE_BASE64 IOS_DISTRIBUTION_CERTIFICATE_PASSWORD IOS_APP_STORE_PROFILE_BASE64 APPLE_TEAM_ID; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "Missing GitHub Actions secret: ${name}"
+              exit 1
+            fi
+          done
+
+          CERT_PATH="$RUNNER_TEMP/connectly-distribution.p12"
+          PROFILE_PATH="$RUNNER_TEMP/connectly-appstore.mobileprovision"
+          KEYCHAIN_PATH="$RUNNER_TEMP/connectly-release.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -hex 24)"
+
+          printf '%s' "$IOS_DISTRIBUTION_CERTIFICATE_BASE64" | base64 --decode > "$CERT_PATH"
+          printf '%s' "$IOS_APP_STORE_PROFILE_BASE64" | base64 --decode > "$PROFILE_PATH"
+          test -s "$CERT_PATH" && test -s "$PROFILE_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security import "$CERT_PATH" -k "$KEYCHAIN_PATH" -P "$IOS_DISTRIBUTION_CERTIFICATE_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security list-keychains -d user -s "$KEYCHAIN_PATH"
+          security default-keychain -s "$KEYCHAIN_PATH"
+
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          security cms -D -i "$PROFILE_PATH" > "$RUNNER_TEMP/connectly-profile.plist"
+          PROFILE_UUID=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$RUNNER_TEMP/connectly-profile.plist")
+          PROFILE_APP_ID=$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' "$RUNNER_TEMP/connectly-profile.plist")
+          PROFILE_TEAM=$(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$RUNNER_TEMP/connectly-profile.plist")
+          if [[ "$PROFILE_TEAM" != "$APPLE_TEAM_ID" || "$PROFILE_APP_ID" != *.com.connectly.app ]]; then
+            echo "Provisioning profile does not match team $APPLE_TEAM_ID and bundle ID com.connectly.app"
+            exit 1
+          fi
+          python3 - "$RUNNER_TEMP/connectly-profile.plist" <<'PYPROFILE'
+          import plistlib, sys
+          with open(sys.argv[1], "rb") as source:
+              profile = plistlib.load(source)
+          if profile.get("Entitlements", {}).get("get-task-allow") is not False:
+              raise SystemExit("The supplied profile is not an App Store distribution profile (get-task-allow must be false).")
+          if profile.get("ProvisionedDevices") or profile.get("ProvisionsAllDevices"):
+              raise SystemExit("The supplied profile is not an App Store distribution profile.")
+          PYPROFILE
+          cp "$PROFILE_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision"
+          echo "CONNECTLY_APPLE_TEAM_ID=$APPLE_TEAM_ID" >> "$GITHUB_ENV"
+          echo "CONNECTLY_IOS_PROFILE_UUID=$PROFILE_UUID" >> "$GITHUB_ENV"
+          echo "CONNECTLY_KEYCHAIN_PATH=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
+
+      - name: Resolve Flutter dependencies
+        run: |
+          test -s pubspec.lock || { echo "pubspec.lock is missing; run the Resolve and lock Flutter dependencies workflow and commit the generated lockfile."; exit 1; }
+          flutter pub get --enforce-lockfile
+
+      - name: Verify locked dependencies and FFmpeg notices
+        run: RELEASE_PLATFORMS=ios ./tool/verify_dependency_setup.sh
+
+      - name: Verify exact FFmpeg native license bundle
+        run: FFMPEG_PLATFORMS=ios ./tool/verify_ffmpeg_distribution.sh
+
+      - name: Verify FFmpeg iOS framework checksum is configured
+        env:
+          FFMPEG_KIT_IOS_SHA256: ${{ vars.FFMPEG_KIT_IOS_SHA256 }}
+        run: |
+          test -n "$FFMPEG_KIT_IOS_SHA256" || {
+            echo "Set the repository variable FFMPEG_KIT_IOS_SHA256 to the checksum of the exact FFmpegKit 2.5.8 iOS framework archive."
+            exit 1
+          }
+
+      - name: Create App Store export options
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          python3 - <<'PY'
+          import os, plistlib
+          options = {
+              "method": "app-store-connect",
+              "teamID": os.environ["APPLE_TEAM_ID"],
+              "signingStyle": "manual",
+              "provisioningProfiles": {
+                  "com.connectly.app": os.environ["CONNECTLY_IOS_PROFILE_UUID"]
+              },
+              "stripSwiftSymbols": True,
+              "uploadSymbols": True,
+          }
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "ConnectlyExportOptions.plist"), "wb") as f:
+              plistlib.dump(options, f)
+          PY
+
+      - name: Build signed App Store IPA
+        env:
+          FFMPEG_KIT_IOS_SHA256: ${{ vars.FFMPEG_KIT_IOS_SHA256 }}
+        run: flutter build ipa --release --dart-define=AIRCOB_API_URL=https://connectly-ai-core.ojolebankole.workers.dev --export-options-plist="$RUNNER_TEMP/ConnectlyExportOptions.plist"
+
+      - name: Upload signed iOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: connectly-ios-app-store-ipa
+          path: build/ios/ipa/*.ipa
+          if-no-files-found: error
+          retention-days: 14

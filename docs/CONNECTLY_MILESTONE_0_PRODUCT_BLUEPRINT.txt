@@ -1,0 +1,581 @@
+CONNECTLY ONE PLATFORM. ENDLESS POSSIBILITIES.
+
+MILESTONE 0 — PRODUCT BLUEPRINT Version 1.0 | 30 November 2026 Status:
+Planning document; final approval pending Constraint: Build from scratch
+to finish without paying for tools or backend services.
+
+======================================================================
+ZERO-BUDGET REQUIREMENT — NON-NEGOTIABLE
+======================================================================
+
+Connectly must use free and open-source tools wherever possible. The
+default development and testing environment must work locally without a
+paid backend, paid API, subscription, or paid hosting plan.
+
+A free/open-source licence does not mean that hosting, bandwidth,
+storage, SMS, domains, app-store distribution, or computing resources
+are free. This blueprint does NOT promise a permanently free,
+production-scale public social network.
+
+Zero-budget rules: 1. Prefer free and open-source software that can be
+self-hosted. 2. Develop and test locally first. 3. Do not make a paid
+API or paid backend a required dependency. 4. Free cloud tiers are
+optional, subject to their current quotas and terms; never assume they
+are unlimited or permanent. 5. Never enter a paid plan, start a paid
+trial, or incur a charge without explicit approval. 6. If a feature
+cannot be delivered reliably without a paid resource, defer it or keep
+it in local/private testing. 7. Keep provider integrations behind
+interfaces so a free/self-hosted alternative can be used. 8. Review each
+dependency’s current licence, maintenance, platform support, and
+resource requirements before adoption.
+
+Important platform reality: - iOS and macOS builds require macOS
+hardware or an appropriate macOS runner. - Windows desktop builds
+require Windows. - Publishing through official app stores may involve
+developer fees. - Flutter does not remove these operating-system or
+distribution requirements. The project must not pretend these costs or
+requirements do not exist.
+
+======================================================================
+PHASE 0.1 — PRODUCT REQUIREMENTS STATUS: DOCUMENTED
+======================================================================
+
+Product definition: Connectly is a cross-platform social networking,
+communication, entertainment, creativity, and productivity application
+for Android, iOS, Windows, and macOS.
+
+Primary framework: Flutter Primary language: Dart
+
+Vision: Bring social interaction, private communication, short-form
+content, creative tools, AI assistance, music playback, and document
+productivity into one coherent application with a premium Liquid Glass
+design language.
+
+Product principles: - Useful, working functionality before feature
+count. - Quality and reliability before speed. - Privacy and security
+from the beginning. - Consistent visual identity across platforms. -
+Adapt layouts to each platform rather than stretching mobile screens. -
+No fake functionality or unsupported completion claims. - Deliver the
+product in small, reviewable phases.
+
+Major product areas:
+
+A. Social networking - User profiles, home feed, posts, photos, videos,
+likes, reactions, comments, replies, followers, following, saved posts,
+Stories, Moments, search, and discovery.
+
+B. Communication - One-to-one messaging, group messaging, attachments,
+reactions, replies, delivery/read receipts, typing indicators, voice
+calls, video calls, communities, and channels.
+
+C. AI Companion - Text conversations, conversation history, writing
+assistance, summarization, translation, optional image understanding,
+optional voice interaction, and content/document assistance.
+
+D. Music - Local audio playback, playlists, queue, repeat, shuffle,
+favourites, recently played, background playback, and media controls
+where supported. Commercial catalogues require appropriate licensing.
+The initial player will focus on user-owned or legally usable audio.
+
+E. Camera and effects - Photo capture, video recording, camera
+switching, flash, timer, zoom where supported, filters, colour effects,
+text, stickers, drawing, preview, save, and share.
+
+F. Video editor - Media import, timeline, trimming, splitting, clip
+arrangement, merging, crop, rotate, speed, transitions, text, stickers,
+audio tracks, voice-over, colour adjustments, export, and publishing to
+Moments. Advanced editing is a major subsystem and must be developed
+incrementally.
+
+G. Journal and document workspace - Journal entries, rich-text editing,
+headings, formatting, images, attachments, folders, search, autosave,
+PDF viewing/creation, TXT, DOCX import/export where free libraries
+provide adequate support, printing, and file sharing. Full DOCX
+compatibility must not be promised without testing.
+
+H. Safety and administration - Reports, blocking, moderation, admin
+roles, permissions, audit logs, and abuse prevention.
+
+Target users: General consumers, friends, creators, communities, and
+people seeking communication, entertainment, and productivity tools in
+one platform.
+
+======================================================================
+PHASE 0.2 — FUNCTIONAL REQUIREMENTS STATUS: DOCUMENTED
+======================================================================
+
+Accounts and identity: - Registration and sign-in. - Profile creation
+and editing. - Profile image and biography. - Session and device
+management. - Secure account recovery. - Email verification only when a
+genuinely free delivery option is available and suitable. - SMS
+verification is not assumed free and must not be a mandatory initial
+dependency.
+
+Social feed: - Create, edit, and delete posts. - Publish text, images,
+and supported video. - React, comment, reply, follow, unfollow, save,
+and report. - Apply visibility and privacy controls. - Begin with
+chronological or simple rule-based feed ordering before advanced
+recommendation systems.
+
+Stories: - Photo/video creation and full-screen viewing. - Reactions,
+replies, viewer lists, audience controls, archive option. - Automatic
+24-hour expiration enforced by backend logic.
+
+Moments: - Vertical video playback and publishing. - Captions, hashtags,
+mentions, likes, comments, shares, bookmarks. - Creator profiles,
+following/discovery feeds, reporting. - Upload limits and media
+processing controls are required because storage and bandwidth are
+expensive resources.
+
+Messaging: - One-to-one and group conversations. - Persistent
+server-side message storage. - Unique IDs, server timestamps, idempotent
+send operations. - Replies, reactions, edit/delete rules, attachments. -
+Delivery/read receipts and typing indicators. - Offline composition and
+synchronization after reconnection. - Multi-device synchronization. A
+WebSocket connection alone is not a message store. Persist messages
+before acknowledging successful server acceptance.
+
+Calls: - Call signalling, microphone/camera controls, permissions,
+network recovery, notifications where supported, group calls later. -
+WebRTC software may be free, but reliable public calls can require TURN
+relay infrastructure and bandwidth. No free public TURN service is
+assumed.
+
+AI Companion: - Provider-independent integration. - Prefer locally run
+open-weight models where hardware permits. - Optional free inference
+services only within their current terms and quotas. - AI is optional
+and must not block the rest of the application. - No private messages,
+documents, or personal data may be sent to an AI service without clear
+user action and permission. - Local AI may be slow or unavailable on
+lower-powered devices.
+
+Music: - Start with local files and legally usable audio. - Validate
+background playback, audio focus, and media controls on each platform. -
+Do not stream commercial music without rights.
+
+Camera/editor: - Build capture, preview, basic editing, timeline, audio,
+effects, and export as separate phases. - Validate device and
+operating-system capabilities individually.
+
+Journal/documents: - Protect user files and prevent silent data loss. -
+Provide clear saving, error, and recovery states. - Start with reliable
+editing, local storage, PDF, and text support. - Add DOCX compatibility
+incrementally.
+
+======================================================================
+PHASE 0.3 — SYSTEM ARCHITECTURE STATUS: PROPOSED
+======================================================================
+
+Flutter application architecture: - Feature-first modular structure. -
+MVVM-style presentation layer. - Repository pattern for data access. -
+Services for platform and external operations. - Riverpod for state
+management/dependency provision. - GoRouter for navigation. - Immutable
+models where practical. - Clear separation of UI, domain rules, and data
+access.
+
+Proposed structure:
+
+connectly/ lib/ app/ routing/ bootstrap/ configuration/ core/ errors/
+logging/ networking/ storage/ security/ utilities/ design_system/
+tokens/ themes/ components/ effects/ typography/ features/
+authentication/ profiles/ feed/ stories/ moments/ messaging/
+communities/ calls/ ai_companion/ music/ camera/ video_editor/ journal/
+notifications/ settings/ platform/ android/ ios/ windows/ macos/ test/
+integration_test/
+
+This is a proposed structure, not an existing project.
+
+Local-first behaviour: - Cache appropriate data. - Save drafts
+locally. - Queue retryable operations. - Synchronize after
+reconnection. - Resolve conflicts explicitly. - Never silently overwrite
+user content.
+
+Testing: - Unit tests for business rules. - Widget tests for UI. -
+Integration tests for user flows. - Backend/API tests. - Database
+migration tests. - Platform-specific manual tests. - Performance and
+regression tests.
+
+======================================================================
+PHASE 0.4 — BACKEND ARCHITECTURE STATUS: PROPOSED — FREE/OPEN-SOURCE
+FIRST
+======================================================================
+
+Recommended initial backend: - Kotlin - Ktor - REST APIs - WebSockets -
+PostgreSQL - Redis only when justified - Local filesystem/object storage
+behind an abstraction - Background worker processes
+
+Start with a modular monolith, not many microservices. This reduces
+operational complexity and resource requirements.
+
+Backend modules: - Authentication and accounts - Profiles - Social
+graph - Posts and feed - Stories - Moments - Messaging - Communities and
+channels - Media - Notifications - AI integration gateway - Music
+metadata/playlists - Journal/documents - Moderation and administration
+
+REST handles normal request/response operations. WebSockets handle
+real-time events such as messaging, typing, presence, and call
+signalling. All endpoints require server-side authorization, validation,
+and rate limiting.
+
+Free/open-source components to evaluate: - PostgreSQL: relational
+database. - Ktor: backend framework. - Redis: optional cache/temporary
+coordination. - SQLite: local database. - FFmpeg: media processing;
+review build configuration and applicable LGPL/GPL obligations. - Docker
+Engine or suitable free container tooling for local work. - Caddy or
+Nginx: reverse proxy. - Prometheus and Grafana: monitoring; review
+edition/licence terms. - Git: version control. - GitHub Actions: only
+within applicable free quotas and terms. - MinIO or another
+S3-compatible self-hosted option: verify current licence and terms
+before adoption.
+
+Do not adopt a component until its licence, maintenance status, platform
+support, and resource requirements have been checked.
+
+Zero-cost deployment stages: 1. Development: run backend/database
+locally; use local file storage and test media. 2. Demonstration: use
+hardware already available or donated resources. Check network capacity
+and permissions before exposing services. 3. Public production: no
+permanent free-hosting guarantee is possible. If free infrastructure is
+unavailable, keep the system in private testing or use explicitly
+donated infrastructure.
+
+Do not make paid AI, database, storage, messaging, analytics, or video
+processing APIs mandatory. Optional integrations must have documented
+free/self-hosted alternatives.
+
+Reliability: Use database transactions and a transactional outbox for
+important events. For a message, persist it and its event
+transactionally, then process delivery asynchronously. Do not rely on
+one live socket for durability.
+
+======================================================================
+PHASE 0.5 — DATABASE ARCHITECTURE STATUS: LOGICAL MODEL PROPOSED; NO
+DATABASE CREATED
+======================================================================
+
+Primary backend database: PostgreSQL. Local application database:
+SQLite.
+
+Logical data areas and proposed tables:
+
+Identity: - users - accounts - sessions - devices
+
+Profiles: - profiles - profile_media - profile_preferences
+
+Social: - follows - follow_requests - posts - post_media - comments -
+reactions - saved_posts
+
+Stories: - stories - story_media - story_views - story_reactions
+
+Moments: - moments - moment_media - moment_views - moment_interactions
+
+Messaging: - conversations - conversation_members - messages -
+message_attachments - message_receipts - device_key_records, if
+end-to-end encryption is adopted
+
+Communities: - communities - community_members - channels -
+channel_messages - roles and permissions
+
+Media: - media_assets - media_variants - upload_sessions -
+processing_jobs
+
+Notifications: - notifications - device_tokens -
+notification_preferences
+
+AI: - ai_conversations - ai_messages - ai_usage_records -
+user_ai_permissions
+
+Music: - playlists - playlist_items - listening_history - track_metadata
+
+Journal: - document_folders - documents - document_versions -
+document_attachments
+
+Safety/admin: - reports - moderation_actions - admin_roles - audit_logs
+
+This is a logical model, not a physical schema or completed migration.
+Exact columns, types, constraints, indexes, foreign keys, retention
+rules, and access policies must be specified before implementation.
+
+Database rules: - Stable internal identifiers. - Foreign keys and
+constraints. - Index common query paths. - Paginate large collections. -
+Use transactions for related writes. - Version all schema changes
+through migrations. - Do not store large media binaries in relational
+tables. - Define retention/deletion policies. - Back up data and test
+restoration. - Redis is not permanent storage.
+
+Media files should live in file/object storage; PostgreSQL stores
+metadata and ownership. Use local disk behind a storage interface in
+development so the storage implementation can later be replaced.
+
+End-to-end encryption affects message storage, search, backups,
+moderation, and multi-device key management. Decide the encryption
+design before finalizing messaging schema.
+
+======================================================================
+PHASE 0.6 — FOUR-PLATFORM STRATEGY STATUS: PLANNED
+======================================================================
+
+Shared code: - Domain logic - Repositories - API clients - Models -
+Authentication - Messaging logic - State management - Design tokens -
+Reusable UI components where appropriate
+
+Android-specific considerations: - Camera/microphone permissions. -
+Notifications. - Background execution restrictions. - Audio controls. -
+File access.
+
+iOS-specific considerations: - Camera/microphone permissions. - APNs
+configuration. - Background execution restrictions. - Audio session. -
+File access and app sandbox.
+
+Windows-specific considerations: - Window management. - Keyboard
+shortcuts. - File dialogs. - Audio/video devices. - Desktop
+notifications.
+
+macOS-specific considerations: - Window management. - File access
+permissions. - Camera/microphone permissions. - Audio/video devices. -
+Notifications and signing.
+
+Mobile layout: - Touch-first navigation. - Compact layouts. - Suitable
+bottom navigation. - Gesture-aware interaction.
+
+Desktop layout: - Sidebar navigation. - Multi-column messaging. -
+Resizable layouts. - Keyboard shortcuts. - Desktop file handling.
+
+Flutter does not eliminate native build requirements. iOS/macOS require
+macOS; Windows desktop builds require Windows. CI allowances may be
+limited. Do not incur runner charges. Maintain a capability matrix:
+Supported and tested / Supported with limitations / Not implemented /
+Unsupported.
+
+======================================================================
+PHASE 0.7 — SECURITY ARCHITECTURE STATUS: REQUIREMENTS DOCUMENTED
+======================================================================
+
+Principles: - Secure defaults. - Least privilege. - Server-side
+authorization. - Data minimization. - Secure secret handling. - Input
+validation. - Rate limiting. - Auditable admin actions. - User privacy
+controls. - Safe file handling.
+
+Authentication: - Use a maintained implementation. - Hash passwords
+using a recognised password-hashing algorithm. - Never store plaintext
+passwords. - Protect sessions and refresh tokens. - Support session
+revocation. - Use platform-secure credential storage. - Never embed
+server secrets in the Flutter app.
+
+Network and storage: - HTTPS in deployment. - Encrypt sensitive data at
+rest where supported. - Validate uploaded file type and size. - Use
+random storage object identifiers. - Enforce ownership and access
+control. - Do not expose private content through public storage. - Use
+short-lived access links where suitable.
+
+End-to-end encryption: - Treat as a dedicated high-complexity project. -
+Use established, reviewed protocols and libraries. - Never invent
+cryptography. - Decide device identity, key registration, multi-device
+distribution, device revocation, encrypted backups, recovery, metadata
+visibility, and abuse-reporting behaviour before implementation.
+
+Privacy controls: - Profile visibility. - Story audience. - Who can
+message the user. - Activity visibility. - Blocking/restriction. - AI
+access to selected data. - Data export and account deletion.
+
+Administration: - Separate admin roles from ordinary users. -
+Least-privilege permissions. - Audit logs. - Strong protection for
+privileged sessions.
+
+Use recognised guidance such as OWASP MASVS and relevant OWASP
+application-security guidance. Security testing is continuous.
+
+======================================================================
+PHASE 0.8 — DEVELOPMENT ENVIRONMENT AND TOOLING STATUS: FREE-FIRST PLAN
+DOCUMENTED
+======================================================================
+
+Free-first tool candidates:
+
+Application: - Flutter SDK - Dart SDK - VS Code or Android Studio
+
+Backend: - JDK - Kotlin - Ktor - Gradle
+
+Database/infrastructure: - PostgreSQL - SQLite - Redis when needed -
+Docker-compatible local tooling - Local filesystem storage
+
+Source control/CI: - Git - GitHub or another Git hosting service -
+GitHub Actions within free limits, or local build scripts
+
+Testing: - Flutter test tools - Dart analyzer - Kotlin test tools -
+Database migration tests - API integration tests - Free/local API
+testing tools, after checking current terms
+
+Media: - FFmpeg - Native platform capabilities when needed
+
+Documentation: - Plain text and Markdown - Architecture Decision
+Records - Version-controlled API specifications
+
+Maintain separate configurations for local development, automated
+testing, demonstration, and production if deployed.
+
+Never commit passwords, tokens, signing keys, or production secrets.
+
+Git workflow: - main: stable approved code. - develop: integrated
+development if needed. - short-lived feature branches. - focused
+commits. - milestone tags/checkpoints.
+
+Every phase report must state: - Files inspected and changed. -
+Dependencies added/removed. - Tests actually run. - Build results. -
+Known limitations. - Recovery/rollback approach.
+
+Validation tools may include dart format, flutter analyze, flutter test,
+platform-specific builds, Gradle tests, static analysis, API tests, and
+database migration tests. Report success only when a command was
+actually run and its result inspected.
+
+Before adding any tool/service: 1. Check licence. 2. Check
+free/open-source status. 3. Check free-tier limits and restrictions. 4.
+Check whether payment details are required. 5. Check self-hosting
+options. 6. Identify a free fallback. 7. Record the decision.
+
+A paid trial is not a permanently free service.
+
+======================================================================
+PHASE 0.9 — DESIGN SYSTEM SPECIFICATION STATUS: VISUAL DIRECTION AND
+COMPONENT PLAN DOCUMENTED
+======================================================================
+
+Primary visual reference: The user-provided three-phone image is
+Connectly’s primary visual reference.
+
+Visual direction: Premium Liquid Glass.
+
+Characteristics: - Frosted glass surfaces. - Controlled translucency. -
+Background blur. - Layered interface elements. - Floating navigation and
+controls. - Soft shadows. - Smooth transitions. - Elegant typography. -
+Clean spacing. - Light and dark themes.
+
+Reference mapping: - Left phone: Home feed and Stories direction. -
+Middle phone: Moments full-screen content direction. - Right phone: User
+profile and media gallery direction.
+
+Extend the same design language to messaging, communities, camera, video
+editor, journal, music, and settings. Preserve Connectly’s own brand
+identity; do not copy another product’s logos or protected assets.
+
+Design tokens: - Brand colours and light/dark palettes. - Typography
+scale and weights. - Spacing. - Corner radii. - Shadows/elevation. -
+Blur strengths and opacity. - Motion durations and curves. - Responsive
+breakpoints.
+
+Reusable components: - Glass surfaces. - Navigation bars and sidebars. -
+Buttons and icon buttons. - Text fields. - Cards. - Dialogs and bottom
+sheets. - Menus. - Avatars. - Media containers. - Loading, empty, and
+error states. - Notifications/toasts.
+
+Performance/accessibility: - Do not blur every layer. - Use controlled
+effects and lower-cost fallbacks. - Maintain readable contrast. -
+Provide accessible labels. - Support scalable text and keyboard
+navigation where appropriate. - Consider reduced motion and touch target
+sizes. - Adapt layouts to mobile and desktop.
+
+Screen approval process: Specify, design, review against the reference,
+approve, implement, and test each major screen. Do not casually redesign
+approved screens.
+
+======================================================================
+PHASE 0.10 — FINAL BLUEPRINT APPROVAL STATUS: PENDING USER APPROVAL
+======================================================================
+
+Current phase status: 0.1 Product requirements — DOCUMENTED. 0.2
+Functional requirements — DOCUMENTED. 0.3 System architecture —
+PROPOSED. 0.4 Backend architecture — PROPOSED. 0.5 Database architecture
+— LOGICAL MODEL PROPOSED. 0.6 Four-platform strategy — PLANNED. 0.7
+Security architecture — REQUIREMENTS DOCUMENTED. 0.8 Development
+environment/tooling — FREE-FIRST PLAN DOCUMENTED. 0.9 Design system —
+VISUAL DIRECTION AND COMPONENT PLAN DOCUMENTED. 0.10 Final approval —
+PENDING.
+
+This blueprint does NOT claim that: - A Flutter project has been
+created. - A backend has been implemented. - A database or migrations
+have been created. - APIs or authentication work. - Messaging, calls, or
+media processing work. - Any platform build has succeeded. - Security
+has been audited. - Liquid Glass components have been implemented. -
+Hosting has been deployed.
+
+Before application implementation, prepare and approve: - Detailed
+database relationships and data dictionary. - API endpoint
+specification. - WebSocket event specification. - Authentication/session
+flows. - Message delivery and synchronization design. - Media upload and
+processing design. - AI provider and privacy boundaries. - Encryption
+decision and threat model. - Platform capability matrix. - Design tokens
+and first-screen specifications. - Free infrastructure inventory and
+resource limits.
+
+Approval requires acceptance of product scope, technology direction,
+zero-budget limitations, backend/database approach, platform
+limitations, security requirements, design direction, and phased
+workflow.
+
+If a technology fails licence, free-use, or platform validation, replace
+it with a suitable free alternative before implementation.
+
+======================================================================
+DEVELOPMENT METHOD — PROMPT PHASE BY PHASE
+======================================================================
+
+Every implementation phase follows this cycle:
+
+1.  INSPECT — inspect the real repository and current state.
+2.  PLAN — define scope, files, dependencies, risks, and acceptance
+    criteria.
+3.  IMPLEMENT — make only approved changes.
+4.  VALIDATE — run tests, analysis, and builds where possible.
+5.  FIX — resolve discovered issues.
+6.  REPORT — list actual changes, test results, and limitations.
+7.  CHECKPOINT — commit or back up before proceeding.
+
+Rules: - Never build the entire app in one prompt. - Do not mix
+unrelated features. - Inspect before modifying or replacing files. -
+Never claim a test/build passed unless it was run. - A UI alone does not
+mean a feature is complete. - Preserve previously completed
+functionality. - Do not introduce paid services. - Ask for approval
+before changing architecture, scope, or cost. - Keep a written record of
+decisions and phase status.
+
+======================================================================
+HONEST ZERO-BUDGET FEASIBILITY REPORT
+======================================================================
+
+Reasonably possible without paying, using suitable existing hardware: -
+Planning and documentation. - Flutter/Dart application development. -
+Kotlin/Ktor backend development. - PostgreSQL and SQLite development. -
+Local backend and database testing. - Open-source media-processing
+prototypes. - Local camera and editing prototypes. - Local music
+playback. - Basic document/PDF functionality using suitable free
+libraries. - Git version control. - Limited CI within available free
+allowances. - Self-hosted demonstrations on hardware already available.
+
+Not guaranteed free: - Public production hosting at scale. - High-volume
+image/video storage and bandwidth. - CDN delivery. - SMS verification. -
+Commercial music licences/catalogues. - Hosted AI inference. - Reliable
+public TURN relay capacity. - Unlimited CI/build minutes. - Apple
+Developer Program and app-store distribution. - Domain registration. -
+Large-scale backups and monitoring. - Dedicated servers or GPU hardware.
+
+Zero-budget operating rule: If a feature needs a paid resource and no
+practical free or self-hosted alternative exists, defer it or keep it in
+local/private testing. Never incur a charge without explicit approval.
+
+======================================================================
+FINAL PROJECT STATEMENT
+======================================================================
+
+Connectly will be built from scratch through controlled, reviewable
+phases. The project prioritizes excellent user experience, premium
+Liquid Glass design, maintainable architecture, reliable communication,
+privacy, security, cross-platform quality, free/open-source tooling, and
+honest testing.
+
+The goal is not merely to create a large application.
+
+The goal is to build a dependable, beautiful, and genuinely useful
+social networking ecosystem while respecting the zero-budget constraint.
+
+END OF CONNECTLY MILESTONE 0 PRODUCT BLUEPRINT

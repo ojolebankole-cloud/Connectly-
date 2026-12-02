@@ -1,0 +1,4 @@
+drop policy if exists "message edit own" on public.messages;
+create policy "message edit own" on public.messages for update to authenticated using(sender_id=(select auth.uid()) and deleted_at is null and exists(select 1 from public.conversation_members m where m.conversation_id=public.messages.conversation_id and m.user_id=(select auth.uid()))) with check(sender_id=(select auth.uid()) and exists(select 1 from public.conversation_members m where m.conversation_id=public.messages.conversation_id and m.user_id=(select auth.uid())));
+drop policy if exists "member update self" on public.conversation_members;
+create policy "member update self" on public.conversation_members for update to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()) and exists(select 1 from public.conversations c where c.id=public.conversation_members.conversation_id and (c.user_a=(select auth.uid()) or c.user_b=(select auth.uid()))));

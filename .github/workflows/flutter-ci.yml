@@ -1,0 +1,81 @@
+name: Flutter CI
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.10'
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle wrapper generator
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Generate missing Android Gradle wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -x android/gradlew || ! -f android/gradle/wrapper/gradle-wrapper.jar ]]; then
+            TEMP_GRADLE_PROJECT="$RUNNER_TEMP/connectly-wrapper-project"
+            mkdir -p "$TEMP_GRADLE_PROJECT"
+            cat > "$TEMP_GRADLE_PROJECT/build.gradle" <<'GRADLE'
+          tasks.register('wrapper', org.gradle.api.tasks.wrapper.Wrapper) {
+              gradleVersion = '8.10.2'
+              distributionType = Wrapper.DistributionType.ALL
+          }
+          GRADLE
+            gradle -p "$TEMP_GRADLE_PROJECT" wrapper
+            cp "$TEMP_GRADLE_PROJECT/gradlew" android/gradlew
+            cp "$TEMP_GRADLE_PROJECT/gradlew.bat" android/gradlew.bat
+            cp "$TEMP_GRADLE_PROJECT/gradle/wrapper/gradle-wrapper.jar" android/gradle/wrapper/gradle-wrapper.jar
+            chmod +x android/gradlew
+          fi
+      - run: |
+          test -s pubspec.lock || { echo "pubspec.lock is missing; run the Resolve and lock Flutter dependencies workflow and commit the generated lockfile."; exit 1; }
+          flutter pub get --enforce-lockfile
+      - run: dart format lib test
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test --coverage
+      - run: flutter build apk --debug
+  windows-build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.10'
+          channel: stable
+          cache: true
+      - run: |
+          test -s pubspec.lock || { echo "pubspec.lock is missing; run the Resolve and lock Flutter dependencies workflow and commit the generated lockfile."; exit 1; }
+          flutter pub get --enforce-lockfile
+      - run: flutter build windows --debug
+  apple-builds:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.10'
+          channel: stable
+          cache: true
+      - run: |
+          test -s pubspec.lock || { echo "pubspec.lock is missing; run the Resolve and lock Flutter dependencies workflow and commit the generated lockfile."; exit 1; }
+          flutter pub get --enforce-lockfile
+      - run: flutter build ios --no-codesign
+      - run: flutter build macos --debug

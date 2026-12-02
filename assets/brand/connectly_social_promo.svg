@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06191e"/><stop offset="1" stop-color="#176b67"/></linearGradient><radialGradient id="g"><stop stop-color="#6fe0cf" stop-opacity=".55"/><stop offset="1" stop-color="#6fe0cf" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1080" rx="56" fill="url(#b)"/><circle cx="780" cy="420" r="420" fill="url(#g)"/>
+<g stroke="#c2f7ed" stroke-width="3" opacity=".35" fill="none"><path d="M620 230L790 360L930 240M620 230L570 500L790 360L920 610L570 500"/><circle cx="620" cy="230" r="12"/><circle cx="790" cy="360" r="12"/><circle cx="930" cy="240" r="12"/><circle cx="570" cy="500" r="12"/><circle cx="920" cy="610" r="12"/></g>
+<rect x="110" y="140" width="142" height="142" rx="38" fill="none" stroke="#fff" stroke-width="10"/><path d="M145 185h72M145 213h72M145 241h45" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+<text x="110" y="430" font-family="Arial,sans-serif" font-size="102" font-weight="700" fill="#fff">Connectly</text>
+<text x="116" y="515" font-family="Arial,sans-serif" font-size="38" fill="#d9f7f1">One platform. Endless possibilities.</text>
+<text x="116" y="875" font-family="Arial,sans-serif" font-size="24" letter-spacing="8" fill="#b9e7df">CONNECT · CREATE · SHARE</text>
+<text x="116" y="940" font-family="Arial,sans-serif" font-size="20" letter-spacing="5" fill="#b9e7df">BY KOLEDEV</text></svg>

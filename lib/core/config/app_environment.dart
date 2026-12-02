@@ -1,0 +1,61 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
+import '../security/security_rules.dart';
+
+abstract final class AppEnvironment {
+  static bool _loaded = false;
+
+  // Connectly's Supabase publishable key is designed for use in client apps.
+  // RLS is the security boundary; never replace this with a secret/service key.
+  static const String _defaultSupabaseUrl = 'https://bgribwhwsdpidawbevcg.supabase.co';
+  static const String _defaultSupabasePublishableKey = 'sb_publishable_wigiz8el262e0GeVQCtuDQ_yyS5kSLf';
+
+  static Future<void> load() async {
+    if (_loaded) return;
+    try {
+      await dotenv.load(fileName: '.env');
+    } catch (_) {
+      // A missing optional .env asset is supported; public compile-time defaults remain available.
+    }
+    _loaded = true;
+  }
+
+  static String get appName => _read('APP_NAME', 'Connectly');
+  static String get environment => _read('APP_ENV', 'development');
+  static String get apiBaseUrl {
+    final value = _read('API_BASE_URL', 'http://localhost:8080');
+    if (!ConnectlySecurityRules.isAllowedBackendUrl(value, allowLoopback: kDebugMode)) {
+      throw StateError('Connectly API endpoints must use HTTPS outside localhost development.');
+    }
+    return value;
+  }
+  static const String _compiledAircobApiUrl = String.fromEnvironment('AIRCOB_API_URL');
+  static String get aircobApiUrl {
+    final value = _compiledAircobApiUrl.isNotEmpty ? _compiledAircobApiUrl : _read('AIRCOB_API_URL', '');
+    if (value.isNotEmpty && !ConnectlySecurityRules.isAllowedBackendUrl(value, allowLoopback: kDebugMode)) {
+      throw StateError('Aircob AI endpoints must use HTTPS outside localhost development.');
+    }
+    return value;
+  }
+  static bool get showDebugBanner => kDebugMode && _read('ENABLE_DEBUG_BANNER', 'true').toLowerCase() == 'true';
+  static const String _compiledSupabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  static const String _compiledSupabasePublishableKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+  static String get supabaseUrl {
+    final value = _compiledSupabaseUrl.isNotEmpty ? _compiledSupabaseUrl : _read('SUPABASE_URL', _defaultSupabaseUrl);
+    if (!ConnectlySecurityRules.isAllowedBackendUrl(value, allowLoopback: kDebugMode)) {
+      throw StateError('Connectly requires HTTPS for its Supabase endpoint. Only localhost development endpoints may use HTTP.');
+    }
+    return value;
+  }
+  static String get supabasePublishableKey => _compiledSupabasePublishableKey.isNotEmpty ? _compiledSupabasePublishableKey : _read('SUPABASE_PUBLISHABLE_KEY', _defaultSupabasePublishableKey);
+  static String get turnstileSiteKey => const String.fromEnvironment('TURNSTILE_SITE_KEY').isNotEmpty ? const String.fromEnvironment('TURNSTILE_SITE_KEY') : _read('TURNSTILE_SITE_KEY', '');
+  static String get turnstileOrigin => const String.fromEnvironment('TURNSTILE_ORIGIN').isNotEmpty ? const String.fromEnvironment('TURNSTILE_ORIGIN') : _read('TURNSTILE_ORIGIN', '');
+  static bool get turnstileEnabled => turnstileSiteKey.isNotEmpty && turnstileOrigin.isNotEmpty;
+
+  static String _read(String key, String fallback) {
+    final String? value = dotenv.env[key];
+    if (value == null || value.trim().isEmpty) return fallback;
+    return value.trim();
+  }
+}

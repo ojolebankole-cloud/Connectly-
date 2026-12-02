@@ -1,0 +1,11 @@
+create table public.moment_views(moment_id uuid not null references public.moments(id) on delete cascade,user_id uuid not null references public.profiles(id) on delete cascade,viewed_at timestamptz not null default now(),primary key(moment_id,user_id));
+create table public.moment_shares(moment_id uuid not null references public.moments(id) on delete cascade,user_id uuid not null references public.profiles(id) on delete cascade,shared_at timestamptz not null default now(),primary key(moment_id,user_id));
+alter table public.moment_views enable row level security; alter table public.moment_shares enable row level security;
+create policy moment_views_insert_self on public.moment_views for insert to authenticated with check(user_id=(select auth.uid()) and exists(select 1 from public.moments m where m.id=moment_id and private.can_view_moment(m.id,m.creator_id,m.visibility,m.moderation_status)));
+create policy moment_shares_insert_self on public.moment_shares for insert to authenticated with check(user_id=(select auth.uid()) and exists(select 1 from public.moments m where m.id=moment_id and private.can_view_moment(m.id,m.creator_id,m.visibility,m.moderation_status)));
+revoke all on public.moment_views,public.moment_shares from public,anon,authenticated; grant insert on public.moment_views,public.moment_shares to authenticated;
+create or replace function private.sync_moment_view_share_counts() returns trigger language plpgsql security definer set search_path='' as $$ begin if tg_table_name='moment_views' then update public.moments set view_count=view_count+1 where id=new.moment_id; else update public.moments set share_count=share_count+1 where id=new.moment_id; end if; return new; end; $$;
+revoke all on function private.sync_moment_view_share_counts() from public,anon,authenticated;
+create trigger moment_view_count after insert on public.moment_views for each row execute function private.sync_moment_view_share_counts();
+create trigger moment_share_count after insert on public.moment_shares for each row execute function private.sync_moment_view_share_counts();
+drop function if exists public.increment_moment_view_count(uuid); drop function if exists public.increment_moment_share_count(uuid); drop function if exists private.increment_moment_view_count(uuid); drop function if exists private.increment_moment_share_count(uuid);

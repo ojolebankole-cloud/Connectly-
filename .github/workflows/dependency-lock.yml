@@ -1,0 +1,44 @@
+name: Resolve and lock Flutter dependencies
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    name: Resolve pinned dependency graph
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up the minimum supported Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.10'
+          channel: stable
+          cache: true
+
+      - name: Verify SDK and resolve exact dependency graph
+        run: |
+          set -euo pipefail
+          flutter --version
+          flutter pub get
+          test -s pubspec.lock
+          dart pub deps --style=compact > dependency-resolution.txt
+          dart pub deps --json > dependency-graph.json
+          python3 tool/collect_package_licenses.py
+
+      - name: Upload lockfile and dependency report
+        uses: actions/upload-artifact@v4
+        with:
+          name: connectly-dependency-lock
+          path: |
+            pubspec.lock
+            dependency-resolution.txt
+            dependency-graph.json
+            assets/licenses/dependencies/**
+          if-no-files-found: error
+          retention-days: 14

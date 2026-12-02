@@ -1,0 +1,105 @@
+import java.util.Properties
+
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+if (file("google-services.json").exists()) {
+    apply plugin: "com.google.gms.google-services"
+}
+
+// Release credentials are read from the CI environment first, then from the
+// ignored android/key.properties file for local release builds.
+def signingProperties = new Properties()
+def signingPropertiesFile = rootProject.file("key.properties")
+if (signingPropertiesFile.exists()) {
+    signingPropertiesFile.withInputStream { signingProperties.load(it) }
+}
+
+def signingValue = { String environmentName, String propertyName ->
+    System.getenv(environmentName) ?: signingProperties.getProperty(propertyName)
+}
+
+def releaseStorePath = signingValue("ANDROID_KEYSTORE_PATH", "storeFile")
+def releaseStorePassword = signingValue("ANDROID_STORE_PASSWORD", "storePassword")
+def releaseKeyAlias = signingValue("ANDROID_KEY_ALIAS", "keyAlias")
+def releaseKeyPassword = signingValue("ANDROID_KEY_PASSWORD", "keyPassword")
+def releaseStoreFile = releaseStorePath ? rootProject.file(releaseStorePath) : null
+
+def releaseSigningConfigured = releaseStoreFile != null &&
+    releaseStorePassword && releaseKeyAlias && releaseKeyPassword
+
+android {
+    namespace "com.connectly.app"
+    compileSdk flutter.compileSdkVersion
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = "17" }
+
+    defaultConfig {
+        applicationId "com.connectly.app"
+        minSdk 24
+        targetSdk flutter.targetSdkVersion
+        versionCode flutter.versionCode
+        versionName flutter.versionName
+    }
+
+    signingConfigs {
+        release {
+            // Deliberately leave the config empty when credentials are absent.
+            // verifyReleaseSigning below prevents an unsigned or debug-signed
+            // release from being packaged.
+            if (releaseSigningConfigured) {
+                storeFile releaseStoreFile
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            // Debug builds keep Android's normal debug signing behaviour.
+        }
+    }
+}
+
+dependencies { coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.5" }
+
+flutter { source "../.." }
+
+tasks.register("verifyReleaseSigning") {
+    group = "verification"
+    description = "Ensures release artifacts use the configured Connectly upload key."
+    doLast {
+        def missing = []
+        if (!releaseStorePath) missing << "ANDROID_KEYSTORE_PATH / storeFile"
+        if (!releaseStorePassword) missing << "ANDROID_STORE_PASSWORD / storePassword"
+        if (!releaseKeyAlias) missing << "ANDROID_KEY_ALIAS / keyAlias"
+        if (!releaseKeyPassword) missing << "ANDROID_KEY_PASSWORD / keyPassword"
+        if (missing) {
+            throw new GradleException("Release signing is not configured. Missing: ${missing.join(', ')}. Debug signing is never used for release builds.")
+        }
+        if (!releaseStoreFile.isFile()) {
+            throw new GradleException("Android upload keystore does not exist: ${releaseStoreFile}")
+        }
+    }
+}
+
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    dependsOn(tasks.named("verifyReleaseSigning"))
+}

@@ -1,0 +1,1266 @@
+CONNECTLY
+
+One Platform. Endless Possibilities.
+
+Product: Connectly Product Type: Social Networking, Communication,
+Entertainment and Productivity Platform Primary Framework: Flutter
+Programming Language: Dart Target Platforms: Android, iOS, Windows and
+macOS Development Methodology: Phased, milestone-based development
+Design Direction: Premium Liquid Glass UI
+
+------------------------------------------------------------------------
+
+PART 1 — PRODUCT VISION
+
+1.1 What is Connectly?
+
+Connectly is an ambitious cross-platform social networking and digital
+communication platform.
+
+It combines messaging, social networking, short-form video, content
+creation, entertainment, AI assistance and productivity tools into one
+unified application.
+
+The objective is to provide users with a beautiful, reliable and
+powerful digital experience without requiring multiple applications for
+everyday activities.
+
+Connectly will have its own identity, design language, functionality and
+ecosystem.
+
+1.2 Core Product Categories
+
+Connectly will contain these major systems:
+
+1.  Social Networking.
+2.  Messaging and Communication.
+3.  Moments and Content Discovery.
+4.  Stories.
+5.  Communities and Channels.
+6.  AI Companion.
+7.  Music Player.
+8.  Camera and Creative Effects.
+9.  Advanced Video Editor.
+10. Journal and Document Workspace.
+11. Notifications and Activity Centre.
+12. User Profiles and Account Management.
+13. Privacy and Security.
+14. Administration and Moderation.
+
+------------------------------------------------------------------------
+
+PART 2 — TECHNOLOGY FOUNDATION
+
+2.1 Application Development
+
+Flutter and Dart will power the four applications:
+
+-   Android.
+-   iOS.
+-   Windows.
+-   macOS.
+
+We will maintain one primary Flutter project with shared business logic
+and reusable components.
+
+Platform-specific implementations will be introduced when necessary.
+
+2.2 Proposed Technology Stack
+
+Component| Technology Frontend| Flutter Language| Dart Architecture|
+Feature-based Clean Architecture State Management| Riverpod Navigation|
+GoRouter Backend| Kotlin + Ktor Main Database| PostgreSQL Real-time
+Communication| WebSockets Caching| Redis Media Storage| S3-compatible
+storage Voice/Video Calls| WebRTC Push Notifications| FCM + APNs Local
+Database| SQLite AI Integration| Server-side AI provider integration
+Search| OpenSearch Video Processing| FFmpeg and native integrations
+Document Processing| Dedicated document and PDF libraries
+
+These are proposed choices. We will verify library maturity, licensing,
+platform compatibility and maintenance status before adopting individual
+dependencies.
+
+2.3 Backend Architecture
+
+We will initially use a modular backend architecture.
+
+Each major system will have clearly defined responsibilities.
+
+Backend modules:
+
+-   Authentication.
+-   User Management.
+-   Messaging.
+-   Social Networking.
+-   Moments.
+-   Stories.
+-   Communities.
+-   Media Management.
+-   Notifications.
+-   AI Companion.
+-   Music Services.
+-   Document Services.
+-   Administration.
+
+We will avoid unnecessary microservices at the beginning.
+
+Individual services can be separated later when actual scaling
+requirements justify it.
+
+------------------------------------------------------------------------
+
+PART 3 — CONNECTLY DESIGN SYSTEM
+
+3.1 Visual Identity
+
+The supplied three-phone reference image is our primary visual
+direction.
+
+Connectly will use:
+
+-   Premium Liquid Glass aesthetics.
+-   Frosted glass surfaces.
+-   Translucent interface elements.
+-   Background blur.
+-   Layered cards.
+-   Floating navigation.
+-   Elegant shadows.
+-   Beautiful gradients.
+-   Smooth transitions.
+-   Carefully designed micro-interactions.
+
+The objective is to preserve the visual character of the reference while
+creating Connectly’s own brand identity.
+
+3.2 Design Principles
+
+1.  Beautiful and modern.
+2.  Consistent across all modules.
+3.  Intuitive navigation.
+4.  Excellent readability.
+5.  Smooth animations.
+6.  Accessible controls.
+7.  Responsive layouts.
+8.  Light and dark themes.
+
+3.3 Design Deliverables
+
+Before implementation, we will establish:
+
+-   Connectly logo.
+-   Brand identity.
+-   Colour system.
+-   Typography.
+-   Icon system.
+-   Spacing standards.
+-   Design tokens.
+-   Glass components.
+-   Buttons and controls.
+-   Navigation components.
+-   Reusable cards.
+-   Animation standards.
+-   Mobile layouts.
+-   Desktop layouts.
+
+3.4 Four-Platform Experience
+
+Android and iOS
+
+Touch-first navigation, mobile-friendly layouts, gestures and
+platform-specific integrations.
+
+Windows and macOS
+
+Desktop navigation, keyboard shortcuts, resizable layouts, multi-column
+interfaces and desktop-specific interactions.
+
+All four applications will maintain a unified visual identity.
+
+------------------------------------------------------------------------
+
+PART 4 — COMPLETE FEATURE DEVELOPMENT ROADMAP
+
+MILESTONE 0 — PRODUCT BLUEPRINT
+
+Before writing application code:
+
+Phase 0.1 — Product requirements.
+
+Phase 0.2 — Functional requirements.
+
+Phase 0.3 — System architecture.
+
+Phase 0.4 — Backend architecture.
+
+Phase 0.5 — Database architecture.
+
+Phase 0.6 — Four-platform strategy.
+
+Phase 0.7 — Security architecture.
+
+Phase 0.8 — Development environment and tooling.
+
+Phase 0.9 — Design system specification.
+
+Phase 0.10 — Final blueprint approval.
+
+Deliverable: Approved Connectly Product and Technical Blueprint.
+
+------------------------------------------------------------------------
+
+MILESTONE 1 — PROJECT FOUNDATION
+
+Phase 1.1 — Create Flutter project.
+
+Phase 1.2 — Configure Android.
+
+Phase 1.3 — Configure iOS.
+
+Phase 1.4 — Configure Windows.
+
+Phase 1.5 — Configure macOS.
+
+Phase 1.6 — Establish project architecture.
+
+Phase 1.7 — Configure dependency management.
+
+Phase 1.8 — Configure environment management.
+
+Phase 1.9 — Establish error handling.
+
+Phase 1.10 — Establish logging.
+
+Phase 1.11 — Configure automated testing.
+
+Phase 1.12 — Validate all available platform builds.
+
+Deliverable: Clean, maintainable, working four-platform project
+foundation.
+
+------------------------------------------------------------------------
+
+MILESTONE 2 — BRAND IDENTITY AND LIQUID GLASS DESIGN SYSTEM
+
+Phase 2.1 — Connectly logo.
+
+Phase 2.2 — Brand colours.
+
+Phase 2.3 — Typography.
+
+Phase 2.4 — Liquid Glass surfaces.
+
+Phase 2.5 — Background blur system.
+
+Phase 2.6 — Buttons and interactive components.
+
+Phase 2.7 — Navigation components.
+
+Phase 2.8 — Cards and containers.
+
+Phase 2.9 — Icons.
+
+Phase 2.10 — Animations.
+
+Phase 2.11 — Light theme.
+
+Phase 2.12 — Dark theme.
+
+Phase 2.13 — Responsive component system.
+
+Deliverable: Complete reusable Connectly design system.
+
+------------------------------------------------------------------------
+
+MILESTONE 3 — AUTHENTICATION AND ONBOARDING
+
+Phase 3.1 — Splash screen.
+
+Phase 3.2 — Welcome screen.
+
+Phase 3.3 — Onboarding.
+
+Phase 3.4 — Registration.
+
+Phase 3.5 — Login.
+
+Phase 3.6 — Email verification.
+
+Phase 3.7 — Phone verification.
+
+Phase 3.8 — Password recovery.
+
+Phase 3.9 — Username creation.
+
+Phase 3.10 — Profile setup.
+
+Phase 3.11 — Session management.
+
+Phase 3.12 — Multi-device authentication.
+
+Phase 3.13 — Authentication security testing.
+
+Deliverable: Fully functioning authentication system.
+
+------------------------------------------------------------------------
+
+MILESTONE 4 — USER PROFILES AND SOCIAL IDENTITY
+
+Phase 4.1 — User profiles.
+
+Phase 4.2 — Profile pictures.
+
+Phase 4.3 — Profile cover images.
+
+Phase 4.4 — Biography.
+
+Phase 4.5 — Usernames.
+
+Phase 4.6 — Followers.
+
+Phase 4.7 — Following.
+
+Phase 4.8 — Follow requests.
+
+Phase 4.9 — User verification framework.
+
+Phase 4.10 — Profile editing.
+
+Phase 4.11 — Profile privacy.
+
+Phase 4.12 — Block and restrict users.
+
+Deliverable: Complete user identity and relationship system.
+
+------------------------------------------------------------------------
+
+MILESTONE 5 — HOME FEED AND SOCIAL NETWORKING
+
+Phase 5.1 — Home screen.
+
+Phase 5.2 — Social feed.
+
+Phase 5.3 — Create text posts.
+
+Phase 5.4 — Photo posts.
+
+Phase 5.5 — Video posts.
+
+Phase 5.6 — Multiple-image posts.
+
+Phase 5.7 — Likes and reactions.
+
+Phase 5.8 — Comments.
+
+Phase 5.9 — Replies.
+
+Phase 5.10 — Post sharing.
+
+Phase 5.11 — Post editing.
+
+Phase 5.12 — Post deletion.
+
+Phase 5.13 — Saved posts.
+
+Phase 5.14 — Feed pagination.
+
+Phase 5.15 — Feed ranking foundation.
+
+Deliverable: Fully functioning social networking feed.
+
+------------------------------------------------------------------------
+
+MILESTONE 6 — STORIES
+
+Phase 6.1 — Stories tray.
+
+Phase 6.2 — Story creation.
+
+Phase 6.3 — Photo stories.
+
+Phase 6.4 — Video stories.
+
+Phase 6.5 — Story viewer.
+
+Phase 6.6 — Story reactions.
+
+Phase 6.7 — Story replies.
+
+Phase 6.8 — Story viewers.
+
+Phase 6.9 — Story privacy.
+
+Phase 6.10 — Automatic 24-hour expiration.
+
+Phase 6.11 — Story archive.
+
+Deliverable: Complete Stories experience.
+
+------------------------------------------------------------------------
+
+MILESTONE 7 — MOMENTS
+
+This will be one of Connectly’s flagship features.
+
+Inspired by the short-video experiences of TikTok and Instagram.
+
+Phase 7.1 — Moments discovery screen.
+
+Phase 7.2 — Full-screen vertical video player.
+
+Phase 7.3 — Video upload.
+
+Phase 7.4 — Photo Moments.
+
+Phase 7.5 — Video captions.
+
+Phase 7.6 — Hashtags.
+
+Phase 7.7 — Mentions.
+
+Phase 7.8 — Likes and reactions.
+
+Phase 7.9 — Comments.
+
+Phase 7.10 — Sharing.
+
+Phase 7.11 — Bookmarks.
+
+Phase 7.12 — Creator profiles.
+
+Phase 7.13 — Following feed.
+
+Phase 7.14 — Trending feed.
+
+Phase 7.15 — Recommendation foundation.
+
+Phase 7.16 — Video playback optimization.
+
+Phase 7.17 — Content moderation.
+
+Deliverable: Fully functioning Moments platform.
+
+------------------------------------------------------------------------
+
+MILESTONE 8 — PRIVATE MESSAGING
+
+Phase 8.1 — Conversation list.
+
+Phase 8.2 — One-to-one messaging.
+
+Phase 8.3 — Real-time message delivery.
+
+Phase 8.4 — Message replies.
+
+Phase 8.5 — Message reactions.
+
+Phase 8.6 — Message forwarding.
+
+Phase 8.7 — Message editing.
+
+Phase 8.8 — Message deletion.
+
+Phase 8.9 — Typing indicators.
+
+Phase 8.10 — Online status.
+
+Phase 8.11 — Delivery receipts.
+
+Phase 8.12 — Read receipts.
+
+Phase 8.13 — Message search.
+
+Phase 8.14 — Chat archiving.
+
+Phase 8.15 — Chat pinning.
+
+Phase 8.16 — Offline message handling.
+
+Phase 8.17 — Multi-device synchronization.
+
+Deliverable: Reliable private messaging system.
+
+------------------------------------------------------------------------
+
+MILESTONE 9 — GROUP MESSAGING AND COMMUNITIES
+
+Phase 9.1 — Group creation.
+
+Phase 9.2 — Group conversations.
+
+Phase 9.3 — Group administration.
+
+Phase 9.4 — Member management.
+
+Phase 9.5 — Group permissions.
+
+Phase 9.6 — Group media.
+
+Phase 9.7 — Community creation.
+
+Phase 9.8 — Community discovery.
+
+Phase 9.9 — Channels.
+
+Phase 9.10 — Announcements.
+
+Phase 9.11 — Community moderation.
+
+Phase 9.12 — Community privacy.
+
+Deliverable: Complete group and community ecosystem.
+
+------------------------------------------------------------------------
+
+MILESTONE 10 — MEDIA AND FILE SHARING
+
+Phase 10.1 — Image sharing.
+
+Phase 10.2 — Video sharing.
+
+Phase 10.3 — Audio sharing.
+
+Phase 10.4 — Document sharing.
+
+Phase 10.5 — File previews.
+
+Phase 10.6 — Upload progress.
+
+Phase 10.7 — Download management.
+
+Phase 10.8 — Media compression.
+
+Phase 10.9 — Media galleries.
+
+Phase 10.10 — Storage management.
+
+Phase 10.11 — Resumable uploads.
+
+Phase 10.12 — Media security.
+
+Deliverable: Complete media-sharing infrastructure.
+
+------------------------------------------------------------------------
+
+MILESTONE 11 — VOICE AND VIDEO CALLING
+
+Phase 11.1 — Voice calling.
+
+Phase 11.2 — Video calling.
+
+Phase 11.3 — Incoming call interface.
+
+Phase 11.4 — Call notifications.
+
+Phase 11.5 — Microphone controls.
+
+Phase 11.6 — Camera controls.
+
+Phase 11.7 — Speaker controls.
+
+Phase 11.8 — Call history.
+
+Phase 11.9 — Group voice calls.
+
+Phase 11.10 — Group video calls.
+
+Phase 11.11 — Network quality handling.
+
+Phase 11.12 — Call security.
+
+Deliverable: Complete real-time calling system.
+
+------------------------------------------------------------------------
+
+MILESTONE 12 — CONNECTLY AI COMPANION
+
+This will introduce an intelligent assistant inside Connectly.
+
+The AI Companion should feel like an integrated assistant rather than a
+simple chatbot.
+
+Features
+
+Phase 12.1 — AI Companion interface.
+
+Phase 12.2 — AI conversations.
+
+Phase 12.3 — Conversation history.
+
+Phase 12.4 — Context-aware assistance.
+
+Phase 12.5 — Text generation.
+
+Phase 12.6 — Summarization.
+
+Phase 12.7 — Writing assistance.
+
+Phase 12.8 — Translation.
+
+Phase 12.9 — Image understanding.
+
+Phase 12.10 — Voice conversations.
+
+Phase 12.11 — Speech-to-text.
+
+Phase 12.12 — Text-to-speech.
+
+Phase 12.13 — AI content assistance.
+
+Phase 12.14 — AI-assisted Moments creation.
+
+Phase 12.15 — Privacy and AI permissions.
+
+Phase 12.16 — AI usage limits and cost controls.
+
+Phase 12.17 — Provider abstraction and failure handling.
+
+Deliverable: Integrated Connectly AI Companion.
+
+AI access to private messages, files and personal information must
+require explicit user permission. The assistant must not silently access
+private conversations.
+
+------------------------------------------------------------------------
+
+MILESTONE 13 — CONNECTLY MUSIC PLAYER
+
+A dedicated music experience inside Connectly.
+
+Features
+
+Phase 13.1 — Music player interface.
+
+Phase 13.2 — Audio playback engine.
+
+Phase 13.3 — Play and pause.
+
+Phase 13.4 — Previous and next tracks.
+
+Phase 13.5 — Seek controls.
+
+Phase 13.6 — Repeat and shuffle.
+
+Phase 13.7 — Playlists.
+
+Phase 13.8 — Queue management.
+
+Phase 13.9 — Favourite tracks.
+
+Phase 13.10 — Recently played.
+
+Phase 13.11 — Background playback.
+
+Phase 13.12 — Lock-screen controls.
+
+Phase 13.13 — Audio equalizer.
+
+Phase 13.14 — Music discovery.
+
+Phase 13.15 — Sharing music with friends.
+
+Phase 13.16 — Music integration with Moments.
+
+Phase 13.17 — Desktop media controls.
+
+Deliverable: Connectly Music.
+
+Music playback will support legally available audio sources, user-owned
+files and properly licensed catalogue integrations. We will not assume
+that commercial music can be freely streamed or embedded.
+
+------------------------------------------------------------------------
+
+MILESTONE 14 — CONNECTLY CAMERA AND CREATIVE EFFECTS
+
+A dedicated camera and content-capture experience.
+
+Features
+
+Phase 14.1 — Camera interface.
+
+Phase 14.2 — Photo capture.
+
+Phase 14.3 — Video recording.
+
+Phase 14.4 — Front and rear camera switching.
+
+Phase 14.5 — Flash controls.
+
+Phase 14.6 — Zoom controls.
+
+Phase 14.7 — Camera timer.
+
+Phase 14.8 — Photo filters.
+
+Phase 14.9 — Video filters.
+
+Phase 14.10 — Colour effects.
+
+Phase 14.11 — Beauty effects.
+
+Phase 14.12 — Background effects.
+
+Phase 14.13 — Stickers.
+
+Phase 14.14 — Text overlays.
+
+Phase 14.15 — Drawing tools.
+
+Phase 14.16 — Capture previews.
+
+Phase 14.17 — Save and share.
+
+Phase 14.18 — Camera performance optimization.
+
+Deliverable: Connectly Camera.
+
+Advanced effects will be implemented according to the capabilities of
+each platform and device.
+
+------------------------------------------------------------------------
+
+MILESTONE 15 — CONNECTLY VIDEO EDITOR
+
+This will be a substantial creative subsystem.
+
+The objective is to provide powerful video editing tools directly inside
+Connectly.
+
+Editing Features
+
+Phase 15.1 — Video editor interface.
+
+Phase 15.2 — Media import.
+
+Phase 15.3 — Timeline interface.
+
+Phase 15.4 — Video trimming.
+
+Phase 15.5 — Video splitting.
+
+Phase 15.6 — Clip merging.
+
+Phase 15.7 — Clip arrangement.
+
+Phase 15.8 — Video cropping.
+
+Phase 15.9 — Video rotation.
+
+Phase 15.10 — Playback speed.
+
+Phase 15.11 — Transitions.
+
+Phase 15.12 — Text overlays.
+
+Phase 15.13 — Animated text.
+
+Phase 15.14 — Stickers.
+
+Phase 15.15 — Filters.
+
+Phase 15.16 — Colour adjustments.
+
+Phase 15.17 — Music integration.
+
+Phase 15.18 — Audio extraction.
+
+Phase 15.19 — Voice-over recording.
+
+Phase 15.20 — Audio volume controls.
+
+Phase 15.21 — Subtitles.
+
+Phase 15.22 — Export settings.
+
+Phase 15.23 — Export progress.
+
+Phase 15.24 — Save edited videos.
+
+Phase 15.25 — Publish to Moments.
+
+Phase 15.26 — Performance and memory optimization.
+
+Deliverable: Connectly Video Studio.
+
+Advanced editing capabilities will require dedicated media-processing
+components. We will validate encoding, decoding, rendering and export
+support independently on Android, iOS, Windows and macOS.
+
+------------------------------------------------------------------------
+
+MILESTONE 16 — CONNECTLY JOURNAL AND DOCUMENT WORKSPACE
+
+A built-in productivity and document-management environment.
+
+Users should be able to create, edit, organize and manage personal
+documents.
+
+Document Features
+
+Phase 16.1 — Journal home screen.
+
+Phase 16.2 — Create journal entries.
+
+Phase 16.3 — Rich-text editor.
+
+Phase 16.4 — Text formatting.
+
+Phase 16.5 — Headings and paragraphs.
+
+Phase 16.6 — Tables.
+
+Phase 16.7 — Image insertion.
+
+Phase 16.8 — Attachments.
+
+Phase 16.9 — Document folders.
+
+Phase 16.10 — Document search.
+
+Phase 16.11 — Autosave.
+
+Phase 16.12 — Document history.
+
+File Support
+
+Phase 16.13 — PDF viewing.
+
+Phase 16.14 — PDF creation.
+
+Phase 16.15 — PDF export.
+
+Phase 16.16 — DOCX import.
+
+Phase 16.17 — DOCX export.
+
+Phase 16.18 — TXT support.
+
+Phase 16.19 — File sharing.
+
+Phase 16.20 — Document printing.
+
+Phase 16.21 — Document storage management.
+
+Phase 16.22 — Document synchronization.
+
+Phase 16.23 — Secure document access.
+
+Deliverable: Connectly Journal & Documents.
+
+The first release will prioritize reliable editing, saving, PDF handling
+and document export. More advanced office-format compatibility will be
+developed and validated separately.
+
+------------------------------------------------------------------------
+
+MILESTONE 17 — SEARCH, DISCOVERY AND RECOMMENDATIONS
+
+Phase 17.1 — Global search.
+
+Phase 17.2 — User search.
+
+Phase 17.3 — Post search.
+
+Phase 17.4 — Moments search.
+
+Phase 17.5 — Hashtag search.
+
+Phase 17.6 — Community search.
+
+Phase 17.7 — Trending topics.
+
+Phase 17.8 — Recommended creators.
+
+Phase 17.9 — Personalized discovery.
+
+Phase 17.10 — Search history.
+
+Phase 17.11 — Search privacy.
+
+Deliverable: Connectly Discovery Engine.
+
+------------------------------------------------------------------------
+
+MILESTONE 18 — NOTIFICATIONS AND SYNCHRONIZATION
+
+Phase 18.1 — Push notifications.
+
+Phase 18.2 — In-app notifications.
+
+Phase 18.3 — Message notifications.
+
+Phase 18.4 — Call notifications.
+
+Phase 18.5 — Social notifications.
+
+Phase 18.6 — Moments notifications.
+
+Phase 18.7 — Community notifications.
+
+Phase 18.8 — Notification preferences.
+
+Phase 18.9 — Background synchronization.
+
+Phase 18.10 — Offline synchronization.
+
+Phase 18.11 — Multi-device synchronization.
+
+Phase 18.12 — Notification reliability testing.
+
+Deliverable: Unified notification and synchronization system.
+
+------------------------------------------------------------------------
+
+MILESTONE 19 — PRIVACY, SECURITY AND MODERATION
+
+Phase 19.1 — Privacy settings.
+
+Phase 19.2 — Account security.
+
+Phase 19.3 — Two-factor authentication.
+
+Phase 19.4 — Session management.
+
+Phase 19.5 — Device management.
+
+Phase 19.6 — User blocking.
+
+Phase 19.7 — User reporting.
+
+Phase 19.8 — Content reporting.
+
+Phase 19.9 — Moderation tools.
+
+Phase 19.10 — Spam protection.
+
+Phase 19.11 — Rate limiting.
+
+Phase 19.12 — Data protection.
+
+Phase 19.13 — Encryption in transit.
+
+Phase 19.14 — End-to-end encryption architecture and implementation.
+
+Phase 19.15 — Security testing.
+
+Deliverable: Production-ready privacy and security framework.
+
+End-to-end encryption will be implemented using established,
+independently reviewed cryptographic protocols rather than custom
+cryptography.
+
+------------------------------------------------------------------------
+
+MILESTONE 20 — ADMINISTRATION AND PLATFORM MANAGEMENT
+
+A separate administration system for managing Connectly.
+
+Phase 20.1 — Admin authentication.
+
+Phase 20.2 — Admin dashboard.
+
+Phase 20.3 — User management.
+
+Phase 20.4 — Account restrictions.
+
+Phase 20.5 — Content moderation.
+
+Phase 20.6 — Reports management.
+
+Phase 20.7 — Community management.
+
+Phase 20.8 — Platform analytics.
+
+Phase 20.9 — AI usage monitoring.
+
+Phase 20.10 — Storage monitoring.
+
+Phase 20.11 — System logs.
+
+Phase 20.12 — Administrative permissions.
+
+Phase 20.13 — Audit logs.
+
+Deliverable: Connectly Administration System.
+
+------------------------------------------------------------------------
+
+MILESTONE 21 — PERFORMANCE AND QUALITY ASSURANCE
+
+Phase 21.1 — Application performance profiling.
+
+Phase 21.2 — Memory optimization.
+
+Phase 21.3 — Battery optimization.
+
+Phase 21.4 — Network optimization.
+
+Phase 21.5 — Database optimization.
+
+Phase 21.6 — Media-loading optimization.
+
+Phase 21.7 — Animation performance.
+
+Phase 21.8 — Accessibility testing.
+
+Phase 21.9 — Security testing.
+
+Phase 21.10 — Automated integration testing.
+
+Phase 21.11 — Regression testing.
+
+Phase 21.12 — Stress and load testing.
+
+Phase 21.13 — Offline testing.
+
+Phase 21.14 — Cross-platform compatibility testing.
+
+Phase 21.15 — Final bug fixing.
+
+Deliverable: Validated release candidate.
+
+------------------------------------------------------------------------
+
+MILESTONE 22 — RELEASE AND DEPLOYMENT
+
+Phase 22.1 — Android release preparation.
+
+Phase 22.2 — Android signing and APK/AAB generation.
+
+Phase 22.3 — iOS release preparation.
+
+Phase 22.4 — iOS signing and App Store preparation.
+
+Phase 22.5 — Windows packaging.
+
+Phase 22.6 — macOS packaging.
+
+Phase 22.7 — Backend production deployment.
+
+Phase 22.8 — Database production migration.
+
+Phase 22.9 — Storage configuration.
+
+Phase 22.10 — Monitoring and backups.
+
+Phase 22.11 — Release documentation.
+
+Phase 22.12 — Final production verification.
+
+Deliverable: Connectly production release across four platforms.
+
+------------------------------------------------------------------------
+
+PART 5 — DEVELOPMENT RULES
+
+5.1 Prompt-by-Prompt Development
+
+We will not ask an AI coding assistant to build an entire milestone in
+one prompt.
+
+Each implementation phase will have its own carefully prepared prompt.
+
+Every prompt must contain:
+
+1.  Project context.
+2.  Current architecture.
+3.  Exact implementation objective.
+4.  Files and modules involved.
+5.  Required functionality.
+6.  Design requirements.
+7.  Technical constraints.
+8.  Error-handling requirements.
+9.  Security requirements.
+10. Testing requirements.
+11. Acceptance criteria.
+12. Final reporting requirements.
+
+5.2 The Implementation Cycle
+
+Every phase follows this process:
+
+STEP 1 — INSPECT
+
+Understand the existing project and its current architecture.
+
+STEP 2 — PLAN
+
+Identify the exact files, components and dependencies that need
+modification.
+
+STEP 3 — IMPLEMENT
+
+Implement only the approved phase.
+
+STEP 4 — VALIDATE
+
+Run appropriate tests, static analysis and platform builds.
+
+STEP 5 — FIX
+
+Resolve issues discovered during validation.
+
+STEP 6 — REPORT
+
+Provide an honest implementation report.
+
+STEP 7 — APPROVE
+
+Review the work before proceeding.
+
+5.3 No False Completion Claims
+
+A phase cannot be marked complete simply because code has been written.
+
+Completion requires evidence.
+
+Depending on the phase, evidence can include:
+
+-   Successful compilation.
+-   Passing automated tests.
+-   Verified functionality.
+-   Successful API integration.
+-   Database validation.
+-   UI inspection.
+-   Platform-specific testing.
+
+If a platform cannot be tested, that limitation must be reported
+honestly.
+
+5.4 Preserve Existing Work
+
+Every completed feature must be protected against regressions.
+
+We will use:
+
+-   Git version control.
+-   Regular commits.
+-   Backup checkpoints.
+-   Automated tests.
+-   Regression testing.
+-   Database migrations.
+-   Dependency tracking.
+
+We will not casually replace working project files or introduce
+unrelated changes.
+
+------------------------------------------------------------------------
+
+PART 6 — QUALITY STANDARDS
+
+Every major feature must satisfy five standards.
+
+1.  Functional Quality
+
+All implemented features must perform their intended operations.
+
+2.  Visual Quality
+
+Interfaces must follow the approved Connectly Liquid Glass design
+system.
+
+3.  Technical Quality
+
+Code must be maintainable, modular, readable and appropriately tested.
+
+4.  Security Quality
+
+Sensitive data, accounts, files and communications must be protected.
+
+5.  Cross-Platform Quality
+
+Platform-specific behaviour must be verified rather than assumed.
+
+------------------------------------------------------------------------
+
+PART 7 — FINAL PRODUCT VISION
+
+At completion, Connectly will contain:
+
+COMMUNICATION
+
+-   Private messaging.
+-   Group messaging.
+-   Voice calls.
+-   Video calls.
+-   Communities.
+-   Channels.
+
+SOCIAL NETWORKING
+
+-   Home feed.
+-   Posts.
+-   Stories.
+-   Moments.
+-   Likes.
+-   Comments.
+-   Followers.
+-   Discovery.
+
+CREATIVITY
+
+-   Camera.
+-   Filters.
+-   Effects.
+-   Stickers.
+-   Video editor.
+-   Music integration.
+
+INTELLIGENCE
+
+-   AI Companion.
+-   Writing assistance.
+-   Translation.
+-   Summarization.
+-   Voice interaction.
+-   AI-assisted content creation.
+
+ENTERTAINMENT
+
+-   Music player.
+-   Playlists.
+-   Audio sharing.
+-   Music discovery.
+
+PRODUCTIVITY
+
+-   Journal.
+-   Rich-text documents.
+-   PDF viewer.
+-   PDF creation.
+-   DOCX support.
+-   File management.
+
+PLATFORM MANAGEMENT
+
+-   Notifications.
+-   Privacy.
+-   Security.
+-   Moderation.
+-   Administration.
+-   Analytics.
+
+PLATFORMS
+
+-   Android.
+-   iOS.
+-   Windows.
+-   macOS.
+
+------------------------------------------------------------------------
+
+FINAL DEVELOPMENT PRINCIPLE
+
+Connectly will be developed gradually, professionally and with a strong
+commitment to quality.
+
+We will not confuse progress with the number of files created or the
+number of features listed.
+
+A feature is complete only when it works, has been validated and
+satisfies its acceptance criteria.
+
+Our goal is not merely to finish an application.
+
+Our goal is to build a dependable, beautiful and genuinely useful social
+networking ecosystem.

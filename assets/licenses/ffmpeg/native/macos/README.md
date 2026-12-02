@@ -1,0 +1,1 @@
+# Macos FFmpeg notices\n\nReplace this placeholder by running `tool/collect_ffmpeg_licenses.sh` with the exact FFmpegKit 2.5.8 native artifact LICENSES directory before distributing this platform.\n

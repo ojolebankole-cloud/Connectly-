@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.14)
+set(EPHEMERAL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/ephemeral")
+include(${EPHEMERAL_DIR}/generated_config.cmake)
+set(WRAPPER_ROOT "${FLUTTER_ROOT}/packages/flutter_tools/templates/app/windows.tmpl")
+add_subdirectory(${FLUTTER_MANAGED_DIR}/windows ${CMAKE_BINARY_DIR}/flutter)

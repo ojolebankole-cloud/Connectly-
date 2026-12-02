@@ -1,0 +1,38 @@
+[functions.connectly-account-delete]
+verify_jwt = true
+
+[functions.connectly-turn-credentials]
+verify_jwt = true
+
+[functions.connectly-register-call-device]
+verify_jwt = true
+
+[functions.connectly-send-call-alert]
+verify_jwt = true
+
+[functions.connectly-call-action-token]
+verify_jwt = true
+
+[functions.connectly-call-action]
+verify_jwt = false
+
+[functions.connectly-media-cleanup]
+verify_jwt = false
+
+[functions.connectly-moderation-action]
+verify_jwt = true
+
+[functions.connectly-review-appeal]
+verify_jwt = true
+
+[functions.connectly-message-notification-worker]
+verify_jwt = false
+
+[functions.connectly-register-message-device]
+verify_jwt = true
+
+[functions.connectly-feed-video-worker]
+verify_jwt = false
+
+[functions.connectly-feed-video-playback]
+verify_jwt = true

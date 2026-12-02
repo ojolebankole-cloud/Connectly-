@@ -1,0 +1,71 @@
+CONNECTLY — MILESTONE 3 DELIVERY NOTES
+
+PROJECT: Connectly
+MILESTONE: 3 — Authentication and Onboarding
+
+IMPLEMENTED
+
+1. Inspected the uploaded Project.zip, its nested Milestone 2 project, all project TXT documentation, the backend technology-stack TXT file and the supplied three-screen visual reference image.
+2. Preserved the existing Flutter feature-first architecture, Riverpod, GoRouter, Liquid Glass design system, four native platform folders and existing CI workflows.
+3. Added Supabase Flutter SDK integration using the Connectly project's public URL and publishable key. No service-role/secret key is in the client.
+4. Added splash routing, welcome screen and three-page onboarding.
+5. Added email/password registration, login, email confirmation link/OTP handling, resend confirmation, password recovery and password update.
+6. Added username creation with format validation, case-insensitive database uniqueness and server-side constraints.
+7. Added initial profile setup and onboarding completion state.
+8. Added optional phone-change verification using Supabase Auth OTP APIs. SMS delivery remains dependent on provider/test-number configuration.
+9. Added auth state routing, persistent Supabase sessions, current-device sign-out and sign-out-other-sessions. Session persistence uses the Supabase SDK default SharedPreferences-backed store; encrypted Keychain/Keystore storage is documented as a future hardening step pending four-platform validation.
+10. Added Android internet permission, Android/iOS/macOS callback scheme declarations, macOS sandbox network-client entitlements and Windows protocol registration instructions/template.
+11. Added auth widget tests and updated the app startup widget test.
+12. Added architecture, security, configuration, callback and milestone status documentation.
+
+SUPABASE PROJECT
+
+Project: Connectly
+Project ref: bgribwhwsdpidawbevcg
+Region: eu-west-1
+Organization plan observed during work: Free
+Project status: ACTIVE_HEALTHY
+
+Applied migrations:
+- 20261130145500_create_connectly_profiles_for_auth
+- 20261130145708_remove_unused_profiles_created_at_index
+- 20261130145723_restrict_internal_trigger_function_execution
+- 20261130145813_harden_connectly_profile_seed_name
+
+The database now contains public.profiles with username/display-name/bio/avatar-path/onboarding fields, auth.users foreign key, RLS, ownership-limited updates, authenticated profile reads, unique username index and profile creation/update triggers.
+
+Supabase project checks after migration:
+- public.profiles exists with expected columns and auth.users foreign key.
+- RLS enabled; two expected policies present.
+- No anonymous table access granted.
+- Trigger helper functions are not executable by anon/authenticated client roles.
+- Supabase security, performance and health issue checks returned no outstanding issues.
+- auth.users count was zero at integration time; no test account or user data was created.
+
+EXTERNAL SETUP STILL REQUIRED
+
+- Add connectly://auth-callback to Supabase Auth Additional Redirect URLs.
+- Hosted default email service currently sends only to organization team addresses and is limited to 2 emails per hour. Configure custom SMTP or an approved email hook for arbitrary user inboxes; review free-tier terms before using a provider.
+- Configure SMS provider or Supabase test numbers before live phone OTP tests. No paid SMS provider was added.
+- Register the connectly protocol on Windows installations using the provided template after replacing the executable path.
+
+VALIDATION STATUS
+
+Passed:
+- Supabase project active/healthy check.
+- Database migration application and migration-history verification.
+- Profiles table/columns/foreign-key verification.
+- RLS/policy verification.
+- Function permission verification.
+- Supabase security/performance/health advisor checks (no issues).
+- Android/iOS/macOS plist/manifest XML parsing.
+- pubspec.yaml syntax parsing.
+- Source scan found no service-role/secret key patterns.
+- ZIP integrity verification (performed on final archive).
+
+Not run:
+- flutter pub get, dart format, flutter analyze, flutter test.
+- Android, iOS, Windows or macOS builds.
+- Live registration, confirmation email, password recovery, SMS verification or cross-device sign-in tests.
+
+Flutter and Dart SDKs are not installed in the available build environment. GitHub Actions should run the SDK-dependent checks after the project is pushed. Do not mark Milestone 3 fully acceptance-verified until those checks and real inbox/device tests pass.

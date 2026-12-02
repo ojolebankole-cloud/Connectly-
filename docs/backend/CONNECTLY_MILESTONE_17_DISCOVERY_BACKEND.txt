@@ -1,0 +1,20 @@
+CONNECTLY MILESTONE 17 — BACKEND AND PRIVACY NOTES
+
+Search provider: Supabase PostgreSQL on the existing Free project.
+No external paid search provider is required.
+
+The two RPCs are authenticated-only and SECURITY INVOKER. Anonymous and PUBLIC table privileges are explicitly revoked from the new tables; only authenticated roles receive the minimum required grants:
+- connectly_search(p_query, p_category, p_limit, p_offset)
+- connectly_discovery_home()
+
+The search RPC does not bypass existing RLS. Post and Moment rows are filtered by their existing visibility helpers. Profiles are filtered by profile RLS, block policy and the owner's discovery_settings.profile_searchable preference. Community results require public + discoverable status and exclude banned membership. The communities RLS policy also denies visibility when the current user is blocked by the community owner.
+
+Search history is inserted by the search RPC only when the current user's setting allows it. Repeated identical searches within five minutes refresh the existing history row and retains the newest 30 entries. The owner can read/delete only their own history. RLS enforces the user's history-enabled preference for both reads and inserts; the owner retains delete access. The history setting defaults to enabled for accounts without a settings row; turning it off clears existing history.
+
+Post hashtags are maintained by an AFTER INSERT / UPDATE OF body trigger. Hashtag text is lowercased and constrained to the supported tag syntax. The backfill migration indexes existing posts. Existing Moments hashtag extraction is retained.
+
+Trending aggregates only globally public posts and Moments (not follower-only content or content from private profiles) and uses a seven-day time window. A topic must have at least three distinct content items and at least two creators. This is a conservative anti-noise threshold, not a guarantee against coordinated spam.
+
+Creator recommendations are public-profile-only and use mutual follows and accepted follower counts. Candidates with no mutual-follow or follower signal are omitted rather than being selected arbitrarily. The candidate's recommendation opt-out is respected, the current user's recommendation opt-out is respected, and dismissed creators are filtered using creator_recommendation_feedback.
+
+The local cache is keyed by a SHA-256 digest of user ID, normalized query, category and page offset. It expires after 12 hours and keeps at most 20 recent entries. The cache sanitizer omits people results and creator suggestions entirely, and strips followers-only post and Moment results before writing to SharedPreferences. Private messages, Journal documents and private community conversations are never sent to this search RPC.

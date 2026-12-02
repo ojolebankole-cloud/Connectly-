@@ -1,0 +1,3 @@
+PRODUCT_NAME = Connectly
+PRODUCT_BUNDLE_IDENTIFIER = com.connectly.app
+PRODUCT_COPYRIGHT = Copyright © 2026 Connectly. All rights reserved.

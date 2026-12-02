@@ -1,0 +1,107 @@
+CONNECTLY — MILESTONE 17
+SEARCH, DISCOVERY AND RECOMMENDATIONS
+One Platform. Endless Possibilities.
+
+DELIVERABLE
+Connectly Discovery Engine — first release.
+
+IMPLEMENTED PHASES
+
+17.1 Global search
+A single search surface supports People, Posts, Moments, Hashtags and public Communities. The All view shows a compact result group for each available category. Category views support paginated result retrieval.
+
+17.2 User search
+Searches usernames, display names and profile bios. Exact usernames and username prefixes rank above fuzzy matches. The user's profile-search privacy setting is respected. The existing profile RLS policy continues to hide blocked relationships. Private profiles may appear as basic profile results when the owner allows search, but their posts and Moments remain protected by existing audience rules.
+
+17.3 Post search
+Searches post text and automatically indexed hashtags. Results include author identity and a short text preview. Opening a result loads the post again through the normal authenticated feed repository; if it has been deleted or access has changed, it is shown as unavailable. Media is fetched with short-lived signed URLs.
+
+17.4 Moments search
+Searches Moment captions and normalized Moment hashtags. Opening a result uses the existing Moment viewer and signed-media access path. Existing Moment RLS rules enforce public/follower visibility, moderation state and block rules.
+
+17.5 Hashtag search
+Hashtags are normalized to lowercase. A new post_hashtags relation is populated automatically when a post is created or its body changes. Moment hashtag records continue to be created by the existing Moments publisher. Search results aggregate matching visible posts and Moments only.
+
+17.6 Community search
+Search returns public, discoverable communities only. Private/invite-only communities are never included. The current user's banned membership is excluded, and the community visibility policy also respects blocks between the user and the community owner.
+
+17.7 Trending topics
+Trending is computed only from globally public posts and Moments created during the last seven days; private-profile content and follower-only posts/Moments do not contribute. A tag needs at least three distinct content items from at least two different creators. Counts are not sourced from private content. If the network does not meet the threshold, the interface explains that trends are not yet available rather than inventing popular topics.
+
+17.8 Recommended creators
+The first release recommends public, discoverable profiles using transparent social-graph signals: mutual follows and accepted follower counts. Already-followed, blocked, private, opted-out and dismissed creators are excluded. The user can hide a suggestion. This is a deterministic baseline, not machine learning.
+
+17.9 Personalized discovery
+Recommendations are personalized through mutual-follow relationships and the current user's follow graph. No private messages, Journal content, private community messages or sensitive personal content is used as a recommendation signal.
+
+17.10 Search history
+Search history belongs to the authenticated account, not to a device-wide shared list. Repeated identical queries within five minutes refresh the existing entry instead of creating duplicates. The database retains at most 30 recent entries per account. Users can clear history or disable history; disabling it clears the stored history.
+
+17.11 Search privacy
+The Discovery privacy dialog provides three controls:
+- Show my profile in search.
+- Recommend my profile to others.
+- Save search history.
+
+Search requests require an authenticated session. Search RPCs run as SECURITY INVOKER and rely on the existing row-level security policies for profiles, posts, Moments and communities. No service-role key is used. Search does not query private messaging, group messages, community messages, Journal documents, Journal attachments or Stories.
+
+DATABASE IMPLEMENTATION
+
+Supabase project: Connectly
+Project ref: bgribwhwsdpidawbevcg
+Region: eu-west-1
+
+New database objects:
+- public.discovery_settings — per-account profile search, recommendation and history preferences.
+- public.search_history — private per-account search history with RLS.
+- public.creator_recommendation_feedback — per-account hidden-creator feedback with RLS.
+- public.post_hashtags — normalized post hashtag index with owner/visibility-aware policies.
+- public.connectly_search(...) — authenticated SECURITY INVOKER search RPC.
+- public.connectly_discovery_home() — authenticated SECURITY INVOKER trending/recommendation RPC.
+
+Indexes:
+- Stored generated tsvector search columns and GIN indexes for profiles, posts, Moments and communities.
+- pg_trgm GIN indexes for username, display name, post body, Moment caption and community name typo matching.
+- Prefix and hashtag lookup indexes.
+- Search history owner/time index.
+
+Migrations applied to Supabase:
+- 20261130210246_connectly_search_discovery_recommendations
+- 20261130210415_harden_connectly_discovery_search
+- 20261130210451_harden_discovery_feedback_and_community_visibility
+- 20261130210541_backfill_connectly_post_hashtags
+- 20261130210557_respect_blocks_in_community_discovery
+- 20261130210715_fix_connectly_search_history_retention
+- 20261130210844_align_post_hashtags_with_moments
+- 20261130210855_rank_recommendations_by_real_connections
+- 20261130210957_revoke_anonymous_discovery_table_access
+- 20261130211217_refresh_connectly_search_history_recency
+- 20261130211320_exclude_private_profile_content_from_public_discovery
+- 20261130211415_enforce_search_history_preference_in_rls
+- 20261130211429_hide_disabled_search_history_rows
+
+The migration SQL files are included under supabase/migrations in this project ZIP.
+
+OFFLINE BEHAVIOUR
+The app caches recent search responses per authenticated user, query and category for up to 12 hours, with a maximum of 20 recent cached entries across accounts. Cache keys include the authenticated user ID digest. Public post and Moment results only are cached; follower-only content is excluded from local result cache. Cached public discovery suggestions can also be shown offline. Search history itself remains server-side and is not silently copied into a shared local cache. Offline search is limited to previously cached queries; it is not a full offline index of the network.
+
+FIRST-RELEASE BOUNDARIES
+- Keyword and prefix search with trigram typo tolerance; no semantic/vector search.
+- Posts are searched by text and hashtags; Moments by captions and hashtags. Images, video frames, spoken audio and attached media are not OCR/transcribed/indexed.
+- Recommendation ranking uses mutual follows and accepted follower counts, not an ML model or hidden behavioural profiling.
+- Trending uses the explicit seven-day / three-content / two-creator threshold. It may remain empty in a new or low-activity network.
+- Search result pages are limited to 30 rows per category request. All view shows five per category before users choose a category.
+- Offline cache is a 12-hour cache of public results only, not an offline copy of private content.
+- The post detail view provides the post text and attached media; full feed actions remain in the Home feed.
+- No paid Algolia, Elasticsearch/OpenSearch or external recommendation service was introduced.
+
+VALIDATION STATUS
+- The Supabase migration sequence is recorded in the live Connectly project.
+- Live database object verification confirmed the new tables and RPC functions exist.
+- Supabase security, performance and health advisors returned no warning-level issues; all three advisor groups reported complete.
+- Search functions are SECURITY INVOKER and authenticated-only. New account-specific tables have RLS, explicit authenticated grants and explicit anonymous/public privilege revocation.
+- Dart unit tests for DiscoveryRules have been added.
+- Flutter/Dart SDK is not available in the build environment used for this delivery. Therefore flutter pub get, dart format, flutter analyze, flutter test and Android/iOS/Windows/macOS native builds were not run. Do not interpret static source inspection as a successful native build. Run the repository GitHub Actions workflow to perform SDK-backed validation before release.
+
+RELEASE ACCEPTANCE
+This is the first-release implementation of Milestone 17 and is integrated into the supplied Milestone 16 project. Database migrations are applied and advisor checks are clean. Native compilation and interactive multi-account acceptance testing remain required before calling the milestone production-verified.

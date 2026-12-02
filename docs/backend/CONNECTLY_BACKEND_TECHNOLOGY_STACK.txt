@@ -1,0 +1,115 @@
+CONNECTLY — BACKEND TECHNOLOGY STACK
+One Platform. Endless Possibilities.
+
+ARCHITECTURE DECISION
+Supabase will be Connectly's primary backend platform.
+Firebase will provide selected supporting services, especially push notifications.
+Gemini and Mistral will be the initial AI providers, accessed through a provider-independent AI integration layer.
+
+1. PRIMARY BACKEND — SUPABASE
+- Supabase Auth — email/password registration, login, logout, email verification, password recovery and session management.
+- Supabase PostgreSQL — primary relational database for users, profiles, posts, comments, reactions, follows, conversations, messages, communities, stories, moments, notifications and application records.
+- Supabase Storage — object storage for profile photos, images, videos, audio and documents, subject to free-plan quotas.
+- Supabase Realtime — realtime database changes, presence and broadcast features where appropriate.
+- Supabase Edge Functions — trusted server-side operations, integrations, webhooks and protected business logic.
+- Row Level Security (RLS) — database-level access control and user data isolation.
+- PostgreSQL functions, triggers and indexes — transactional operations, automation and query performance.
+
+2. FIREBASE — SUPPORTING SERVICES
+- Firebase Cloud Messaging (FCM) — push notifications for Android, iOS and supported desktop notification workflows where configured.
+- Firebase Crashlytics — crash reporting for supported app targets.
+- Firebase Analytics — optional product usage analytics, subject to privacy and consent requirements.
+Note: Firebase is not a second primary database or a duplicate authentication system in this architecture. Supabase Auth remains the primary user authentication system.
+
+3. AI PROVIDERS
+- Google Gemini API — AI conversations, assistance, summarization and other approved AI features.
+- Mistral AI API — alternative AI provider for supported language and reasoning tasks.
+- Provider-independent AI service layer — routes requests to Gemini or Mistral and allows providers to be changed without rewriting the app.
+- Server-side secret management — provider API keys remain in protected server-side configuration; never embed secret keys in the Flutter app.
+- Permission and consent controls — AI must not access private messages, files or personal information unless the user explicitly authorizes the specific access.
+
+4. FLUTTER APPLICATION
+- Flutter — cross-platform application framework.
+- Dart — application programming language.
+- Riverpod — application state management.
+- GoRouter — navigation and route management.
+- Supabase Flutter SDK — Supabase authentication, database, storage and realtime integration.
+- Firebase Messaging SDK — push notification integration.
+- SQLite — local structured data and offline caching where appropriate.
+- Secure local storage — protected storage for sensitive local session-related values where required.
+
+5. MEDIA AND DOCUMENT PROCESSING
+- FFmpeg — audio/video transcoding, compression, thumbnails and media processing where supported.
+- Image processing libraries — image resizing, compression and format conversion.
+- PDF processing libraries — PDF viewing and document operations.
+- DOCX processing libraries — Word document creation and manipulation.
+- Background processing — queued or deferred media/document tasks using suitable server-side or client-side workers.
+
+6. REALTIME COMMUNICATION AND CALLING
+- Supabase Realtime — realtime application events, presence and selected messaging updates.
+- WebRTC — voice and video calling.
+- STUN/TURN infrastructure — network traversal and relay for WebRTC calls. A free, reliable TURN service is not guaranteed; deployment and usage limits must be assessed before production.
+- Push notifications — alert users to incoming calls and new activity when the app is inactive.
+
+7. SEARCH AND DISCOVERY
+- PostgreSQL Full-Text Search — initial search implementation.
+- PostgreSQL indexes — efficient filtering and retrieval.
+- OpenSearch — optional future advanced search infrastructure, only if scale and hosting resources justify it.
+
+8. SECURITY
+- Supabase Auth — identity and session management.
+- PostgreSQL Row Level Security — per-user and per-resource data access policies.
+- TLS/HTTPS — encrypted network transport.
+- Argon2id — only if Connectly operates a separate password-authentication service; Supabase Auth manages passwords in this architecture.
+- Established, independently reviewed end-to-end encryption protocols — if/when E2EE messaging is implemented; do not invent custom cryptography.
+- Server-side secrets — keep privileged keys and AI provider keys out of client applications.
+- Least-privilege access — never expose Supabase service-role/secret keys in Flutter.
+
+9. DEVELOPMENT, SOURCE CONTROL AND TESTING
+- Git — version control.
+- GitHub — source code repository.
+- GitHub Actions — automated analysis, tests and builds.
+- Docker — optional local/containerized backend tooling where useful.
+- Postman or Bruno — REST API testing where custom endpoints are used.
+- Flutter DevTools — Flutter debugging and performance inspection.
+
+10. COST AND FREE-TIER POLICY
+- Prefer open-source tools and free service tiers.
+- No paid subscription, paid API or paid hosting dependency may be introduced without discussing it and receiving approval first.
+- Free tiers have quotas, rate limits, feature restrictions and possible inactivity/pause policies; they are not unlimited.
+- Gemini and Mistral API access, Firebase services, Supabase storage/bandwidth and TURN relay usage must be checked against their current free allowances before implementation and again before release.
+- The app must degrade gracefully when a free quota or provider limit is reached.
+- Do not promise that production operation at scale will remain completely free.
+
+IMPORTANT ARCHITECTURE RULES
+1. Supabase is the single source of truth for Connectly user identity and core application data.
+2. Firebase is used only for selected supporting services; avoid duplicating the primary database or authentication.
+3. AI requests go through a common server-side provider layer supporting Gemini and Mistral.
+4. Never put Supabase service-role keys, Firebase server credentials or Gemini/Mistral secret API keys in the Flutter client or public Git repository.
+5. Apply and test RLS policies for every exposed table and storage access path.
+6. Private messages, files and personal information are not available to AI by default; require explicit, scoped user permission.
+7. Use established security protocols and vetted libraries; do not implement custom cryptography.
+8. Validate actual platform support before claiming a Firebase SDK or media feature works on Android, iOS, Windows and macOS.
+9. Keep the initial backend as simple as possible. Add separate servers or services only when a demonstrated requirement justifies them.
+10. Verify current pricing, free-tier quotas, terms and regional availability before relying on any hosted service.
+
+TARGET ARCHITECTURE SUMMARY
+Flutter / Dart application
+    |
+    +-- Supabase Auth
+    +-- Supabase PostgreSQL + RLS
+    +-- Supabase Storage
+    +-- Supabase Realtime
+    +-- Supabase Edge Functions
+    |       |
+    |       +-- Gemini API
+    |       +-- Mistral AI API
+    |
+    +-- Firebase Cloud Messaging
+    +-- Firebase Crashlytics (optional)
+    +-- Firebase Analytics (optional)
+    +-- SQLite local cache
+    +-- FFmpeg and document/media libraries
+    +-- WebRTC for voice/video calling
+
+This is the proposed Connectly backend and supporting-tools stack. Each component must be verified, configured and tested before being marked implemented or production-ready.

@@ -1,0 +1,10 @@
+Windows Registry Editor Version 5.00
+
+; Replace the executable path below with the absolute path to the installed Connectly.exe.
+; Import this file only after editing the path. The app installer should automate this later.
+[HKEY_CURRENT_USER\Software\Classes\connectly]
+@="URL:Connectly authentication callback"
+"URL Protocol"=""
+
+[HKEY_CURRENT_USER\Software\Classes\connectly\shell\open\command]
+@="\"C:\\FULL\\PATH\\TO\\connectly.exe\" \"%1\""

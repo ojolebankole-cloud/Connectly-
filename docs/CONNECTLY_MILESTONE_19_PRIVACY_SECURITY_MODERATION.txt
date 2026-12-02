@@ -1,0 +1,20 @@
+CONNECTLY MILESTONE 19 — PRIVACY, SECURITY AND MODERATION
+
+This milestone now uses conventional secure server-mediated messaging. Signal
+Protocol and E2EE are not part of the Connectly client or intended release
+architecture.
+
+See `docs/security/CONNECTLY_SECURITY_BASELINE.md` for the current, authoritative
+security posture, including HTTPS/TLS, Supabase-managed encryption at rest,
+secure Auth/session storage, RLS, private Storage policies, required database
+migration, known local Journal encryption gap, and outstanding dashboard action.
+
+The previous Signal/E2EE scaffolding is removed by migration
+`20261201205812_remove_signal_use_harden_private_media.sql`. Historical
+migrations are retained as immutable migration history; do not reapply or edit
+them. Apply the new forward migration after verifying its preflight checks.
+
+This package is not a production security certification. Flutter analysis,
+automated tests, native builds, real-account acceptance tests, leaked-password
+protection configuration, and independent security review remain required
+before public release.

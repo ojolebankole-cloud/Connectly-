@@ -1,0 +1,58 @@
+CONNECTLY SECURITY TEST PLAN — STANDARD MESSAGING
+
+AUTOMATED CI
+1. flutter pub get
+2. dart format --output=none --set-exit-if-changed lib test
+3. flutter analyze
+4. flutter test
+5. flutter build apk --release
+6. flutter build ios --release --no-codesign
+7. flutter build windows --release
+8. flutter build macos --release
+
+TRANSPORT
+- Supabase and AI/API endpoints reject non-HTTPS URLs outside loopback development.
+- Android release manifest has usesCleartextTraffic=false.
+- iOS App Transport Security has NSAllowsArbitraryLoads=false.
+- Confirm Realtime connections use WSS and no custom client bypasses TLS.
+
+AUTHENTICATION
+- Existing SharedPreferences Supabase session migrates to platform secure storage.
+- New sign-ins persist session and PKCE data in secure storage.
+- No-MFA accounts proceed normally.
+- Verified TOTP accounts cannot enter protected routes until AAL2 verification.
+- Invalid/expired TOTP codes fail.
+- Account deletion requires AAL2, recent TOTP and exact confirmation phrase.
+- Enable Supabase Leaked Password Protection in the project dashboard.
+
+DATABASE / AUTHORIZATION
+- Every exposed public table has RLS enabled and policies appropriate to ownership,
+  membership, visibility and role.
+- Direct messages are readable only to conversation members.
+- Group messages and group media are readable only to active group members.
+- Community messages/media respect community membership and channel permissions.
+- Group/community owner/admin actions cannot be performed by ordinary members.
+- Blocks and message privacy preferences prevent prohibited direct messaging.
+- Non-moderators cannot read other users' reports or invoke moderation actions.
+- Rate limits reject requests above the configured threshold under concurrency.
+
+STORAGE
+- All private content buckets are marked private.
+- Direct/group/community media reads require the appropriate membership.
+- Upload paths must be scoped to the authenticated user's own folder.
+- Disabled group/community media settings prevent new uploads.
+- Signed URLs are short-lived and can only be created after Storage RLS authorization.
+- Profile media is the only intentionally public media bucket.
+
+LOCAL DATA
+- Supabase Auth sessions, PKCE values, offline message queue and resumable upload
+  URLs are stored using platform secure storage.
+- Journal SQLite database and local Journal attachments remain an explicit gap:
+  they are not yet encrypted with a Connectly-managed SQLCipher key.
+
+MANUAL REVIEW
+- Review RLS policies, function grants and Storage policies after every migration.
+- Confirm no service-role/secret key is in Flutter source, Git, logs, analytics or builds.
+- Run the Supabase Security Advisor after applying migrations and enabling leaked
+  password protection.
+- Obtain independent security review and penetration testing before public launch.

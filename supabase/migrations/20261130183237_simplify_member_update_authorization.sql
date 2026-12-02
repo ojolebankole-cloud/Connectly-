@@ -1,0 +1,2 @@
+drop policy if exists "member update self" on public.conversation_members;
+create policy "member update self" on public.conversation_members for update to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()) and exists(select 1 from public.conversations c where c.id=public.conversation_members.conversation_id and (c.user_a=(select auth.uid()) or c.user_b=(select auth.uid()))));
