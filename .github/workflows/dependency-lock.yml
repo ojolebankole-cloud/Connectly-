@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   resolve:
@@ -30,6 +30,19 @@ jobs:
           dart pub deps --style=compact > dependency-resolution.txt
           dart pub deps --json > dependency-graph.json
           python3 tool/collect_package_licenses.py
+
+      - name: Commit updated dependency lockfile
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- pubspec.lock; then
+            echo "Dependency lockfile is already current."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add pubspec.lock
+            git commit -m "chore: update Flutter dependency lockfile"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - name: Upload lockfile and dependency report
         uses: actions/upload-artifact@v4

@@ -56,8 +56,12 @@ jobs:
           flutter-version: '3.50.1'
           channel: stable
           cache: true
-      - name: Regenerate Windows platform scaffold (CI only)
-        run: flutter create --overwrite --platforms=windows .
+      - name: Verify Windows platform scaffold
+        shell: pwsh
+        run: |
+          if (!(Test-Path "windows/CMakeLists.txt") -or !(Test-Path "windows/runner/CMakeLists.txt")) {
+            throw "Windows platform scaffold is missing. Restore the Windows platform files before building."
+          }
       - run: |
           test -s pubspec.lock || { echo "pubspec.lock is missing; run the Resolve and lock Flutter dependencies workflow and commit the generated lockfile."; exit 1; }
           flutter pub get --enforce-lockfile
