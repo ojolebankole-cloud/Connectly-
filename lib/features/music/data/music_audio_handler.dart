@@ -233,7 +233,14 @@ class MusicAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler 
     _broadcastState();
   }
 
-  Future<void> removeQueueItem(int index) async {
+  @override
+  Future<void> removeQueueItem(MediaItem item) async {
+    final index = _tracks.indexWhere((track) => track.id == item.id);
+    await removeQueueItemAt(index);
+  }
+
+  @override
+  Future<void> removeQueueItemAt(int index) async {
     if (index < 0 || index >= _tracks.length) return;
     await player.removeAudioSourceAt(index);
     _tracks.removeAt(index);

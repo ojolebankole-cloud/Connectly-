@@ -74,5 +74,5 @@ jobs:
       - run: |
           test -s pubspec.lock || { echo "pubspec.lock is missing; run the Resolve and lock Flutter dependencies workflow and commit the generated lockfile."; exit 1; }
           flutter pub get --enforce-lockfile
-      - run: flutter build ios --no-codesign
+      - run: flutter build ios --simulator --no-codesign
       - run: flutter build macos --debug

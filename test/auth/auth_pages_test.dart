@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('welcome page exposes registration, sign-in and discovery actions', (WidgetTester tester) async {
-    tester.view.setLogicalSize(const Size(390, 844));
+    tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     await tester.pumpWidget(MaterialApp(theme: AppTheme.light, home: const WelcomePage()));
     expect(find.text('Create your account'), findsOneWidget);
@@ -16,7 +16,7 @@ void main() {
   });
 
   testWidgets('onboarding presents introductory pages in sequence', (WidgetTester tester) async {
-    tester.view.setLogicalSize(const Size(390, 844));
+    tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     await tester.pumpWidget(MaterialApp(theme: AppTheme.light, home: const OnboardingPage()));
     expect(find.text('Stay connected'), findsOneWidget);

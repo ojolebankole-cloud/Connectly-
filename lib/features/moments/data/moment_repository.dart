@@ -25,8 +25,8 @@ class MomentRepository {
       q = q.inFilter('id',ids);
     }
     if (before != null) q = q.lt('created_at',before);
-    q = q.order('created_at',ascending:false);
-    final rows = await q.limit(limit);
+    final orderedQuery = q.order('created_at',ascending:false);
+    final rows = await orderedQuery.limit(limit);
     final result = rows.cast<Map<String,dynamic>>();
     if (result.isEmpty) return result;
     final ids = result.map((e)=>e['id'] as String).toList();

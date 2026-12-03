@@ -14,7 +14,7 @@ class JournalCrypto {
   JournalCrypto._();
   static final JournalCrypto instance = JournalCrypto._();
   static const FlutterSecureStorage _storage = FlutterSecureStorage();
-  static const AesGcm _aes = AesGcm.with256bits();
+  static final AesGcm _aes = AesGcm.with256bits();
   final Map<String, SecretKey> _keys = <String, SecretKey>{};
   final Random _random = Random.secure();
 

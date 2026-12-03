@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_callkit_incoming/entities/entities.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,7 +49,7 @@ class _CallNotificationOverlayState extends ConsumerState<CallNotificationOverla
       else if(event.event==AuthChangeEvent.signedOut){
         if(channel!=null)Supabase.instance.client.removeChannel(channel!);
         channel=null;
-        await CallPlatformService.instance.dispose();
+        unawaited(CallPlatformService.instance.dispose());
       }
     });
   }
@@ -75,7 +77,7 @@ class _CallNotificationOverlayState extends ConsumerState<CallNotificationOverla
 
   Future<void> _handleCallKitEvent(CallEvent? event) async {
     if(event==null || !mounted) return;
-    String? id;
+    String id = '';
     if(event is CallEventActionCallAccept) {
       id=event.callKitParams.id;
       if(handledNativeActions.add('accept:$id')) widget.router.go('/call/$id');

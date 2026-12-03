@@ -6,8 +6,8 @@ import 'package:flutter_quill/flutter_quill.dart';
 /// A portable Quill custom block. Its JSON payload is stored in the Delta, so
 /// tables remain editable and survive offline/cloud round trips.
 class JournalTableEmbed extends CustomBlockEmbed {
-  const JournalTableEmbed(String value) : super(type, value);
-  static const String type = 'connectlyTable';
+  const JournalTableEmbed(String value) : super(embedType, value);
+  static const String embedType = 'connectlyTable';
 
   static JournalTableEmbed fromRows(List<List<String>> rows) =>
       JournalTableEmbed(jsonEncode(<String, dynamic>{'version': 1, 'rows': rows}));
@@ -24,7 +24,7 @@ class JournalTableEmbedBuilder extends EmbedBuilder {
   final Future<void> Function(BuildContext context, int offset, List<List<String>> rows) onEdit;
 
   @override
-  String get key => JournalTableEmbed.type;
+  String get key => JournalTableEmbed.embedType;
 
   @override
   String toPlainText(Embed node) {

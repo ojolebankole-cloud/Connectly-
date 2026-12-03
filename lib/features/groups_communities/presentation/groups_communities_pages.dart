@@ -53,7 +53,7 @@ class _GroupHubPageState extends ConsumerState<GroupHubPage> {
       content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
         TextField(controller: name, autofocus: true, maxLength: 80, decoration: const InputDecoration(labelText: 'Group name')),
         TextField(controller: description, maxLines: 2, maxLength: 500, decoration: const InputDecoration(labelText: 'Description (optional)')),
-        TextField(controller: invites, decoration: const InputDecoration(labelText: 'Invite usernames', hintText: 'e.g. ada, sam, @musa'), helperText: 'Separate usernames with commas. Invitations are private until accepted.'),
+        TextField(controller: invites, decoration: const InputDecoration(labelText: 'Invite usernames', hintText: 'e.g. ada, sam, @musa', helperText: 'Separate usernames with commas. Invitations are private until accepted.')),
       ])),
       actions: [TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')), FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Create group'))],
     ));

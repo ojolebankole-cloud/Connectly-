@@ -15,7 +15,7 @@ void main() {
   });
 
   testWidgets('unauthenticated users are routed to the Connectly welcome screen', (WidgetTester tester) async {
-    tester.view.setLogicalSize(const Size(390, 844));
+    tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     await tester.pumpWidget(const ProviderScope(child: ConnectlyApp()));
     await tester.pump(const Duration(milliseconds: 800));

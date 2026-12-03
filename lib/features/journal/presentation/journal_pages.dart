@@ -229,6 +229,7 @@ class _JournalEditorPageState extends ConsumerState<JournalEditorPage> {
 
   @override
   Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= 900;
     if (_loading || _quill == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
     return Scaffold(
       appBar: AppBar(leading: const BackButton(), title: TextField(controller: _title, onChanged: (_) => _scheduleSave(), decoration: const InputDecoration(border: InputBorder.none, hintText: 'Document title'), style: Theme.of(context).textTheme.titleLarge), actions: <Widget>[

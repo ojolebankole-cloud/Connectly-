@@ -417,7 +417,7 @@ class _CameraPageState extends State<CameraPage> with WidgetsBindingObserver {
       String? path;
       if (_isMac) {
         if (_macController == null) throw Exception('Camera is no longer available.');
-        final file = await _macController!.stopVideoRecording();
+        final file = await _macController!.stopRecording();
         path = _macRecordingPath;
         if (path != null && file?.bytes != null) { await File(path).writeAsBytes(file!.bytes!, flush: true); }
       } else {

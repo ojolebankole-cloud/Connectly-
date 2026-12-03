@@ -1273,7 +1273,7 @@ class _AircobAiPageState extends ConsumerState<AircobAiPage> {
             child: _messages.isEmpty
                 ? _WelcomeView(
                     backendAvailable: _backendAvailable,
-                    onSuggestion: _send,
+                    onSuggestion: (text) => unawaited(_send(suggestion: text)),
                   )
                 : Center(
                     child: ConstrainedBox(
