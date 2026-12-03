@@ -14,6 +14,7 @@ class ConnectlyAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final ColorScheme scheme = Theme.of(context).colorScheme;
     return Semantics(
+      container: true,
       image: true,
       label: semanticLabel ?? 'Avatar $initials${isOnline ? ', online' : ''}',
       child: ExcludeSemantics(
