@@ -16,10 +16,30 @@ class ConnectlyButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final VoidCallback? action = enabled && !isLoading ? onPressed : null;
-    final Widget child = Row(mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-      if (isLoading) ...<Widget>[const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)), const SizedBox(width: 10)] else if (icon != null) ...<Widget>[Icon(icon, size: 18), const SizedBox(width: 8)],
-      Text(label),
-    ]);
+    final List<Widget> buttonContent = <Widget>[
+      if (isLoading)
+        const SizedBox(
+          width: 16,
+          height: 16,
+          child: CircularProgressIndicator(strokeWidth: 2),
+        )
+      else if (icon != null)
+        Icon(icon, size: 18),
+      Text(
+        label,
+        textAlign: TextAlign.center,
+        softWrap: true,
+      ),
+    ];
+
+    final Widget child = Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 8,
+      runSpacing: 4,
+      children: buttonContent,
+    );
+
     switch (style) {
       case ConnectlyButtonStyle.primary:
         return SizedBox(width: expand ? double.infinity : null, child: ElevatedButton(onPressed: action, child: child));

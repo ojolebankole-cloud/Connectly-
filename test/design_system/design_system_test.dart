@@ -12,6 +12,8 @@ void main() {
   });
 
   testWidgets('shared components render with semantics in both themes', (WidgetTester tester) async {
+    final SemanticsHandle semantics = tester.ensureSemantics();
+    addTearDown(semantics.dispose);
     for (final ThemeData theme in <ThemeData>[AppTheme.light, AppTheme.dark]) {
       await tester.pumpWidget(MaterialApp(
         theme: theme,

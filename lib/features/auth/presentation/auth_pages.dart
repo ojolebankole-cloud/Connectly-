@@ -230,8 +230,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
       SizedBox(height: 250, child: PageView.builder(controller: _controller, itemCount: _slides.length, onPageChanged: (int value) => setState(() => _index = value), itemBuilder: (BuildContext context, int index) {
         final (IconData icon, String title, String description) = _slides[index];
         return Column(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-          Container(width: 104, height: 104, decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary.withValues(alpha: .12), borderRadius: BorderRadius.circular(32)), child: Icon(icon, size: 48, color: Theme.of(context).colorScheme.primary)),
-          const SizedBox(height: 24), Text(title, style: Theme.of(context).textTheme.titleLarge), const SizedBox(height: 8), Text(description, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
+          Container(width: 88, height: 88, decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary.withValues(alpha: .12), borderRadius: BorderRadius.circular(32)), child: Icon(icon, size: 48, color: Theme.of(context).colorScheme.primary)),
+          const SizedBox(height: 16), Text(title, style: Theme.of(context).textTheme.titleLarge), const SizedBox(height: 8), Text(description, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
         ]);
       })),
       Row(mainAxisAlignment: MainAxisAlignment.center, children: List<Widget>.generate(_slides.length, (int i) => AnimatedContainer(duration: AppTokens.motionStandard, margin: const EdgeInsets.symmetric(horizontal: 3), width: i == _index ? 22 : 7, height: 7, decoration: BoxDecoration(color: i == _index ? Theme.of(context).colorScheme.primary : Theme.of(context).dividerColor, borderRadius: BorderRadius.circular(8))))),
