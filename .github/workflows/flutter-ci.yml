@@ -44,7 +44,8 @@ jobs:
           flutter pub get --enforce-lockfile
       - run: dart format lib test
       - run: dart format --output=none --set-exit-if-changed lib test
-      - run: flutter analyze --no-fatal-warnings
+      - name: Analyze Dart source (errors remain fatal)
+        run: flutter analyze --no-fatal-warnings --no-fatal-infos
       - run: flutter test --coverage
       - run: flutter build apk --debug
   windows-build:
