@@ -31,15 +31,29 @@ jobs:
           dart pub deps --json > dependency-graph.json
           python3 tool/collect_package_licenses.py
 
+      - name: Restore Windows and iOS platform scaffolds
+        run: |
+          set -euo pipefail
+          scaffold="$RUNNER_TEMP/connectly-platform-scaffold"
+
+          flutter create --no-pub --platforms=windows,ios --project-name connectly "$scaffold"
+
+          install -D "$scaffold/windows/CMakeLists.txt" windows/CMakeLists.txt
+          install -D "$scaffold/windows/flutter/CMakeLists.txt" windows/flutter/CMakeLists.txt
+          install -D "$scaffold/windows/runner/CMakeLists.txt" windows/runner/CMakeLists.txt
+          install -D "$scaffold/windows/runner/Runner.rc" windows/runner/Runner.rc
+          install -D "$scaffold/windows/runner/resource.h" windows/runner/resource.h
+          install -D "$scaffold/ios/Flutter/AppFrameworkInfo.plist" ios/Flutter/AppFrameworkInfo.plist
+
       - name: Commit updated dependency lockfile
         run: |
           set -euo pipefail
-          if git diff --quiet -- pubspec.lock; then
+          if [[ -z "$(git status --porcelain -- pubspec.lock windows/CMakeLists.txt windows/flutter/CMakeLists.txt windows/runner/CMakeLists.txt windows/runner/Runner.rc windows/runner/resource.h ios/Flutter/AppFrameworkInfo.plist)" ]]; then
             echo "Dependency lockfile is already current."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add pubspec.lock
+            git add -- pubspec.lock windows/CMakeLists.txt windows/flutter/CMakeLists.txt windows/runner/CMakeLists.txt windows/runner/Runner.rc windows/runner/resource.h ios/Flutter/AppFrameworkInfo.plist
             git commit -m "chore: update Flutter dependency lockfile"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
