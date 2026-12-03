@@ -15,13 +15,25 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
-// Connectly: Set Android library modules to API 36.
+// Connectly: Enforce Android API 36 after each library module
+// has finished configuring its Android DSL, before variants are created.
 subprojects { subproject ->
     subproject.plugins.withId("com.android.library") {
-        def androidExtension = subproject.extensions.findByName("android")
+        def androidComponents =
+            subproject.extensions.findByName("androidComponents")
 
-        if (androidExtension != null) {
+        if (androidComponents == null) {
+            throw new GradleException(
+                "Android Components extension missing in ${subproject.path}"
+            )
+        }
+
+        androidComponents.finalizeDsl { androidExtension ->
             androidExtension.compileSdk = 36
+
+            logger.lifecycle(
+                "Connectly Android SDK: ${subproject.path} -> API 36"
+            )
         }
     }
 }
