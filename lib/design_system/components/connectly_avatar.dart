@@ -16,10 +16,12 @@ class ConnectlyAvatar extends StatelessWidget {
     return Semantics(
       image: true,
       label: semanticLabel ?? 'Avatar $initials${isOnline ? ', online' : ''}',
-      child: SizedBox(width: size, height: size, child: Stack(clipBehavior: Clip.none, children: <Widget>[
+      child: ExcludeSemantics(
+        child: SizedBox(width: size, height: size, child: Stack(clipBehavior: Clip.none, children: <Widget>[
         CircleAvatar(radius: size / 2, backgroundColor: scheme.primaryContainer, foregroundImage: image, child: image == null ? Text(initials.isEmpty ? '?' : initials.substring(0, 1).toUpperCase(), style: TextStyle(fontWeight: FontWeight.w700, fontSize: size * .34, color: scheme.onPrimaryContainer)) : null),
         if (isOnline) Positioned(right: 0, bottom: 0, child: Container(width: size * .25, height: size * .25, decoration: BoxDecoration(color: AppTokens.success, shape: BoxShape.circle, border: Border.all(color: Theme.of(context).colorScheme.surface, width: 2)))),
       ])),
+      ),
     );
   }
 }
