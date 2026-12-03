@@ -15,11 +15,13 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
-// CONNECTLY: Ensure Android library plugins compile against API 36.
-subprojects {
-    plugins.withId("com.android.library") {
-        extensions.configure("android") {
-            compileSdk 36
+// Connectly: Set Android library modules to API 36.
+subprojects { subproject ->
+    subproject.plugins.withId("com.android.library") {
+        def androidExtension = subproject.extensions.findByName("android")
+
+        if (androidExtension != null) {
+            androidExtension.compileSdk = 36
         }
     }
 }
