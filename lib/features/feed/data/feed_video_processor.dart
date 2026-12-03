@@ -51,7 +51,10 @@ class FeedVideoProcessor {
       try {
         final probe = await FFprobeKit.getMediaInformation(input.path);
         final info = probe.getMediaInformation();
-        final Map<String, dynamic> properties = info?.getAllProperties() ?? <String, dynamic>{};
+        final Map<String, dynamic> properties =
+            Map<String, dynamic>.from(
+          info?.getAllProperties() ?? <String, dynamic>{},
+        );
         final List<dynamic> streams = properties['streams'] as List<dynamic>? ?? const <dynamic>[];
         final Iterable<Map<dynamic, dynamic>> videoStreams = streams
             .whereType<Map<dynamic, dynamic>>()

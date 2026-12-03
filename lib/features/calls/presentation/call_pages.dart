@@ -565,8 +565,10 @@ class _CallPageState extends ConsumerState<CallPage> with WidgetsBindingObserver
         for (final sender in senders) {
           if (sender.track?.kind != 'video') continue;
           final parameters = sender.parameters;
-          if (parameters.encodings.isEmpty) continue;
-          for (final encoding in parameters.encodings) {
+          final encodings =
+              parameters.encodings ?? <RTCRtpEncoding>[];
+          if (encodings.isEmpty) continue;
+          for (final encoding in encodings) {
             encoding.maxBitrate = bitrate;
             encoding.maxFramerate = fps;
             encoding.scaleResolutionDownBy = scale;

@@ -320,8 +320,6 @@ class CallPlatformService {
           handle: 'Connectly call',
           type: callType == 'video' ? 1 : 0,
           duration: 45000,
-          textAccept: 'Answer',
-          textDecline: 'Decline',
           extra: extra,
           missedCallNotification: const NotificationParams(
             showNotification: true,
@@ -329,6 +327,8 @@ class CallPlatformService {
             subtitle: 'Missed Connectly call',
           ),
           android: const AndroidParams(
+            textAccept: 'Answer',
+            textDecline: 'Decline',
             isCustomNotification: true,
             isShowLogo: false,
             ringtonePath: 'system_ringtone_default',

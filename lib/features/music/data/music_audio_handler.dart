@@ -58,7 +58,7 @@ class MusicAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler 
           androidNotificationOngoing: true,
           artDownscaleWidth: 512,
           artDownscaleHeight: 512,
-          androidStopForegroundOnPause: false,
+          androidStopForegroundOnPause: true,
         ),
       );
       final music = handler as MusicAudioHandler;
