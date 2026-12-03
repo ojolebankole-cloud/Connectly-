@@ -1,17 +1,29 @@
-allprojects { repositories { google(); mavenCentral() } }
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
 rootProject.buildDir = "../build"
-subprojects { project.buildDir = "${rootProject.buildDir}/${project.name}" }
-subprojects { project.evaluationDependsOn(":app") }
-tasks.register("clean", Delete) { delete rootProject.buildDir }
 
-// CONNECTLY_COMPILE_SDK_OVERRIDE
-// Keep Android application and plugin modules on API 36.
 subprojects {
-    afterEvaluate { subproject ->
-        def androidExtension = subproject.extensions.findByName("android")
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
 
-        if (androidExtension != null) {
-            androidExtension.compileSdkVersion(36)
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+// CONNECTLY: Ensure Android library plugins compile against API 36.
+subprojects {
+    plugins.withId("com.android.library") {
+        extensions.configure("android") {
+            compileSdk 36
         }
     }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
 }
