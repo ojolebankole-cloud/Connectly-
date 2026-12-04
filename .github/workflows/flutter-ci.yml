@@ -48,6 +48,13 @@ jobs:
         run: flutter analyze --no-fatal-warnings --no-fatal-infos
       - run: flutter test --coverage
       - run: flutter build apk --debug
+      - name: Upload Android debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: connectly-android-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
   windows-build:
     runs-on: windows-2022
     steps:
@@ -75,6 +82,13 @@ jobs:
           test -s pubspec.lock || { echo "pubspec.lock is missing; run the Resolve and lock Flutter dependencies workflow and commit the generated lockfile."; exit 1; }
           flutter pub get --enforce-lockfile
       - run: flutter build windows --debug
+      - name: Upload Windows debug build
+        uses: actions/upload-artifact@v4
+        with:
+          name: connectly-windows-debug
+          path: build/windows/x64/runner/Debug/**
+          if-no-files-found: error
+          retention-days: 14
   apple-builds:
     runs-on: macos-latest
     steps:
