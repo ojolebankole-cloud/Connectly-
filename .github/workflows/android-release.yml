@@ -30,7 +30,7 @@ jobs:
       - name: Set up Gradle wrapper generator
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '9.3.1'
 
       - name: Generate missing Android Gradle wrapper
         shell: bash
@@ -39,22 +39,24 @@ jobs:
 
           TEMP_GRADLE_PROJECT="$RUNNER_TEMP/connectly-wrapper-project"
 
-          if [[ ! -x android/gradlew || ! -s android/gradle/wrapper/gradle-wrapper.jar ]]; then
-            echo "Android Gradle wrapper is incomplete. Generating it."
+          if [[ ! -x android/gradlew ||
+                ! -s android/gradle/wrapper/gradle-wrapper.jar ||
+                ! -s android/gradle/wrapper/gradle-wrapper.properties ]]; then
+
+            echo "Generating Android Gradle wrapper."
 
             mkdir -p "$TEMP_GRADLE_PROJECT"
 
-            # Create a valid temporary Gradle project.
-            printf "rootProject.name = 'connectly-wrapper-generator'\n" > "$TEMP_GRADLE_PROJECT/settings.gradle"
+            printf "rootProject.name = 'connectly-wrapper-generator'\n" \
+              > "$TEMP_GRADLE_PROJECT/settings.gradle"
 
-            printf "// Temporary project used to generate the Gradle wrapper.\n" > "$TEMP_GRADLE_PROJECT/build.gradle"
+            printf "// Temporary wrapper generator project.\n" \
+              > "$TEMP_GRADLE_PROJECT/build.gradle"
 
-            # Generate the wrapper using the project's Gradle version.
             gradle -p "$TEMP_GRADLE_PROJECT" wrapper \
               --gradle-version 9.3.1 \
               --distribution-type all
 
-            # Install all generated wrapper files into Android.
             mkdir -p android/gradle/wrapper
 
             cp "$TEMP_GRADLE_PROJECT/gradlew" android/gradlew
@@ -63,20 +65,15 @@ jobs:
             cp "$TEMP_GRADLE_PROJECT/gradle/wrapper/gradle-wrapper.properties" android/gradle/wrapper/gradle-wrapper.properties
 
             chmod +x android/gradlew
-
-            echo "Android Gradle wrapper generated successfully."
-          else
-            echo "Android Gradle wrapper already exists."
           fi
 
-          # Verify all required wrapper files.
           test -x android/gradlew
           test -s android/gradle/wrapper/gradle-wrapper.jar
           test -s android/gradle/wrapper/gradle-wrapper.properties
 
           echo "Gradle wrapper verification passed."
 
-            - name: Configure Android upload signing
+      - name: Configure Android upload signing
         shell: bash
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -85,15 +82,20 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
+
           for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEY_ALIAS ANDROID_STORE_PASSWORD ANDROID_KEY_PASSWORD; do
             if [[ -z "${!name:-}" ]]; then
               echo "Missing GitHub Actions secret: ${name}"
               exit 1
             fi
           done
+
           KEYSTORE_PATH="$RUNNER_TEMP/connectly-upload-key.jks"
+
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+
           test -s "$KEYSTORE_PATH"
+
           echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS" >> "$GITHUB_ENV"
           echo "ANDROID_STORE_PASSWORD=$ANDROID_STORE_PASSWORD" >> "$GITHUB_ENV"
