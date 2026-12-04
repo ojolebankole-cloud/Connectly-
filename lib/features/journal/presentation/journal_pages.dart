@@ -16,8 +16,72 @@ import '../../../design_system/layout/connectly_scaffold.dart';
 import '../data/journal_export_service.dart';
 import '../data/journal_providers.dart';
 import '../data/journal_repository.dart';
+import '../data/journal_startup_service.dart';
 import '../domain/journal_models.dart';
 import 'journal_table_embed.dart';
+
+class JournalStartupGate extends StatefulWidget {
+  const JournalStartupGate({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<JournalStartupGate> createState() => _JournalStartupGateState();
+}
+
+class _JournalStartupGateState extends State<JournalStartupGate> {
+  late Future<void> _ready;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = JournalStartupService.ensureReady();
+  }
+
+  void _retry() {
+    setState(() {
+      _ready = JournalStartupService.ensureReady();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: _ready,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Scaffold(
+            appBar: AppBar(title: const Text('Journal & Documents')),
+            body: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Journal could not be prepared safely.'),
+                  const SizedBox(height: 12),
+                  FilledButton(
+                    onPressed: _retry,
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        if (snapshot.connectionState != ConnectionState.done) {
+          return Scaffold(
+            appBar: AppBar(title: const Text('Journal & Documents')),
+            body: const Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
+
+        return widget.child;
+      },
+    );
+  }
+}
 
 class JournalHomePage extends ConsumerStatefulWidget {
   const JournalHomePage({super.key});

@@ -95,6 +95,8 @@ class _MusicPageState extends State<MusicPage> with SingleTickerProviderStateMix
   Future<void> _load() async {
     setState(() => loading = true);
     try {
+      await MusicAudioHandler.ensureInitialized();
+      if (!mounted) return;
       final values = await Future.wait([library.library(), library.favorites(), library.recentlyPlayed(), library.playlists()]);
       if (!mounted) return;
       setState(() { local = values[0] as List<MusicTrack>; favorites = values[1] as List<MusicTrack>; recent = values[2] as List<MusicTrack>; playlists = values[3] as List<Map<String,dynamic>>; error = null; });
@@ -282,6 +284,67 @@ class _TrackTile extends StatelessWidget {
     onTap: onPlay,
     trailing: trailing ?? SizedBox(width: 142, child: Row(mainAxisAlignment:MainAxisAlignment.end, children:[IconButton(tooltip:'Favourite',onPressed:onFavorite,icon:const Icon(Icons.favorite_border_rounded,size:20)),IconButton(tooltip:'Share',onPressed:onShare,icon:const Icon(Icons.ios_share_rounded,size:19)),IconButton(tooltip:track.isAppleCatalog?'Open Apple Music / iTunes':'Play',onPressed:onPlay,icon:Icon(track.isAppleCatalog?Icons.open_in_new_rounded:Icons.play_circle_fill_rounded,size:27))])),
   ));
+}
+
+class MusicNowPlayingGate extends StatefulWidget {
+  const MusicNowPlayingGate({super.key});
+
+  @override
+  State<MusicNowPlayingGate> createState() => _MusicNowPlayingGateState();
+}
+
+class _MusicNowPlayingGateState extends State<MusicNowPlayingGate> {
+  late Future<MusicAudioHandler> _initialization;
+
+  @override
+  void initState() {
+    super.initState();
+    _initialization = MusicAudioHandler.ensureInitialized();
+  }
+
+  void _retry() {
+    setState(() {
+      _initialization = MusicAudioHandler.ensureInitialized();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<MusicAudioHandler>(
+      future: _initialization,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Scaffold(
+            appBar: AppBar(title: const Text('Now playing')),
+            body: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Music could not be initialized.'),
+                  const SizedBox(height: 12),
+                  FilledButton(
+                    onPressed: _retry,
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        if (!snapshot.hasData) {
+          return Scaffold(
+            appBar: AppBar(title: const Text('Now playing')),
+            body: const Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
+
+        return const MusicNowPlayingPage();
+      },
+    );
+  }
 }
 
 class MusicNowPlayingPage extends StatefulWidget { const MusicNowPlayingPage({super.key}); @override State<MusicNowPlayingPage> createState()=>_MusicNowPlayingPageState(); }

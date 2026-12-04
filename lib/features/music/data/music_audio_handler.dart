@@ -26,6 +26,24 @@ class MusicAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler 
   }
 
   static MusicAudioHandler? instance;
+  static Future<MusicAudioHandler>? _initialization;
+
+  static Future<MusicAudioHandler> ensureInitialized() {
+    if (instance != null) return Future.value(instance!);
+    return _initialization ??= _initializeAndStore();
+  }
+
+  static Future<MusicAudioHandler> _initializeAndStore() async {
+    try {
+      final handler = await initialize();
+      instance = handler;
+      return handler;
+    } catch (_) {
+      _initialization = null;
+      rethrow;
+    }
+  }
+
   late final AudioPlayer player;
   final AndroidEqualizer equalizer = AndroidEqualizer();
   final List<StreamSubscription<dynamic>> _subscriptions = <StreamSubscription<dynamic>>[];

@@ -90,20 +90,20 @@ class _SplashPageState extends State<SplashPage> {
       return;
     }
     try {
-      final restriction = await Supabase.instance.client.rpc('connectly_get_account_restriction');
+      final restriction = await Supabase.instance.client.rpc('connectly_get_account_restriction').timeout(const Duration(seconds: 10));
       if (restriction is Map && restriction['restricted'] == true) {
         if (mounted) context.go('/account-restricted');
         return;
       }
-      try { await DeviceSessionRepository(Supabase.instance.client).registerCurrent(); } catch (_) { /* Device inventory must never block sign-in. */ }
-      final aal = await Supabase.instance.client.auth.mfa.getAuthenticatorAssuranceLevel();
+      try { await DeviceSessionRepository(Supabase.instance.client).registerCurrent().timeout(const Duration(seconds: 8)); } catch (_) { /* Device inventory must never block sign-in. */ }
+      final aal = await Supabase.instance.client.auth.mfa.getAuthenticatorAssuranceLevel().timeout(const Duration(seconds: 8));
       final currentLevel = aal.currentLevel?.name ?? 'aal1';
       final nextLevel = aal.nextLevel?.name ?? currentLevel;
       if (currentLevel != 'aal2' && nextLevel == 'aal2') {
         if (mounted) context.go('/mfa-challenge');
         return;
       }
-      final Map<String, dynamic>? profile = await widget.repository.loadMyProfile();
+      final Map<String, dynamic>? profile = await widget.repository.loadMyProfile().timeout(const Duration(seconds: 12));
       if (!mounted) return;
       if (profile == null || profile['username'] == null) {
         context.go('/username');
