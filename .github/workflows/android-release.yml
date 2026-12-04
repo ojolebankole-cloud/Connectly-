@@ -36,22 +36,36 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ ! -x android/gradlew || ! -f android/gradle/wrapper/gradle-wrapper.jar ]]; then
+
+          if [[ ! -x android/gradlew || ! -s android/gradle/wrapper/gradle-wrapper.jar ]]; then
+            echo "Android Gradle wrapper is incomplete. Generating it."
+
             TEMP_GRADLE_PROJECT="$RUNNER_TEMP/connectly-wrapper-project"
             mkdir -p "$TEMP_GRADLE_PROJECT"
-            cat > "$TEMP_GRADLE_PROJECT/build.gradle" <<'GRADLE'
-          tasks.register('wrapper', org.gradle.api.tasks.wrapper.Wrapper) {
-              gradleVersion = '8.10.2'
-              distributionType = Wrapper.DistributionType.ALL
-          }
-          GRADLE
-            gradle -p "$TEMP_GRADLE_PROJECT" wrapper
+
+            gradle -p "$TEMP_GRADLE_PROJECT" wrapper \
+              --gradle-version 9.3.1 \
+              --distribution-type all
+
+            mkdir -p android/gradle/wrapper
+
             cp "$TEMP_GRADLE_PROJECT/gradlew" android/gradlew
             cp "$TEMP_GRADLE_PROJECT/gradlew.bat" android/gradlew.bat
             cp "$TEMP_GRADLE_PROJECT/gradle/wrapper/gradle-wrapper.jar" android/gradle/wrapper/gradle-wrapper.jar
+            cp "$TEMP_GRADLE_PROJECT/gradle/wrapper/gradle-wrapper.properties" android/gradle/wrapper/gradle-wrapper.properties
+
             chmod +x android/gradlew
+
+            echo "Android Gradle wrapper generated successfully."
+          else
+            echo "Android Gradle wrapper already exists."
           fi
 
+          test -x android/gradlew
+          test -s android/gradle/wrapper/gradle-wrapper.jar
+          test -s android/gradle/wrapper/gradle-wrapper.properties
+
+          echo "Gradle wrapper verification passed."
       - name: Configure Android upload signing
         shell: bash
         env:
