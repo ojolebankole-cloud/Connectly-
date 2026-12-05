@@ -12,5 +12,7 @@ jobs:
           flutter-version: '3.50.1'
           channel: stable
           cache: true
-      - run: dart format lib test
-      - run: dart format --output=none --set-exit-if-changed lib test
+      - name: Format Dart source in the CI checkout
+        run: dart format lib test
+      - name: Verify formatted Dart source
+        run: dart format --output=none --set-exit-if-changed lib test

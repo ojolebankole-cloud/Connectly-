@@ -23,11 +23,11 @@ for platform in $platforms; do
     missing=1
   fi
 done
-for license in LGPL-3.0.txt GPL-3.0.txt; do
+for license in LGPL-3.0.txt; do
   [[ -s "$ROOT/assets/licenses/ffmpeg/$license" ]] || { echo "MISSING: $license"; missing=1; }
 done
 if [[ "$missing" -ne 0 ]]; then
-  echo "FFmpeg distribution gate FAILED. Do not publish binaries until all exact native notices and license files are present."
+  echo "FFmpeg notice verification FAILED. Do not publicly distribute binaries until exact native notices and license files are present."
   exit 1
 fi
 echo "FFmpeg notice bundle is present. Verify relinking/source obligations separately for each shipped platform before release."

@@ -56,3 +56,24 @@ This environment does not have Flutter/Dart, Xcode/Interface Builder, or the Win
 6. macOS debug build runs (it was not reached in the supplied run because the iOS step failed first).
 
 The uploaded workflow's existing order and build targets are preserved.
+
+
+## Follow-up repair from the 2026-12-04 run
+
+### Confirmed compile failure
+
+The uploaded Windows, iOS simulator, and analyzer logs all point to the same Dart compile error in `auth_pages.dart`: `getAuthenticatorAssuranceLevel()` returns an `AuthMFAGetAuthenticatorAssuranceLevelResponse` synchronously, so calling `.timeout()` on its result is invalid. The call now uses the synchronous response directly. This matches the Supabase Dart API example.
+
+### CI workflow corrections
+
+- Kept Dart formatting in the ephemeral CI checkout before analysis, and retained the format verification step. This does not modify the user's repository or commit formatting changes.
+- Updated the fallback Gradle wrapper generator in Flutter CI to Gradle 9.3.1, matching the checked-in wrapper distribution and Android Gradle Plugin 9.1.1 configuration.
+- Android signed release workflow now runs on pushes to `main` as well as manual dispatch. It continues to use the existing upload-signing secrets and builds the signed AAB plus three ABI APKs.
+
+### FFmpeg distribution notice
+
+The selected `ffmpeg_kit_flutter_new_full` variant is documented by its publisher as LGPL-3.0 and as excluding GPL codecs. The previous verifier incorrectly required a GPL-3.0 text file. That requirement was removed. The exact platform-native NOTICE/LICENSES files are still absent from this source archive; the Android release workflow reports that check as a non-blocking release-readiness warning so it does not prevent generation of signed build artifacts. Do not publicly distribute the FFmpeg-containing binaries until the exact notices from the resolved native artifact have been added and verified.
+
+### Validation boundary
+
+The uploaded run's common Dart compile error is corrected in source. This environment does not contain Flutter, Dart, Xcode, or the Windows toolchain, so a fresh GitHub Actions run is still required to prove all platform builds and tests. No claim of a fully verified, bug-free build is made until that run passes.

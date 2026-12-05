@@ -96,7 +96,7 @@ class _SplashPageState extends State<SplashPage> {
         return;
       }
       try { await DeviceSessionRepository(Supabase.instance.client).registerCurrent().timeout(const Duration(seconds: 8)); } catch (_) { /* Device inventory must never block sign-in. */ }
-      final aal = await Supabase.instance.client.auth.mfa.getAuthenticatorAssuranceLevel().timeout(const Duration(seconds: 8));
+      final aal = Supabase.instance.client.auth.mfa.getAuthenticatorAssuranceLevel();
       final currentLevel = aal.currentLevel?.name ?? 'aal1';
       final nextLevel = aal.nextLevel?.name ?? currentLevel;
       if (currentLevel != 'aal2' && nextLevel == 'aal2') {

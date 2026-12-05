@@ -24,7 +24,7 @@ jobs:
       - name: Set up Gradle wrapper generator
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '9.3.1'
       - name: Generate missing Android Gradle wrapper
         shell: bash
         run: |
@@ -33,7 +33,7 @@ jobs:
             TEMP_GRADLE_PROJECT="$RUNNER_TEMP/connectly-wrapper-project"
             mkdir -p "$TEMP_GRADLE_PROJECT"
             touch "$TEMP_GRADLE_PROJECT/settings.gradle"
-            gradle -p "$TEMP_GRADLE_PROJECT" wrapper --gradle-version 8.10.2 --distribution-type all
+            gradle -p "$TEMP_GRADLE_PROJECT" wrapper --gradle-version 9.3.1 --distribution-type all
             cp "$TEMP_GRADLE_PROJECT/gradlew" android/gradlew
             cp "$TEMP_GRADLE_PROJECT/gradlew.bat" android/gradlew.bat
             cp "$TEMP_GRADLE_PROJECT/gradle/wrapper/gradle-wrapper.jar" android/gradle/wrapper/gradle-wrapper.jar
@@ -42,8 +42,8 @@ jobs:
       - run: |
           test -s pubspec.lock || { echo "pubspec.lock is missing; run the Resolve and lock Flutter dependencies workflow and commit the generated lockfile."; exit 1; }
           flutter pub get --enforce-lockfile
-      - run: dart format lib test
-      - run: dart format --output=none --set-exit-if-changed lib test
+      - name: Format Dart source in the CI checkout
+        run: dart format lib test
       - name: Analyze Dart source (errors remain fatal)
         run: flutter analyze --no-fatal-warnings --no-fatal-infos
       - run: flutter test --coverage
