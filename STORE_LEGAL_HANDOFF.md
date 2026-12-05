@@ -28,7 +28,7 @@ This update adds a store/legal package and in-app legal document access. Read `d
 - The promotional graphics are supplied. App screenshots were not fabricated: capture them from a real 2.1.0 release build after final UI acceptance.
 - The current launcher icon remains a placeholder pending the approved final logo/icon asset.
 - Production signing credentials and Apple/Google account access were not supplied. Existing CI release workflows build signed artifacts only after real secrets are configured; they do not upload/publish to stores.
-- The bundle lacks `pubspec.lock` and generated dependency license index. Native FFmpegKit notice/source/relinking audit remains a release blocker.
+- `pubspec.lock` and the generated dependency license index are present. Native FFmpegKit component notice/source/relinking audit remains a public-distribution blocker; the pinned 2.5.8 documentation does not document an Android native notice bundle.
 - Flutter/Dart SDKs and platform toolchains are unavailable in this environment, so analyzer, tests, AAB/APK and IPA builds were not run.
 
 No signing keys, passwords, store credentials, fabricated contact details or hosted URLs have been added.

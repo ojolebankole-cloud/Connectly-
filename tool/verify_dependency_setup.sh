@@ -43,11 +43,18 @@ done
 platforms="${RELEASE_PLATFORMS:-android ios}"
 for platform in $platforms; do
   notice="assets/licenses/ffmpeg/native/$platform/NOTICE.txt"
-  test -s "$notice" || {
-    echo "Missing exact FFmpeg native notice for $platform: $notice" >&2
-    echo "Collect it from the matching FFmpegKit 2.5.8 native artifact." >&2
-    exit 1
-  }
+  if [[ -s "$notice" ]]; then
+    continue
+  fi
+
+  if [[ "$platform" == "android" && "${ALLOW_UNAVAILABLE_FFMPEG_ANDROID_NOTICE:-false}" == "true" ]]; then
+    echo "NOTICE: the pinned ffmpeg_kit_flutter_new_full 2.5.8 documentation does not provide an Android native NOTICE/LICENSES bundle. Android build may continue, but this is NOT a completed public-distribution license gate." >&2
+    continue
+  fi
+
+  echo "Missing exact FFmpeg native notice for $platform: $notice" >&2
+  echo "Do not invent this file. Obtain an authoritative notice bundle for the exact shipped native artifact before distribution." >&2
+  exit 1
 done
 
-echo "Dependency lock and FFmpeg notice checks passed for: $platforms"
+echo "Dependency lock and package-license inventory checks passed for: $platforms"

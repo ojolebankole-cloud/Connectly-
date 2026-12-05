@@ -17,7 +17,7 @@
 5. Complete Google Play Data safety and Apple App Privacy answers from actual production flows. Confirm target audience/age rating and UGC safety declarations.
 6. Provision and test owner/moderator team. Confirm a signed-out banned user can reach the public appeal channel.
 7. Configure Turnstile in Cloudflare and Supabase Auth if intended; test success/failure/expiry/replay. Review IP rate limits. Leaked-password protection is currently disabled due plan constraints; disclose/accept risk rather than claim enabled.
-8. Resolve and commit `pubspec.lock`; generate package license inventory; collect exact FFmpegKit native notices and source/relinking evidence; audit native WebRTC/SQLCipher/Firebase notices.
+8. `pubspec.lock` and the generated package license inventory are present. Complete the exact FFmpegKit native component notice/source/relinking audit (the pinned 2.5.8 Android/iOS/macOS/Linux documentation does not document native notice bundles); audit native WebRTC/SQLCipher/Firebase notices.
 9. Supply the approved Connectly logo/app icon. The current icon SVG remains explicitly a temporary placeholder; Android adaptive/legacy icons and iOS AppIcon are not production-ready.
 10. Create signed artifacts using real Android upload keystore and Apple Distribution certificate/profile. Configure GitHub Actions secrets described in `docs/APP_STORE_SIGNING.md`. No signing secrets are included in this archive.
 11. Run Flutter format/analyze/tests, Android AAB/APK build and signature verification, iOS archive/IPA validation, privacy manifest review, and physical-device acceptance testing.

@@ -48,12 +48,12 @@ jobs:
       - name: Commit updated dependency lockfile
         run: |
           set -euo pipefail
-          if [[ -z "$(git status --porcelain -- pubspec.lock windows/CMakeLists.txt windows/flutter/CMakeLists.txt windows/runner/CMakeLists.txt windows/runner/Runner.rc windows/runner/resource.h ios/Flutter/AppFrameworkInfo.plist)" ]]; then
+          if [[ -z "$(git status --porcelain -- pubspec.lock assets/licenses/dependencies windows/CMakeLists.txt windows/flutter/CMakeLists.txt windows/runner/CMakeLists.txt windows/runner/Runner.rc windows/runner/resource.h ios/Flutter/AppFrameworkInfo.plist)" ]]; then
             echo "Dependency lockfile is already current."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -- pubspec.lock windows/CMakeLists.txt windows/flutter/CMakeLists.txt windows/runner/CMakeLists.txt windows/runner/Runner.rc windows/runner/resource.h ios/Flutter/AppFrameworkInfo.plist
+            git add -- pubspec.lock assets/licenses/dependencies windows/CMakeLists.txt windows/flutter/CMakeLists.txt windows/runner/CMakeLists.txt windows/runner/Runner.rc windows/runner/resource.h ios/Flutter/AppFrameworkInfo.plist
             git commit -m "chore: update Flutter dependency lockfile"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

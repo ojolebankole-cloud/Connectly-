@@ -13,20 +13,20 @@ Connectly includes third-party software. This file is a starting notice register
 - Package source: https://github.com/sk3llo/ffmpeg_kit_flutter
 - License texts included in `assets/licenses/ffmpeg/`: `LGPL-3.0.txt` and `GPL-3.0.txt`.
 
-**Important:** FFmpeg and each bundled third-party library retain their own license terms. The exact native release `LICENSES/NOTICE.txt` must be copied into the application before distribution. The package documentation says the Windows build installs its license directory beside the executable automatically; Windows release packaging must preserve it. Android AAR and iOS/macOS framework archives contain their own `LICENSES` directory, but the plugin does not automatically copy those notices into the app.
+**Important:** FFmpeg and each bundled third-party library retain their own license terms. The versioned 2.5.8 package documentation describes the `LICENSES/` and `NOTICE.txt` bundle for Windows, but does not document equivalent Android/iOS/macOS/Linux bundles. The Android Maven dependency is `com.antonkarpenko:ffmpeg-kit-full:2.2.3`; do not assume its AAR contains a notice bundle or reconstruct one from a generic library list. A later 4.0.0-beta.1 changelog announces native notice bundles for Android and other platforms, but that prerelease is not the version pinned by Connectly. Windows release packaging must preserve the plugin-installed notice directory beside the executable.
 
 ## LGPL distribution and relinking release gate
 
 Before publishing a binary containing FFmpegKit:
 
-1. Obtain the exact `LICENSES/` directory and `NOTICE.txt` from the native artifacts used by the resolved package version for each shipped platform (Android AAR; iOS/macOS framework archive; Windows bundle; Linux bundle if distributed).
-2. Copy those files into `assets/licenses/ffmpeg/native/<platform>/` and ensure the directory is included in the release package.
+1. Obtain an authoritative per-component license/notice inventory for each shipped native artifact. For the pinned 2.5.8 Android/iOS/macOS/Linux artifacts, the versioned documentation does not document native notice bundles; inspect exact artifacts and do not assume files exist.
+2. Copy only unmodified upstream files that actually exist into `assets/licenses/ffmpeg/native/<platform>/`. Where no native notice bundle is supplied, keep the distribution gate open until a verified alternative inventory and source references are prepared.
 3. Record the exact FFmpegKit release tag, FFmpeg version, build configuration, and source archive URLs identified by that `NOTICE.txt`. Do not substitute generic links for per-library source references.
 4. Provide the LGPL-3.0 and GPL-3.0 license texts with each distributed copy. Surface the notice in an in-app Open Source Licenses screen or an equally prominent legal-notices location.
 5. Confirm how each platform links FFmpegKit. If the platform uses a suitable shared-library mechanism, verify that users can replace the library with an interface-compatible modified build. If it is statically linked or otherwise does not satisfy LGPL section 4(d)(1), provide the Minimal Corresponding Source and Corresponding Application Code in a form that permits relinking under section 4(d)(0), plus Installation Information where section 4(e) requires it.
 6. Preserve the relevant build scripts, link instructions, uncombined library form (where section 5 applies), and source offer for the required period. Do not impose EULA terms that prohibit modification of the LGPL-covered library or reverse engineering for debugging those modifications.
 
-The source and relinking method differs by platform and by the actual binary packaging. This repository does not claim legal compliance until the native notices, binary linkage type, source materials, and relinking path have been checked against the exact artifacts being shipped.
+The source and relinking method differs by platform and by the actual binary packaging. Android CI permits build artifacts while its native notice check remains visibly pending; this is not public-distribution clearance. This repository does not claim legal compliance until native notices or an equivalent authoritative inventory, binary linkage type, source materials, and relinking path have been checked against the exact artifacts being shipped.
 
 ## Other dependencies
 
@@ -49,4 +49,4 @@ The following packages were added for Connectly Music. Their exact resolved depe
 - `audio_service_win` `^0.1.0` — MIT; Windows System Media Transport Controls implementation for `audio_service`.
 - `audio_service_mpris` `^0.2.1` — MIT; Linux MPRIS implementation for `audio_service` when a Linux runner is added.
 
-The package versions above are declared constraints, not a resolved lockfile. The release license collector must record the exact versions selected by Pub and include their license files and transitive notices. This repository does not claim that newly added package notices have been resolved or collected until dependency resolution is run.
+The package versions above are declared constraints. The committed `pubspec.lock` and generated `assets/licenses/dependencies/LICENSE_INDEX.md` record the currently resolved package inventory. Regenerate and commit that inventory whenever dependencies change. Native binary notices still require a separate platform-specific audit.

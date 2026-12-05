@@ -47,11 +47,11 @@ The Video Studio exporter uses native FFmpeg operations including AAC audio outp
 
 The repository now includes the LGPL-3.0 and GPL-3.0 license texts and an FFmpeg notice register. That alone is **not** a completed LGPL release bundle. The exact native `LICENSES/NOTICE.txt` from each platform artifact must be copied into `assets/licenses/ffmpeg/native/<platform>/`.
 
-Run the collection helper with the exact extracted upstream `LICENSES` directory:
+The pinned `ffmpeg_kit_flutter_new_full` 2.5.8 versioned documentation describes the Windows native notice bundle, but does not document an equivalent Android AAR `NOTICE.txt`/`LICENSES/` bundle. Its Android Maven dependency is `com.antonkarpenko:ffmpeg-kit-full:2.2.3`. Do not assume the notice bundle exists or fabricate it. The Android build workflow permits build artifacts while keeping the strict native notice check as a visible, non-passing public-distribution follow-up. The collector can be used only when an authoritative artifact root actually contains both files:
 
 ```bash
-FFMPEG_PLATFORM=android FFMPEG_LICENSES_DIR=/path/to/android/LICENSES ./tool/collect_ffmpeg_licenses.sh
-FFMPEG_PLATFORM=ios FFMPEG_LICENSES_DIR=/path/to/ios/LICENSES ./tool/collect_ffmpeg_licenses.sh
+FFMPEG_PLATFORM=android FFMPEG_AAR_PATH=/path/to/ffmpeg-kit-full-2.2.3.aar ./tool/collect_ffmpeg_licenses.sh
+FFMPEG_PLATFORM=ios FFMPEG_ARTIFACT_DIR=/path/to/extracted/ios/artifact ./tool/collect_ffmpeg_licenses.sh
 ```
 
 Repeat for every platform actually distributed. The exact notice identifies the native libraries, their versions, licenses and corresponding source locations. Preserve those references.

@@ -38,21 +38,20 @@ This update extends the existing Video Studio rather than replacing its architec
 - Software fallback is slower and can use more battery/CPU; devices without a compatible decoder may still be unable to process a source.
 
 ### 5. FFmpeg licence distribution controls
-- Existing Open-source Licenses UI already lists the FFmpegKit notices and individual platform notice files.
-- Added `assets/licenses/ffmpeg/native/README.md` with the exact source artifact location expected for each platform.
-- Added `tool/verify_ffmpeg_distribution.sh`, which checks for each selected platform's exact `NOTICE.txt`, complete `LICENSES/` folder, and LGPL/GPL licence texts.
-- Added the verifier to Android and iOS release workflows. A release build now fails if the corresponding exact native notice bundle is missing.
+- Existing Open-source Licenses UI links the FFmpegKit license register and platform notice locations; placeholder README files are not native notices.
+- Added `assets/licenses/ffmpeg/native/README.md` and the strict `tool/verify_ffmpeg_distribution.sh` gate.
+- The pinned 2.5.8 versioned package documentation documents the Windows native notice bundle, but does not document an equivalent Android/iOS/macOS/Linux bundle. Android CI therefore permits build artifact generation while keeping the native notice check visibly pending; iOS release remains strict.
 - Updated `THIRD_PARTY_NOTICES.md` and README with the LGPL release gate and source/relinking requirements.
 
 ## Licence status — not release-cleared
 
 The supplied repository did not contain the exact native FFmpegKit 2.5.8 notices or complete native `LICENSES/` folders; it contained placeholder README files. I did not invent or reconstruct those legal notices. The new verification script was run and correctly failed for missing native `NOTICE.txt` files.
 
-Before distributing a binary, obtain the unmodified native notice bundle from the exact FFmpegKit 2.5.8 artifacts used for each platform and copy it with `tool/collect_ffmpeg_licenses.sh`:
+Before distributing a binary, obtain an authoritative per-component native license/notice inventory for the exact FFmpegKit 2.5.8 artifacts. Do not assume the Android AAR has a `NOTICE.txt` or `LICENSES/` directory, and do not reconstruct one from a generic library list. The collector may be used only when the exact artifact actually contains both files:
 
-- Android: exact AAR root.
-- iOS/macOS: exact release XCFramework ZIP root.
-- Linux: exact bundle `ffmpeg-kit/LICENSES/` directory.
+- Android: inspect the exact `com.antonkarpenko:ffmpeg-kit-full:2.2.3` AAR; the pinned versioned documentation does not document a notice bundle.
+- iOS/macOS: inspect the exact release XCFramework ZIP; do not assume a notice bundle unless it is present.
+- Linux: inspect the exact resolved native bundle; the pinned 2.5.8 versioned documentation does not document a Linux notice bundle.
 - Windows: exact Windows bundle `LICENSES/` directory; preserve the plugin-installed notices beside the executable as well.
 
 Then run `tool/verify_ffmpeg_distribution.sh`. The native notices are necessary but not sufficient by themselves: the release owner must still verify the actual linkage method and provide the required corresponding source, relinking route, application code and installation information where applicable under LGPLv3. The current repository is deliberately marked as not release-cleared until those steps are completed.

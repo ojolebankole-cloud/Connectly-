@@ -72,7 +72,7 @@ The uploaded Windows, iOS simulator, and analyzer logs all point to the same Dar
 
 ### FFmpeg distribution notice
 
-The selected `ffmpeg_kit_flutter_new_full` variant is documented by its publisher as LGPL-3.0 and as excluding GPL codecs. The previous verifier incorrectly required a GPL-3.0 text file. That requirement was removed. The exact platform-native NOTICE/LICENSES files are still absent from this source archive; the Android release workflow reports that check as a non-blocking release-readiness warning so it does not prevent generation of signed build artifacts. Do not publicly distribute the FFmpeg-containing binaries until the exact notices from the resolved native artifact have been added and verified.
+The selected `ffmpeg_kit_flutter_new_full` variant is documented by its publisher as LGPL-3.0 and as excluding GPL codecs; Connectly does not use the `-gpl` package. The repository carries both LGPL-3.0 and GPL-3.0 license texts as legal notice documents, not as evidence that GPL codecs are bundled. The pinned 2.5.8 documentation describes native `LICENSES/` and `NOTICE.txt` files for Windows but does not document equivalent Android/iOS/macOS/Linux bundles. Android CI allows build artifacts while leaving the strict native notice check visibly pending; public distribution remains blocked until an authoritative per-component inventory and LGPL source/relinking obligations are satisfied.
 
 ### Validation boundary
 

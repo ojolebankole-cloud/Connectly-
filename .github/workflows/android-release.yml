@@ -108,10 +108,10 @@ jobs:
           test -s pubspec.lock || { echo "pubspec.lock is missing; run the Resolve and lock Flutter dependencies workflow and commit the generated lockfile."; exit 1; }
           flutter pub get --enforce-lockfile
 
-      - name: Verify locked dependencies and FFmpeg notices
-        run: RELEASE_PLATFORMS=android ./tool/verify_dependency_setup.sh
+      - name: Verify locked dependencies and documented FFmpeg package metadata
+        run: ALLOW_UNAVAILABLE_FFMPEG_ANDROID_NOTICE=true RELEASE_PLATFORMS=android ./tool/verify_dependency_setup.sh
 
-      - name: Check FFmpeg native license bundle (release distribution follow-up)
+      - name: Check FFmpeg native notice bundle (public distribution remains gated)
         id: ffmpeg-licenses
         continue-on-error: true
         run: FFMPEG_PLATFORMS=android ./tool/verify_ffmpeg_distribution.sh
@@ -136,6 +136,31 @@ jobs:
             test -s "$APK"
             echo "Verifying $APK"
             "$APKSIGNER" verify --verbose --print-certs "$APK"
+          done
+
+      - name: Verify R8 mapping and report release artifact sizes
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Eq 'minifyEnabled[[:space:]]+true' android/app/build.gradle
+          grep -Eq 'shrinkResources[[:space:]]+true' android/app/build.gradle
+          MAPPING="build/app/outputs/mapping/release/mapping.txt"
+          test -s "$MAPPING" || { echo "R8 mapping file is missing; release minification was not verified." >&2; exit 1; }
+          echo "R8 mapping generated: $(wc -l < "$MAPPING") lines"
+          if [[ -s build/app/outputs/mapping/release/resources.txt ]]; then
+            echo "Android resource shrinker report:"
+            sed -n '1,80p' build/app/outputs/mapping/release/resources.txt
+          else
+            echo "Resource shrinking is enabled in Gradle; AGP did not emit resources.txt at the expected path."
+          fi
+          python3 tool/report_android_apk_sizes.py build/app/outputs/flutter-apk release
+          for FILE in \
+            build/app/outputs/bundle/release/app-release.aab \
+            build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk \
+            build/app/outputs/flutter-apk/app-arm64-v8a-release.apk \
+            build/app/outputs/flutter-apk/app-x86_64-release.apk; do
+            test -s "$FILE"
+            printf '%-90s %10s bytes\n' "$FILE" "$(stat -c '%s' "$FILE")"
           done
 
       - name: Verify App Bundle signature

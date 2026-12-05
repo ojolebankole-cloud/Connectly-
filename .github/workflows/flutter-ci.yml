@@ -47,12 +47,18 @@ jobs:
       - name: Analyze Dart source (errors remain fatal)
         run: flutter analyze --no-fatal-warnings --no-fatal-infos
       - run: flutter test --coverage
-      - run: flutter build apk --debug
-      - name: Upload Android debug APK
+      - name: Build ABI-specific Android debug APKs
+        run: flutter build apk --debug --split-per-abi
+      - name: Report debug APK architecture and size breakdown
+        run: python3 tool/report_android_apk_sizes.py build/app/outputs/flutter-apk debug
+      - name: Upload Android debug APKs
         uses: actions/upload-artifact@v4
         with:
-          name: connectly-android-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: connectly-android-debug-apks
+          path: |
+            build/app/outputs/flutter-apk/app-armeabi-v7a-debug.apk
+            build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
+            build/app/outputs/flutter-apk/app-x86_64-debug.apk
           if-no-files-found: error
           retention-days: 14
   windows-build:

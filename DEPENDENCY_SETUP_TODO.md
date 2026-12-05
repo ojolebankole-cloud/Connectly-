@@ -1,14 +1,14 @@
-# Dependency setup — owner actions still required
+# Connectly dependency and native-license follow-up
 
-These actions need access to the real Pub.dev resolver or the exact native release archives and cannot be truthfully completed from static source inspection alone.
+The source bundle already contains `pubspec.lock` and `assets/licenses/dependencies/LICENSE_INDEX.md`. CI enforces the lockfile and the dependency-lock workflow now commits generated package license inventory changes.
 
-1. Push this patch to the Connectly application repository.
-2. Open GitHub Actions → **Resolve and lock Flutter dependencies** → Run workflow.
-3. Download the `connectly-dependency-lock` artifact.
-4. Add its `pubspec.lock` to the repository root and merge its `assets/licenses/dependencies/` directory into the same path in the repository. Commit both. Do not commit `dependency-resolution.txt` or `dependency-graph.json` unless desired for release records.
-5. Obtain the exact FFmpegKit 2.5.8 native `LICENSES/` directory for Android and iOS from the native artifacts used by the build. Copy each with `tool/collect_ffmpeg_licenses.sh` using `FFMPEG_PLATFORM` and `FFMPEG_LICENSES_DIR`.
-6. If desktop releases will ship, repeat for macOS, Windows and Linux. Preserve the Windows `licenses/ffmpeg_kit_flutter_new_full/` directory beside the executable.
-7. For iOS/macOS CocoaPods installs, retrieve the SHA-256 checksum of the exact FFmpegKit framework archive from its release record and add `FFMPEG_KIT_IOS_SHA256` / `FFMPEG_KIT_MACOS_SHA256` as repository variables if those targets are shipped. The package supports checksum verification when these variables are supplied.
-8. Before any store distribution, confirm the native linking type and supply the appropriate LGPL relinking materials or shared-library replacement mechanism. This needs inspection of the actual binaries and legal review; the source repository cannot certify it in advance.
+Remaining owner actions:
 
-No store credentials, signing keys or brand assets are needed for this dependency-management step.
+1. Run the GitHub Actions Flutter CI and Android Release workflows after importing this source update. Confirm the Android AAB, three ABI-split release APKs, R8 mapping and signature checks.
+2. Inspect the exact `com.antonkarpenko:ffmpeg-kit-full:2.2.3` Android AAR selected by `ffmpeg_kit_flutter_new_full` 2.5.8. The versioned 2.5.8 documentation does not document an Android `NOTICE.txt`/`LICENSES/` bundle; do not assume one exists or fabricate it. Obtain an authoritative per-component native license/source inventory before public distribution.
+3. Inspect the exact iOS/macOS framework archives and Linux/Windows bundles used by any shipped desktop targets. Copy unmodified `NOTICE.txt` and `LICENSES/` files only where they actually exist; otherwise prepare and review an authoritative alternative inventory.
+4. Verify the actual FFmpeg linkage form on each shipped platform. Supply the LGPL corresponding source, application code needed for relinking, replacement/relinking instructions and installation information where required. Obtain qualified legal review before public distribution.
+5. Verify native notice and source obligations for WebRTC, SQLCipher, Firebase and other bundled native dependencies.
+6. For iOS/macOS CocoaPods builds, set the exact framework archive SHA-256 variables required by the workflow.
+
+The Android CI workflow intentionally separates build artifact generation from public distribution clearance: the missing native FFmpeg notice check is visible and non-blocking for CI artifact production, but public distribution remains blocked.
