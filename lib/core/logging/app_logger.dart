@@ -21,5 +21,7 @@ abstract final class AppLogger {
 
 class DevelopmentLogFilter extends LogFilter {
   @override
-  bool shouldLog(LogEvent event) => const bool.fromEnvironment('dart.vm.product') == false;
+  bool shouldLog(LogEvent event) =>
+      const bool.fromEnvironment('dart.vm.product') == false ||
+      event.level == Level.error;
 }

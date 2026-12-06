@@ -5,6 +5,7 @@ import '../security/security_rules.dart';
 
 abstract final class AppEnvironment {
   static bool _loaded = false;
+  static bool _dotenvInitialized = false;
 
   // Connectly's Supabase publishable key is designed for use in client apps.
   // RLS is the security boundary; never replace this with a secret/service key.
@@ -15,10 +16,18 @@ abstract final class AppEnvironment {
     if (_loaded) return;
     try {
       await dotenv.load(fileName: '.env');
+      _dotenvInitialized = true;
+      _loaded = true;
     } catch (_) {
-      // A missing optional .env asset is supported; public compile-time defaults remain available.
+      // .env is optional in production builds. Do not access dotenv.env after a
+      // failed load: flutter_dotenv throws NotInitializedError in that state.
+      // Public compile-time values and safe defaults remain available instead.
+      _dotenvInitialized = false;
+      // Leave _loaded false so a deliberate startup retry can attempt loading
+      // again if the asset/configuration becomes available. Safe defaults are
+      // still used for this startup attempt.
+      _loaded = false;
     }
-    _loaded = true;
   }
 
   static String get appName => _read('APP_NAME', 'Connectly');
@@ -54,6 +63,9 @@ abstract final class AppEnvironment {
   static bool get turnstileEnabled => turnstileSiteKey.isNotEmpty && turnstileOrigin.isNotEmpty;
 
   static String _read(String key, String fallback) {
+    // Accessing dotenv.env before a successful load throws NotInitializedError.
+    // Treat an absent .env as an ordinary configuration state instead.
+    if (!_dotenvInitialized) return fallback;
     final String? value = dotenv.env[key];
     if (value == null || value.trim().isEmpty) return fallback;
     return value.trim();
